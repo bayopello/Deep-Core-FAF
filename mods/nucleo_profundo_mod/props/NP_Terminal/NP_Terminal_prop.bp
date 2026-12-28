@@ -1,0 +1,25 @@
+PropBlueprint {
+    Categories = { 'INVULNERABLE' },
+    Defense = { Health = 2500, MaxHealth = 2500 },
+    Display = {
+        Mesh = {
+            IconFadeInZoom = 4,
+            LODs = {
+                {
+                    LODCutoff = 520,
+                    ShaderName = 'Unit',
+                    AlbedoName = "/mods/nucleo_profundo_mod/textures/np_atlas_albedo.dds",
+                    SpecularName = "/mods/nucleo_profundo_mod/textures/np_atlas_specteam.dds",
+                    NormalsName = "/mods/nucleo_profundo_mod/textures/np_atlas_normalsts.dds",
+                },
+            },
+        },
+        UniformScale = 1,
+    },
+    Economy = { ReclaimEnergyMax = 0, ReclaimMassMax = 0, ReclaimTimeMultiplier = 1 },
+    Interface = { HelpText = 'Ancient terminal: keep a unit next to it to claim the room' },
+    Physics = { BlockPath = false },
+    SizeX = 2,
+    SizeY = 4,
+    SizeZ = 2,
+}

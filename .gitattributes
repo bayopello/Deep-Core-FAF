@@ -1,0 +1,6 @@
+# Keep the game files byte for byte the same on every computer.
+* text=auto
+maps/** -text
+mods/** -text
+*.jpg binary
+*.png binary

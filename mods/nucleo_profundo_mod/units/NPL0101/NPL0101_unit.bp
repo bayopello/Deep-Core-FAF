@@ -1,0 +1,102 @@
+-- Excavator: does not build or shoot. Digs rock four times as fast as a T1
+-- engineer, but louder (the map script adds up the noise).
+UnitBlueprint{
+    Description = "Excavator",
+    Audio = {
+        AmbientMove  = Sound { Bank = 'UEL',        Cue = 'UEL0105_Move_Loop',     LodCutoff = 'UnitMove_LodCutoff' },
+        Destroyed    = Sound { Bank = 'UELDestroy', Cue = 'UEL_Destroy_Med_Land',  LodCutoff = 'UnitMove_LodCutoff' },
+        ReclaimLoop  = Sound { Bank = 'UEL',        Cue = 'UEL0105_Reclaim_Loop',  LodCutoff = 'UnitMove_LodCutoff' },
+        StartMove    = Sound { Bank = 'UEL',        Cue = 'UEL0105_Move_Start',    LodCutoff = 'UnitMove_LodCutoff' },
+        StartReclaim = Sound { Bank = 'UEL',        Cue = 'UEL0105_Reclaim_Start', LodCutoff = 'UnitMove_LodCutoff' },
+        StopMove     = Sound { Bank = 'UEL',        Cue = 'UEL0105_Move_Stop',     LodCutoff = 'UnitMove_LodCutoff' },
+        UISelection  = Sound { Bank = 'Interface',  Cue = 'UEF_Select_Vehicle',    LodCutoff = 'UnitMove_LodCutoff' },
+    },
+    AverageDensity = 50,
+    BuildIconSortPriority = 12,
+    Categories = {
+        "AEON", "CYBRAN", "SERAPHIM", "UEF",  -- every faction builds it
+        "BUILTBYTIER1FACTORY", "BUILTBYTIER2FACTORY", "BUILTBYTIER3FACTORY",
+        "ENGINEER", "LAND", "MOBILE", "RECLAIM", "RECLAIMABLE", "SELECTABLE", "TECH1", "VISIBLETORECON",
+    },
+    Defense = { ArmorType = "Normal", EconomyThreatLevel = 15, Health = 900, MaxHealth = 900 },
+    Display = {
+        Abilities = { "Digs rock", "Auto-tunnel" },
+        Mesh = {
+            IconFadeInZoom = 130,
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    AlbedoName = "/mods/nucleo_profundo_mod/textures/np_atlas_albedo.dds",
+                    SpecularName = "/mods/nucleo_profundo_mod/textures/np_atlas_specteam.dds",
+                    NormalsName = "/mods/nucleo_profundo_mod/textures/np_atlas_normalsts.dds",
+                },
+            },
+        },
+        MovementEffects = {
+            Land = {
+                Effects = { { Bones = { "Exhaust" }, Type = "GroundKickup01" } },
+                Treads = {
+                    TreadMarks = {
+                        { BoneName = "NPL0101", TreadMarks = "tank_treads_albedo", TreadMarksInterval = 0.3, TreadMarksSizeX = 0.7, TreadMarksSizeZ = 0.5, TreadOffset = { 0, 0, 0 } },
+                    },
+                },
+            },
+        },
+        UniformScale = 0.62,
+    },
+    Economy = {
+        BuildCostEnergy = 900,
+        BuildCostMass = 140,
+        BuildRate = 20,
+        BuildTime = 600,
+        MaxBuildDistance = 6,
+    },
+    Footprint = { SizeX = 1, SizeZ = 1 },
+    General = {
+        BuildBones = { BuildEffectBones = { "Muzzle" } },
+        CommandCaps = {
+            RULEUCC_Guard = true,
+            RULEUCC_Move = true,
+            RULEUCC_Patrol = true,
+            RULEUCC_Reclaim = true,
+            RULEUCC_Stop = true,
+        },
+        ConstructionBar = false,
+        FactionName = "UEF",
+        Icon = "land",
+        OrderOverrides = { RULEUTC_SpecialToggle = { bitmapId = "drone", helpText = "np_tunel" } },
+        SelectionPriority = 3,
+        ToggleCaps = { RULEUTC_SpecialToggle = true },
+        UnitName = "Mole",
+    },
+    Intel = { VisionRadius = 20 },
+    LifeBarHeight = 0.075,
+    LifeBarOffset = 0.6,
+    LifeBarSize = 1.2,
+    Physics = {
+        BackUpDistance = 6,
+        DragCoefficient = 0.2,
+        MaxAcceleration = 3,
+        MaxBrake = 3,
+        MaxSpeed = 2.4,
+        MaxSpeedReverse = 2.4,
+        MaxSteerForce = 12,
+        MotionType = "RULEUMT_Land",
+        TurnRadius = 0,
+        TurnRate = 120,
+    },
+    SelectionSizeX = 0.75,
+    SelectionSizeZ = 1.1,
+    SelectionThickness = 0.7,
+    SizeX = 1.2,
+    SizeY = 1.1,
+    SizeZ = 1.9,
+    StrategicIconName = "icon_land1_engineer",
+    StrategicIconSortPriority = 100,
+    Wreckage = {
+        Blueprint = "/props/DefaultWreckage/DefaultWreckage_prop.bp",
+        EnergyMult = 0, HealthMult = 0.9, MassMult = 0.9, ReclaimTimeMultiplier = 1,
+        WreckageLayers = { Land = true },
+    },
+}
