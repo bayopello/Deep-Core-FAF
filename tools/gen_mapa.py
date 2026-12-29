@@ -13,15 +13,16 @@ import numpy as np
 
 OUT = sys.argv[1]
 NOMBRE = 'nucleo_profundo'
-N = 512          # unidades del mapa (10 km)
+N = 1024         # unidades del mapa (20 km; en 10x10 se juega solo el centro)
 B = 8            # lado de una casilla de roca
 SUELO, ROCA = 20.0, 30.0
 ESCALA = 1 / 128
-CENTRO = (32, 32)  # casilla central de la cueva de inicio
+CENTRO = (64, 64)  # casilla central de la cueva de inicio
 # 8 puestos alrededor del ascensor; los primeros quedan en lados opuestos
-INICIOS = [(312, 243), (208, 277), (239, 219), (281, 301), (208, 243), (312, 277), (281, 219), (239, 301)]
+D = 256          # del antiguo mapa de 512 al centro de este
+INICIOS = [(x + D, z + D) for x, z in [(312, 243), (208, 277), (239, 219), (281, 301), (208, 243), (312, 277), (281, 219), (239, 301)]]
 MASA = [(-10, -4), (-10, 5), (10, -4), (10, 5)]
-HIDRO = [(330.5, 260.5), (189.5, 260.5), (260.5, 206.5), (260.5, 314.5)]
+HIDRO = [(x + D, z + D) for x, z in [(330.5, 260.5), (189.5, 260.5), (260.5, 206.5), (260.5, 314.5)]]
 rng = np.random.default_rng(2026)
 
 
@@ -56,13 +57,13 @@ abierta[:2] = abierta[-2:] = False
 abierta[:, :2] = abierta[:, -2:] = False
 
 v = N + 1
-h = ROCA + (ruido(v, 7, .5, 5) - .5) * 9
+h = ROCA + (ruido(v, 14, .5, 5) - .5) * 9
 # Picos entre vértices vecinos: así la roca no es transitable ni edificable.
 h += rng.uniform(.75, 1.5, (v, v)) * np.where(np.add.outer(np.arange(v), np.arange(v)) % 2, 1, -1)
 z, x = np.mgrid[0:v, 0:v]
 borde = np.minimum.reduce([x, z, N - x, N - z])
 h += np.clip((16 - borde) / 16, 0, 1) * 7
-jit = .4 + 2.0 * ruido(v, 90, .4, 9)
+jit = .4 + 2.0 * ruido(v, 180, .4, 9)
 libre = np.ones((v, v), bool)
 for sx in (-1, 0, 1):
     for sz in (-1, 0, 1):
@@ -103,16 +104,16 @@ def blob(b):
 
 
 vista = np.zeros((256, 256, 4))
-hs = h[:512, :512].reshape(256, 2, 256, 2).mean((1, 3))
+hs = h[:1024, :1024].reshape(256, 4, 256, 4).mean((1, 3))
 som = np.clip((hs - np.roll(hs, 1, 0)) * .05 + (hs - np.roll(hs, 1, 1)) * .05, -.3, .3)
 roca = np.clip((hs - 24) / 14, 0, 1)
 vista[..., 0], vista[..., 1], vista[..., 2] = 40 + 34 * roca, 46 + 40 * roca, 56 + 46 * roca
 vista[hs < 21] = (92, 126, 150, 0)
 vista[..., :3] *= (1 + som)[..., None]
 zz, xx = np.mgrid[0:256, 0:256]
-# anillo de la primera zona
+# contorno de la zona de 10x10
 borde1 = np.maximum(np.abs(xx - 128), np.abs(zz - 128))
-vista[(borde1 >= 79) & (borde1 <= 80) & ((xx + zz) % 8 < 5), :3] = (60, 150, 230)
+vista[(borde1 >= 63) & (borde1 <= 64) & ((xx + zz) % 8 < 5), :3] = (60, 150, 230)
 vista = np.clip(vista, 0, 255)
 vista[..., 3] = 255
 
@@ -142,9 +143,9 @@ for p, e in CAPAS + NORM:
 o += i(0, 0) + i(0) + i(0) + i(N, N)
 o += i(1) + blob(dds_dxt5(N, N, bytes([127, 127, 0, 0, 0, 0, 0, 0]) + struct.pack('<HHI', 0x03E0, 0x03E0, 0)))
 m = np.zeros((N // 2, N // 2, 4))
-q = ruido(N // 2, 12, .55, 21)
+q = ruido(N // 2, 24, .55, 21)
 m[..., 2] = np.clip((q - .5) * 6, 0, 1) * 127 + 128 * (q > .5) * 0  # capa 1
-m[..., 1] = np.clip((ruido(N // 2, 20, .5, 23) - .56) * 9, 0, 1) * 127  # capa 2
+m[..., 1] = np.clip((ruido(N // 2, 40, .5, 23) - .56) * 9, 0, 1) * 127  # capa 2
 o += blob(dds_bgra(m)) + blob(dds_bgra(m * 0))
 o += i(1) + blob(dds_dxt5(N // 2, N // 2, b'\0' * 16))
 o += bytes(3 * (N // 2) ** 2) + bytes([1]) * (N * N) + i(0)
@@ -173,7 +174,7 @@ REC = """                    ['size'] = FLOAT( {} ),
 for k, (px, pz) in enumerate(INICIOS):
     marca(f'ARMY_{k + 1}', 'Blank Marker', px + .5, pz + .5, "                    ['color'] = STRING( 'ff800080' ),\n                    ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),\n")
 for k in (9, 10):
-    marca(f'ARMY_{k}', 'Blank Marker', 260.5, 262.5 + k, "                    ['color'] = STRING( 'ff800080' ),\n                    ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),\n")
+    marca(f'ARMY_{k}', 'Blank Marker', 516.5, 518.5 + k, "                    ['color'] = STRING( 'ff800080' ),\n                    ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),\n")
 for k, (px, pz) in enumerate(INICIOS):
     for j, (dx, dz) in enumerate(MASA):  # NP_M<jugador>_<n>: el script quita los de los puestos vacíos
         marca(f'NP_M{k + 1}_{j + 1}', 'Mass', px + dx + .5, pz + dz + .5, REC.format(1, 'ff808080', 'mass', 'Mass'))
@@ -227,9 +228,9 @@ open(f'{OUT}/{NOMBRE}_scenario.lua', 'w').write(f"""version = 3
 -- Lo escribe tools/gen_mapa.py.
 ScenarioInfo = {{
     name = 'Deep Core',
-    description = 'Co-op digging campaign for 1-8 players. Dig through a solid mountain, explore and claim its hidden rooms, crack the vault, beat the guardian and haul the Core back to the elevator. Digging makes noise, and noise wakes what lives down there. Rooms and Core move every game. Needs the Deep Core mod. Works with M28AI allies.',
+    description = 'Co-op digging campaign for 1-8 players. Dig through a solid mountain, explore and claim its hidden rooms, crack the vault, beat the guardian and haul the Core back to the elevator. Digging makes noise, and noise wakes what lives down there. Rooms and Core move every game. Solo works, two or more players recommended. 10x10 or 20x20 in the options. Needs the Deep Core mod. Works with M28AI allies.',
     preview = '',
-    map_version = 2,
+    map_version = 3,
     type = 'skirmish',
     starts = true,
     size = {{{N}, {N}}},

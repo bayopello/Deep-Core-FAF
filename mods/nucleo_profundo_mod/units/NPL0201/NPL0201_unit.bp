@@ -1,16 +1,17 @@
--- Core Carrier: takes the Core to the elevator. Appears when the Core is extracted.
+-- The Core on its way out. It floats, so nothing on the ground stops it, but it
+-- cannot go over the rock: it needs an open tunnel.
 UnitBlueprint{
     Description = "Core Carrier",
     Audio = {
-        AmbientMove = Sound { Bank = 'UEL',        Cue = 'UEL0105_Move_Loop',    LodCutoff = 'UnitMove_LodCutoff' },
+        AmbientMove = Sound { Bank = 'UEL',        Cue = 'UEL0203_Move_Loop',    LodCutoff = 'UnitMove_LodCutoff' },
         Destroyed   = Sound { Bank = 'UELDestroy', Cue = 'UEL_Destroy_Med_Land', LodCutoff = 'UnitMove_LodCutoff' },
         UISelection = Sound { Bank = 'Interface',  Cue = 'UEF_Select_Vehicle',   LodCutoff = 'UnitMove_LodCutoff' },
     },
     AverageDensity = 100,
-    Categories = { "LAND", "MOBILE", "SELECTABLE", "TECH3", "UEF", "VISIBLETORECON" },
+    Categories = { "HOVER", "LAND", "MOBILE", "SELECTABLE", "TECH3", "UEF", "VISIBLETORECON" },
     Defense = { ArmorType = "Normal", EconomyThreatLevel = 200, Health = 9000, MaxHealth = 9000, RegenRate = 15 },
     Display = {
-        Abilities = { "Carries the Core" },
+        Abilities = { "Hover", "Carries the Core" },
         Mesh = {
             IconFadeInZoom = 130,
             LODs = {
@@ -43,17 +44,18 @@ UnitBlueprint{
         DragCoefficient = 0.2,
         MaxAcceleration = 1.5,
         MaxBrake = 1.5,
-        MaxSpeed = 1.8,
+        MaxSpeed = 2.4,
         MaxSpeedReverse = 1.2,
         MaxSteerForce = 10,
-        MotionType = "RULEUMT_Land",
+        Elevation = 2.2,
+        MotionType = "RULEUMT_Hover",
         TurnRadius = 0,
         TurnRate = 70,
     },
     SelectionSizeX = 1.1,
     SelectionSizeZ = 1.6,
     SelectionThickness = 0.6,
-    SizeX = 1.7,
+    SizeX = 2.2,
     SizeY = 2,
     SizeZ = 2.7,
     StrategicIconName = "icon_objective_primary",

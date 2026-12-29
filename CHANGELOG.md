@@ -1,20 +1,35 @@
 # Changelog
 
+## 3
+
+- Really different mountains: one-player games always used the same random
+  numbers, so the map repeated. Room types are now drawn too.
+- Fixed: the Difficulty option, and the ones below it, were empty in the lobby.
+- New map size option: 10x10 or 20x20.
+- Votes inside the game: size, difficulty and countdown at the start, and the
+  power of each relic.
+- Claimed Archives are buildings to protect. Losing one costs 5 minutes and
+  makes the Warden stronger.
+- Relics are points to hold: the creatures can take them and use them.
+- A 45 minute countdown by default, and then the Reaping: huge machines dig in
+  from the edges to hunt the commanders.
+- Nests breed all the time, send defenders when attacked, and release living
+  bombs when destroyed.
+- Champions that dig towards your Archives and relics.
+- The Warden (the guardian) breeds troops, has a health bar and a vault of its own.
+- The Core floats back to the elevator. It cannot cross rock.
+- Enemies grow with the number of players.
+- A commander's death no longer explodes and kills its allies in the cave.
+- The minimap shows only the area in play.
+
 ## 2
 
 - Everything is in English, with radio messages, cutscenes and a briefing window.
 - Up to 8 players. Rooms, deposits and enemy health grow with the player count.
-- Rooms and the Core move every game, and rooms must be claimed at a terminal.
-- The T2 Archive expands the map.
-- The guardian sleeps until disturbed, then holds the vault or hunts commanders,
-  digging its own tunnels.
+- Rooms must be claimed at a terminal, and the T2 Archive expands the map.
+- The guardian sleeps until disturbed, then holds the vault or hunts commanders.
 - Nests jam radar around them, and creatures attack more often.
-- New options: difficulty, Rush mode, action, noise, lost colonies, artillery,
-  tactical missiles, anti-air and cutscenes.
-- Every faction can build the Hive.
-- M28AI allies can dig and finish the campaign.
-- A large marker always points to the elevator.
-- A clear victory or defeat screen at the end.
+- Every faction can build the Hive. M28AI allies can dig.
 
 ## 1
 

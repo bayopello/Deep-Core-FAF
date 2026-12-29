@@ -362,22 +362,74 @@ def excavadora():
 
 
 def portanucleo():
+    """El Núcleo en vuelo: flota sobre cuatro propulsores, pero no pasa por encima de la roca."""
     m = Malla()
     m.hueso('NPL0201')
-    orbe = m.hueso('Orbe', (0, 1.75, -.1), 0)
-    m.hueso('Exhaust', (0, 1.0, -1.7), 0)
+    orbe = m.hueso('Orbe', (0, 1.5, 0), 0)
+    a1 = m.hueso('Anillo1', (0, 1.5, 0), 0)
+    m.hueso('Exhaust', (0, .4, -1.5), 0)
     m.hueso('AttachPoint', (0, .1, 0), 0)
-    chasis(m, 3.4)
-    m.caja((0, .92, -.1), (1.3, .3, 3.0), 'amarillo', techo=.94)
-    m.caja((0, 1.18, 1.3), (.9, .5, .55), 'cabina', techo=.78)
-    m.caja((0, 1.46, 1.26), (.7, .08, .45), 'equipo')
+    # aro que lo sujeta, con proa y popa
+    m.anillo((0, 1.0, 0), 1.35, .3, 'metal', n=20)
+    m.anillo((0, 1.2, 0), 1.35, .12, 'amarillo', n=20)
+    m.caja((0, 1.0, 1.75), (.8, .34, .7), 'amarillo', techo=.8, frente=.55)
+    m.caja((0, 1.2, 1.75), (.45, .12, .5), 'equipo', techo=.8)
+    m.caja((0, 1.0, -1.7), (.9, .4, .5), 'oscuro', techo=.85)
     for s in (-1, 1):
-        for z in (-1.2, 1.0):
-            m.tubo((s * .55, 1.0, z - .1), (s * .38, 2.0, z * .55 - .1), .11, .07, 'acero', n=8)
-        m.caja((s * .6, 1.12, -.1), (.14, .2, 2.3), 'rayas')
-    m.anillo((0, 1.35, -.1), .74, .14, 'metal')
-    m.esfera((0, 1.75, -.1), .66, 'cian', orbe, sub=1)
-    m.anillo((0, 1.75, -.1), .86, .07, 'acero', orbe, eje='x')
+        for z in (-1, 1):
+            q = np.array((s * 1.45, 0, z * 1.15))
+            m.tubo(q * .72 + (0, 1.0, 0), q + (0, .85, 0), .16, .13, 'acero', n=8)
+            m.tubo(q + (0, .45, 0), q + (0, 1.15, 0), .34, .46, 'metal', n=12)
+            m.tubo(q + (0, .3, 0), q + (0, .46, 0), .18, .3, 'cian', n=12)
+            m.anillo(q + (0, 1.15, 0), .44, .1, 'amarillo', n=14)
+        m.tubo((s * 1.2, 1.1, 0), (s * .85, 2.2, 0), .12, .05, 'acero', n=6)
+    m.esfera((0, 1.5, 0), .72, 'cian', orbe, sub=1)
+    for k in range(6):
+        t = 2 * math.pi * k / 6
+        m.cristal((0, 1.5, 0), (math.cos(t), .6 * (-1) ** k, math.sin(t)), 1.12, .16, 'cristal', orbe)
+    m.anillo((0, 1.5, 0), 1.12, .09, 'acero', a1, eje='x')
+    return m
+
+
+def archivo():
+    """Archivo reclamado: el edificio que hay que proteger."""
+    m = Malla()
+    m.hueso('NPB0401')
+    datos = m.hueso('Datos', (0, 4.6, 0), 0)
+    m.tubo((0, 0, 0), (0, .6, 0), 3.6, 3.3, 'metal', n=8)
+    m.anillo((0, .66, 0), 2.9, .18, 'verde', n=32)
+    m.tubo((0, .6, 0), (0, 3.4, 0), 1.7, 1.25, 'oscuro', n=8)
+    for k in range(4):
+        t = math.pi / 4 + math.pi / 2 * k
+        d = np.array((math.cos(t), 0, math.sin(t)))
+        m.tubo(d * 2.9 + (0, .5, 0), d * 2.3 + (0, 3.6, 0), .5, .34, 'acero', n=6)
+        m.tubo(d * 2.3 + (0, 3.6, 0), d * 1.1 + (0, 5.6, 0), .34, .12, 'acero', n=6)
+        m.esfera(d * 2.3 + (0, 3.6, 0), .44, 'equipo', sub=1)
+        e = np.array((math.cos(t + math.pi / 4), 0, math.sin(t + math.pi / 4)))
+        for h in (1.1, 1.8, 2.5):
+            m.caja(e * (1.62 - .16 * h) + (0, h, 0), (.62, .34, .62), 'verde')
+    m.esfera((0, 4.6, 0), .8, 'verde', datos, sub=1)
+    m.anillo((0, 4.6, 0), 1.15, .12, 'acero', datos, n=26)
+    m.anillo((0, 4.6, 0), 1.35, .09, 'acero', datos, n=26, eje='x')
+    return m
+
+
+def reliquia():
+    """Obelisco de una cámara de reliquias; lo usa quien lo ocupa."""
+    m = Malla()
+    m.hueso('NPB0301')
+    alma = m.hueso('Alma', (0, 4.3, 0), 0)
+    m.tubo((0, 0, 0), (0, .5, 0), 2.6, 2.2, 'roca_dura', n=6)
+    m.tubo((0, .5, 0), (0, 1.0, 0), 1.8, 1.4, 'metal', n=6)
+    m.anillo((0, .75, 0), 1.95, .14, 'equipo', n=24)
+    for k in range(3):
+        t = 2 * math.pi * k / 3
+        d = np.array((math.cos(t), 0, math.sin(t)))
+        m.tubo(d * 1.7 + (0, .4, 0), d * 2.1 + (0, 3.0, 0), .36, .24, 'roca_dura', n=5)
+        m.tubo(d * 2.1 + (0, 3.0, 0), d * 1.3 + (0, 5.4, 0), .24, .02, 'acero', n=5)
+    m.cristal((0, 2.4, 0), (0, 1, 0), 3.6, .72, 'cristal', alma)
+    m.cristal((0, 3.4, 0), (0, -1, 0), 1.8, .72, 'cristal', alma)
+    m.anillo((0, 4.0, 0), 1.25, .1, 'equipo', alma, n=24)
     return m
 
 
@@ -528,6 +580,8 @@ def main():
         ('units/NPL0201/NPL0201', portanucleo()),
         ('units/NPB0101/NPB0101', nucleo()),
         ('units/NPB0201/NPB0201', nido()),
+        ('units/NPB0301/NPB0301', reliquia()),
+        ('units/NPB0401/NPB0401', archivo()),
         ('props/NP_Terminal/NP_Terminal', terminal()),
         ('props/NP_Roca/NP_Roca', roca(3, 'roca')),
         ('props/NP_RocaDura/NP_RocaDura', roca(8, 'roca_dura', alto=.9)),

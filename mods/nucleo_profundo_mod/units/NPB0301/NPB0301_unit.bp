@@ -1,0 +1,58 @@
+UnitBlueprint{
+    Description = "Relic",
+    Audio = {
+        Destroyed   = Sound { Bank = 'UELDestroy', Cue = 'UEB_Destroy_Huge',        LodCutoff = 'UnitMove_LodCutoff' },
+        UISelection = Sound { Bank = 'Interface',  Cue = 'UEF_Select_Structure', LodCutoff = 'UnitMove_LodCutoff' },
+    },
+    AverageDensity = 10000,
+    Categories = { "SELECTABLE", "STRUCTURE", "TECH2", "UEF", "VISIBLETORECON" },
+    Defense = { ArmorType = "Structure", EconomyThreatLevel = 50, SurfaceThreatLevel = 10, Health = 5000, MaxHealth = 5000 },
+    Display = {
+        Mesh = {
+            IconFadeInZoom = 130,
+            LODs = {
+                {
+                    LODCutoff = 500,
+                    ShaderName = "Unit",
+                    AlbedoName = "/mods/nucleo_profundo_mod/textures/np_atlas_albedo.dds",
+                    SpecularName = "/mods/nucleo_profundo_mod/textures/np_atlas_specteam.dds",
+                    NormalsName = "/mods/nucleo_profundo_mod/textures/np_atlas_normalsts.dds",
+                },
+            },
+        },
+        UniformScale = 0.7,
+    },
+    Economy = { BuildCostEnergy = 10000, BuildCostMass = 800, BuildTime = 3000 },
+    Footprint = { SizeX = 3, SizeZ = 3 },
+    General = {
+        CommandCaps = {},
+        FactionName = "UEF",
+        Icon = "land",
+        SelectionPriority = 5,
+        UnitName = "Relic",
+    },
+    Intel = {
+        VisionRadius = 26,
+    },
+    LifeBarHeight = 0.12,
+    LifeBarOffset = 1,
+    LifeBarSize = 3.5,
+    Physics = {
+        BuildOnLayerCaps = { LAYER_Land = true },
+        DragCoefficient = 0.2,
+        MaxGroundVariation = 5,
+        MotionType = "RULEUMT_None",
+        SkirtOffsetX = 0,
+        SkirtOffsetZ = 0,
+        SkirtSizeX = 3,
+        SkirtSizeZ = 3,
+    },
+    SelectionSizeX = 2.5,
+    SelectionSizeZ = 2.5,
+    SelectionThickness = 0.4,
+    SizeX = 3,
+    SizeY = 6,
+    SizeZ = 3,
+    StrategicIconName = "icon_structure_intel",
+    StrategicIconSortPriority = 50,
+}

@@ -1,28 +1,55 @@
 -- The map's own lobby options. `default` is the position inside `values`.
+-- No percent signs in these texts: FAF's lobby runs them through string.format,
+-- fails, and leaves that option and the next ones empty.
 options = {
     {
-        default = 1, label = "Mode", key = 'NPModo', pref = 'DeepCore_Mode',
-        help = "Standard has no time limit. In Rush the mountain collapses when the timer ends; each Archive claimed adds 2 minutes",
+        default = 1, label = "Map size", key = 'NPTam', pref = 'DeepCore_Size',
+        help = "The start is the same. It decides how much rock there is around it once the map expands",
         values = {
-            { text = "Standard", help = "No time limit", key = 0 },
-            { text = "Rush: 30 minutes", help = "Get the Core out in time", key = 30 },
-            { text = "Rush: 25 minutes", help = "Get the Core out in time", key = 25 },
-            { text = "Rush: 20 minutes", help = "For people who know the map", key = 20 },
+            { text = "10x10", help = "About 25 rooms", key = 10 },
+            { text = "20x20", help = "Twice as wide, with many more rooms. Better with 3 or more players", key = 20 },
         },
     },
     {
         default = 2, label = "Difficulty", key = 'NPDificultad', pref = 'DeepCore_Difficulty',
-        help = "How strong attacks, nests and the guardian are. They also grow with the number of players",
+        help = "How strong everything is. It also grows with the number of players. Two or more are recommended",
         values = {
-            { text = "Easy", help = "A third fewer enemies", key = 1 },
+            { text = "Easy", help = "A third fewer enemies. Good for playing alone", key = 1 },
             { text = "Normal", help = "The intended strength", key = 2 },
-            { text = "Hard", help = "40 % more enemies", key = 3 },
+            { text = "Hard", help = "Almost half as many enemies again", key = 3 },
             { text = "Nightmare", help = "Almost twice the enemies", key = 4 },
         },
     },
     {
+        default = 1, label = "Countdown", key = 'NPReloj', pref = 'DeepCore_Countdown',
+        help = "Time to win. Each Archive you lose takes 5 minutes away",
+        values = {
+            { text = "45 minutes", help = "The intended time", key = 45 },
+            { text = "60 minutes", help = "For the 20x20 map, or a calmer game", key = 60 },
+            { text = "30 minutes", help = "In a hurry", key = 30 },
+            { text = "20 minutes", help = "For people who know the map", key = 20 },
+            { text = "Off", help = "No time limit", key = 0 },
+        },
+    },
+    {
+        default = 1, label = "When time runs out", key = 'NPFinal', pref = 'DeepCore_TimeOut',
+        help = "What happens when the countdown reaches zero",
+        values = {
+            { text = "The Reaping", help = "Huge machines dig in from the edges of the map to kill your commanders. You can still win", key = 0 },
+            { text = "Defeat", help = "The mountain collapses and the game is lost", key = 1 },
+        },
+    },
+    {
+        default = 1, label = "Votes", key = 'NPVoto', pref = 'DeepCore_Votes',
+        help = "Players vote inside the game: map size, difficulty and countdown at the start, and which power each relic gives",
+        values = {
+            { text = "On", help = "The lobby settings win ties, and count if nobody votes", key = 1 },
+            { text = "Off", help = "Always use the lobby settings", key = 0 },
+        },
+    },
+    {
         default = 2, label = "Action", key = 'NPRitmo', pref = 'DeepCore_Pace',
-        help = "How often something breaks through the walls, even if nobody digs",
+        help = "How often something breaks through the walls, and how fast nests breed",
         values = {
             { text = "Calm", help = "A breach every 2-3 minutes", key = 0.6 },
             { text = "Normal", help = "A breach every 75-115 seconds", key = 1 },
@@ -60,12 +87,12 @@ options = {
     },
     {
         default = 1, label = "Anti-air", key = 'NPAA', pref = 'DeepCore_AA',
-        help = "There are no aircraft underground, so by default anti-air is hidden from the build menus",
-        values = { { text = "Off", help = "Hidden", key = 0 }, { text = "On", help = "Allowed", key = 1 } },
+        help = "There are no aircraft underground, so nobody needs it",
+        values = { { text = "Off", help = "Nobody can build it", key = 0 }, { text = "On", help = "Allowed", key = 1 } },
     },
     {
         default = 1, label = "Cutscenes", key = 'NPCutscenes', pref = 'DeepCore_Cutscenes',
-        help = "Short camera moves at the start and when a new area opens. Everyone can skip them with a click",
-        values = { { text = "On", help = "Show them", key = 1 }, { text = "Off", help = "Never move the camera", key = 0 } },
+        help = "Short camera sequences. Each player can skip them",
+        values = { { text = "On", help = "Show them", key = 1 }, { text = "Off", help = "Never move my camera", key = 0 } },
     },
 }

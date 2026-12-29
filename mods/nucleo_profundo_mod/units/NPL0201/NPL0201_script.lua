@@ -1,9 +1,10 @@
-local LandUnit = import("/lua/defaultunits.lua").MobileUnit
+local HoverUnit = import("/lua/defaultunits.lua").MobileUnit
 
-NPL0201 = ClassUnit(LandUnit) {
+NPL0201 = ClassUnit(HoverUnit) {
     OnCreate = function(self)
-        LandUnit.OnCreate(self)
+        HoverUnit.OnCreate(self)
         self.Trash:Add(CreateRotator(self, 'Orbe', 'y', nil, 40, 40, 40))
+        self.Trash:Add(CreateRotator(self, 'Anillo1', 'x', nil, 60, 60, 60))
     end,
 }
 

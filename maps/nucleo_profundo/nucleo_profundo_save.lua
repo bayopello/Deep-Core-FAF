@@ -11,70 +11,70 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 312.5, 20.0, 243.5 ),
+                    ['position'] = VECTOR3( 568.5, 20.0, 499.5 ),
                 },
                 ['ARMY_2'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 208.5, 20.0, 277.5 ),
+                    ['position'] = VECTOR3( 464.5, 20.0, 533.5 ),
                 },
                 ['ARMY_3'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 239.5, 20.0, 219.5 ),
+                    ['position'] = VECTOR3( 495.5, 20.0, 475.5 ),
                 },
                 ['ARMY_4'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 281.5, 20.0, 301.5 ),
+                    ['position'] = VECTOR3( 537.5, 20.0, 557.5 ),
                 },
                 ['ARMY_5'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 208.5, 20.0, 243.5 ),
+                    ['position'] = VECTOR3( 464.5, 20.0, 499.5 ),
                 },
                 ['ARMY_6'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 312.5, 20.0, 277.5 ),
+                    ['position'] = VECTOR3( 568.5, 20.0, 533.5 ),
                 },
                 ['ARMY_7'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 281.5, 20.0, 219.5 ),
+                    ['position'] = VECTOR3( 537.5, 20.0, 475.5 ),
                 },
                 ['ARMY_8'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 239.5, 20.0, 301.5 ),
+                    ['position'] = VECTOR3( 495.5, 20.0, 557.5 ),
                 },
                 ['ARMY_9'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 260.5, 20.0, 271.5 ),
+                    ['position'] = VECTOR3( 516.5, 20.0, 527.5 ),
                 },
                 ['ARMY_10'] = {
                     ['color'] = STRING( 'ff800080' ),
                     ['prop'] = STRING( '/env/common/props/markers/M_Blank_prop.bp' ),
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 260.5, 20.0, 272.5 ),
+                    ['position'] = VECTOR3( 516.5, 20.0, 528.5 ),
                 },
                 ['NP_M1_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -85,7 +85,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 302.5, 20.0, 239.5 ),
+                    ['position'] = VECTOR3( 558.5, 20.0, 495.5 ),
                 },
                 ['NP_M1_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -96,7 +96,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 302.5, 20.0, 248.5 ),
+                    ['position'] = VECTOR3( 558.5, 20.0, 504.5 ),
                 },
                 ['NP_M1_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -107,7 +107,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 322.5, 20.0, 239.5 ),
+                    ['position'] = VECTOR3( 578.5, 20.0, 495.5 ),
                 },
                 ['NP_M1_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -118,7 +118,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 322.5, 20.0, 248.5 ),
+                    ['position'] = VECTOR3( 578.5, 20.0, 504.5 ),
                 },
                 ['NP_M2_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -129,7 +129,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 198.5, 20.0, 273.5 ),
+                    ['position'] = VECTOR3( 454.5, 20.0, 529.5 ),
                 },
                 ['NP_M2_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -140,7 +140,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 198.5, 20.0, 282.5 ),
+                    ['position'] = VECTOR3( 454.5, 20.0, 538.5 ),
                 },
                 ['NP_M2_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -151,7 +151,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 218.5, 20.0, 273.5 ),
+                    ['position'] = VECTOR3( 474.5, 20.0, 529.5 ),
                 },
                 ['NP_M2_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -162,7 +162,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 218.5, 20.0, 282.5 ),
+                    ['position'] = VECTOR3( 474.5, 20.0, 538.5 ),
                 },
                 ['NP_M3_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -173,7 +173,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 229.5, 20.0, 215.5 ),
+                    ['position'] = VECTOR3( 485.5, 20.0, 471.5 ),
                 },
                 ['NP_M3_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -184,7 +184,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 229.5, 20.0, 224.5 ),
+                    ['position'] = VECTOR3( 485.5, 20.0, 480.5 ),
                 },
                 ['NP_M3_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -195,7 +195,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 249.5, 20.0, 215.5 ),
+                    ['position'] = VECTOR3( 505.5, 20.0, 471.5 ),
                 },
                 ['NP_M3_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -206,7 +206,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 249.5, 20.0, 224.5 ),
+                    ['position'] = VECTOR3( 505.5, 20.0, 480.5 ),
                 },
                 ['NP_M4_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -217,7 +217,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 271.5, 20.0, 297.5 ),
+                    ['position'] = VECTOR3( 527.5, 20.0, 553.5 ),
                 },
                 ['NP_M4_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -228,7 +228,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 271.5, 20.0, 306.5 ),
+                    ['position'] = VECTOR3( 527.5, 20.0, 562.5 ),
                 },
                 ['NP_M4_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -239,7 +239,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 291.5, 20.0, 297.5 ),
+                    ['position'] = VECTOR3( 547.5, 20.0, 553.5 ),
                 },
                 ['NP_M4_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -250,7 +250,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 291.5, 20.0, 306.5 ),
+                    ['position'] = VECTOR3( 547.5, 20.0, 562.5 ),
                 },
                 ['NP_M5_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -261,7 +261,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 198.5, 20.0, 239.5 ),
+                    ['position'] = VECTOR3( 454.5, 20.0, 495.5 ),
                 },
                 ['NP_M5_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -272,7 +272,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 198.5, 20.0, 248.5 ),
+                    ['position'] = VECTOR3( 454.5, 20.0, 504.5 ),
                 },
                 ['NP_M5_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -283,7 +283,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 218.5, 20.0, 239.5 ),
+                    ['position'] = VECTOR3( 474.5, 20.0, 495.5 ),
                 },
                 ['NP_M5_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -294,7 +294,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 218.5, 20.0, 248.5 ),
+                    ['position'] = VECTOR3( 474.5, 20.0, 504.5 ),
                 },
                 ['NP_M6_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -305,7 +305,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 302.5, 20.0, 273.5 ),
+                    ['position'] = VECTOR3( 558.5, 20.0, 529.5 ),
                 },
                 ['NP_M6_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -316,7 +316,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 302.5, 20.0, 282.5 ),
+                    ['position'] = VECTOR3( 558.5, 20.0, 538.5 ),
                 },
                 ['NP_M6_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -327,7 +327,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 322.5, 20.0, 273.5 ),
+                    ['position'] = VECTOR3( 578.5, 20.0, 529.5 ),
                 },
                 ['NP_M6_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -338,7 +338,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 322.5, 20.0, 282.5 ),
+                    ['position'] = VECTOR3( 578.5, 20.0, 538.5 ),
                 },
                 ['NP_M7_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -349,7 +349,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 271.5, 20.0, 215.5 ),
+                    ['position'] = VECTOR3( 527.5, 20.0, 471.5 ),
                 },
                 ['NP_M7_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -360,7 +360,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 271.5, 20.0, 224.5 ),
+                    ['position'] = VECTOR3( 527.5, 20.0, 480.5 ),
                 },
                 ['NP_M7_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -371,7 +371,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 291.5, 20.0, 215.5 ),
+                    ['position'] = VECTOR3( 547.5, 20.0, 471.5 ),
                 },
                 ['NP_M7_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -382,7 +382,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 291.5, 20.0, 224.5 ),
+                    ['position'] = VECTOR3( 547.5, 20.0, 480.5 ),
                 },
                 ['NP_M8_1'] = {
                     ['size'] = FLOAT( 1 ),
@@ -393,7 +393,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 229.5, 20.0, 297.5 ),
+                    ['position'] = VECTOR3( 485.5, 20.0, 553.5 ),
                 },
                 ['NP_M8_2'] = {
                     ['size'] = FLOAT( 1 ),
@@ -404,7 +404,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 229.5, 20.0, 306.5 ),
+                    ['position'] = VECTOR3( 485.5, 20.0, 562.5 ),
                 },
                 ['NP_M8_3'] = {
                     ['size'] = FLOAT( 1 ),
@@ -415,7 +415,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 249.5, 20.0, 297.5 ),
+                    ['position'] = VECTOR3( 505.5, 20.0, 553.5 ),
                 },
                 ['NP_M8_4'] = {
                     ['size'] = FLOAT( 1 ),
@@ -426,7 +426,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Mass_prop.bp' ),
                     ['type'] = STRING( 'Mass' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 249.5, 20.0, 306.5 ),
+                    ['position'] = VECTOR3( 505.5, 20.0, 562.5 ),
                 },
                 ['NP_H1'] = {
                     ['size'] = FLOAT( 3 ),
@@ -437,7 +437,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Hydrocarbon_prop.bp' ),
                     ['type'] = STRING( 'Hydrocarbon' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 330.5, 20.0, 260.5 ),
+                    ['position'] = VECTOR3( 586.5, 20.0, 516.5 ),
                 },
                 ['NP_H2'] = {
                     ['size'] = FLOAT( 3 ),
@@ -448,7 +448,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Hydrocarbon_prop.bp' ),
                     ['type'] = STRING( 'Hydrocarbon' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 189.5, 20.0, 260.5 ),
+                    ['position'] = VECTOR3( 445.5, 20.0, 516.5 ),
                 },
                 ['NP_H3'] = {
                     ['size'] = FLOAT( 3 ),
@@ -459,7 +459,7 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Hydrocarbon_prop.bp' ),
                     ['type'] = STRING( 'Hydrocarbon' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 260.5, 20.0, 206.5 ),
+                    ['position'] = VECTOR3( 516.5, 20.0, 462.5 ),
                 },
                 ['NP_H4'] = {
                     ['size'] = FLOAT( 3 ),
@@ -470,12 +470,12 @@ Scenario = {
                     ['prop'] = STRING( '/env/common/props/markers/M_Hydrocarbon_prop.bp' ),
                     ['type'] = STRING( 'Hydrocarbon' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 260.5, 20.0, 314.5 ),
+                    ['position'] = VECTOR3( 516.5, 20.0, 570.5 ),
                 },
                 ['ASCENSOR'] = {
                     ['type'] = STRING( 'Blank Marker' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( 260, 20.0, 260 ),
+                    ['position'] = VECTOR3( 516, 20.0, 516 ),
                 },
             },
         },
