@@ -1,0 +1,33 @@
+PropBlueprint {
+    Categories = { 'INVULNERABLE', 'RECLAIMABLE' },
+    Defense = { Health = 500, MaxHealth = 500 },
+    Display = {
+        Mesh = {
+            IconFadeInZoom = 4,
+            LODs = {
+                {
+                    LODCutoff = 130,
+                    ShaderName = 'Unit',
+                    AlbedoName = "NP_Caja_albedo.dds",
+                    SpecularName = "NP_Caja_specteam.dds",
+                    NormalsName = "NP_Caja_normalsts.dds",
+                },
+                {
+                    LODCutoff = 520,
+                    ShaderName = 'Unit',
+                    AlbedoName = "NP_Caja_albedo.dds",
+                    SpecularName = "NP_Caja_specteam.dds",
+                    NormalsName = "NP_Caja_normalsts.dds",
+                },
+            },
+        },
+        UniformScale = 1.2,
+    },
+    -- the map script sets the real value with SetMaxReclaimValues
+    Economy = { ReclaimEnergyMax = 0, ReclaimMassMax = 1500, ReclaimTimeMultiplier = 1 },
+    Interface = { HelpText = 'Ore crate: reclaim it for a lot of mass' },
+    Physics = { BlockPath = false },
+    SizeX = 2.4,
+    SizeY = 1.4,
+    SizeZ = 2.1,
+}

@@ -1,0 +1,12 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'Chthon', Cue = 'Acid_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CYBRAN", "PROJECTILE", "DIRECTFIRE" },
+    Display = { NoGenericScorchSplats = true, StrategicIconSize = 1, UniformScale = 0.1 },
+    General = { Category = "Direct Fire", EntityCategory = { "CYBRAN", "PROJECTILE", "DIRECTFIRE" }, Faction = "Cybran", Weapon = "Acid" },
+    NPFx = { trail = { "acid_ball", "acid_trail" }, impact = { "acid_drops", "acid_splash", "acid_flash", "acid_ring" }, scale = 0.85 },
+    NPGround = { kind = "acid", radius = 2.3, seconds = 6, damage = 24 },
+    NPInfect = 8,
+    NPPetrify = 2,
+    NPReach = 2.2,
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

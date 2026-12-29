@@ -35,7 +35,7 @@ options = {
         default = 1, label = "When time runs out", key = 'NPFinal', pref = 'DeepCore_TimeOut',
         help = "What happens when the countdown reaches zero",
         values = {
-            { text = "The Reaping", help = "Huge machines dig in from the edges of the map to kill your commanders. You can still win", key = 0 },
+            { text = "The Reaping", help = "Huge creatures dig in from the edges of the map to kill your commanders. You can still win", key = 0 },
             { text = "Defeat", help = "The mountain collapses and the game is lost", key = 1 },
         },
     },

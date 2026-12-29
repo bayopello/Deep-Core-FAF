@@ -12,10 +12,10 @@ local LayoutHelpers = import('/lua/maui/layouthelpers.lua')
 local Bitmap = import('/lua/maui/bitmap.lua').Bitmap
 local Group = import('/lua/maui/group.lua').Group
 local WrapText = import('/lua/maui/text.lua').WrapText
+local Blocks = import('/mods/nucleo_profundo_mod/lua/ui/blocks.lua')
 
 local WIDTH = 300
-local BACK, EDGE = 'd0100d0b', 'ff6b5236'
-local TEXT, SOFT = 'fff1e8da', 'ffa8998a'
+local BACK, EDGE, TEXT, SOFT = Blocks.BACK, Blocks.EDGE, Blocks.TEXT, Blocks.SOFT
 local COLOR = { bien = 'ff7ddc8c', alerta = 'ffff6a3c', eco = 'ff6fd0ff' }
 local MARK = { ascensor = 'ffffd24a', nucleo = 'ff5fe6ff', sala = 'ff7ddc8c', oculta = 'ffa8998a', punto = 'ff62b8ff', enemigo = 'ffff5030' }
 local MAX_NEWS = 4
@@ -23,81 +23,7 @@ local MAX_NEWS = 4
 local panel, root, news = nil, nil, {}
 local S = LayoutHelpers.ScaleNumber
 
--- building blocks ------------------------------------------------------------
-
-local function solid(parent, c)
-    local b = Bitmap(parent)
-    b:SetSolidColor(c)
-    b:DisableHitTest()
-    return b
-end
-
-local function label(parent, t, size, c, font)
-    local x = UIUtil.CreateText(parent, t, size, font or UIUtil.bodyFont)
-    x:SetColor(c or TEXT)
-    x:SetDropShadow(true)
-    x:DisableHitTest()
-    return x
-end
-
-local function frame(g, back)
-    local f = solid(g, back or BACK)
-    LayoutHelpers.FillParent(f, g)
-    f.Depth:Set(function() return g.Depth() end)
-    local l = solid(g, EDGE)
-    LayoutHelpers.AtLeftTopIn(l, g)
-    l.Bottom:Set(g.Bottom)
-    LayoutHelpers.SetWidth(l, 3)
-    g.line = l
-end
-
--- A bar: `Put(0..1, colour)`
-local function bar(parent, width, height)
-    local g = Group(parent)
-    LayoutHelpers.SetDimensions(g, width, height)
-    local f = solid(g, 'ff2a221b')
-    LayoutHelpers.FillParent(f, g)
-    local r = solid(g, 'ff7ddc8c')
-    LayoutHelpers.AtLeftTopIn(r, g)
-    r.Bottom:Set(g.Bottom)
-    LayoutHelpers.DepthOverParent(r, f, 1)
-    r.Width:Set(1)
-    g.Put = function(self, v, c)
-        local part = math.max(0, math.min(1, v))
-        r.Width:Set(function() return math.max(1, math.floor(g.Width() * part)) end)
-        r:SetSolidColor(c)
-    end
-    return g
-end
-
--- Wrapped text under `above`; returns the last line.
-local function paragraph(parent, above, t, size, width, c, gap)
-    local probe = label(parent, '', size)
-    local last = above
-    for k, line in ipairs(WrapText(t, S(width), function(s) return probe:GetStringAdvance(s) end)) do
-        local l = label(parent, line, size, c)
-        LayoutHelpers.Below(l, last, k == 1 and (gap or 1) or 1)
-        LayoutHelpers.DepthOverParent(l, parent, 5)
-        last = l
-    end
-    probe:Destroy()
-    return last
-end
-
-local function button(parent, t, width, onClick)
-    local b = Bitmap(parent)
-    b:SetSolidColor('ff3a4d5c')
-    LayoutHelpers.SetDimensions(b, width, 32)
-    local l = label(b, t, 16)
-    LayoutHelpers.AtCenterIn(l, b)
-    LayoutHelpers.DepthOverParent(l, b, 1)
-    b.HandleEvent = function(self, ev)
-        if ev.Type == 'MouseEnter' then self:SetSolidColor('ff55748a') return true
-        elseif ev.Type == 'MouseExit' then self:SetSolidColor('ff3a4d5c') return true
-        elseif ev.Type == 'ButtonPress' then onClick() return true end
-    end
-    return b
-end
+local solid, label, frame, bar, paragraph, button = Blocks.Solid, Blocks.Label, Blocks.Frame, Blocks.Bar, Blocks.Paragraph, Blocks.Button
 
 local function clock(s) return string.format('%d:%02d', math.floor(s / 60), math.mod(s, 60)) end
 
@@ -106,10 +32,10 @@ local function clock(s) return string.format('%d:%02d', math.floor(s / 60), math
 local help = nil
 local HELP = {
     { 'Your mission', 'Find the Core hidden in this mountain, beat its guardian and bring the Core back to the ELEVATOR in the middle of the map. You lose if every commander dies.', 'nucleo' },
-    { '1.  Dig', 'Order an excavator, an engineer or your commander to RECLAIM the boulders in the walls. Excavators tunnel straight on by themselves. Build more in any land factory.', 'ascensor' },
-    { '2.  Explore and claim rooms', 'Rooms are hidden in the rock and change every game; an Echo tells you when one is close. Walk a unit up to the green terminal to claim the reward: mass, relics, allies or tech.', 'sala' },
+    { '1.  Dig', 'Order an excavator, an engineer or your commander to RECLAIM the boulders in the walls. Excavators tunnel straight on by themselves. Build more in any land factory. Reclaim the two ore crates by your base first.', 'ascensor' },
+    { '2.  Explore and claim rooms', 'Rooms are hidden in the rock and change every game; an Echo tells you when one is close. Walk a unit up to the green terminal to claim the reward: crates full of mass to reclaim, relics, allies or tech.', 'sala' },
     { '3.  Hold what you take', 'Archives unlock tech. If one is destroyed you lose 5 minutes and the guardian grows stronger. Relics work for whoever stands next to them, so leave somebody there.', 'punto' },
-    { '4.  Mind the noise and the nests', 'Digging fills the noise bar, and when it is full a nest attacks. Nests breed all the time, fight back, and burst into living bombs when they die. Each one you kill weakens every attack.', 'enemigo' },
+    { '4.  Mind the noise and the nests', 'Digging fills the noise bar, and when it is full a nest attacks. Nests breed all the time, fight back, and burst into living bombs when they die. Each one you kill weakens every attack. Rest the mouse on a creature to read what it does; an engineer can capture it, and then it uses its abilities for you.', 'enemigo' },
     { '5.  Take the Core before time runs out', 'The T2 Archive expands the map, the T3 Archive opens the vault. Beat the Warden, hold a unit by the Core and escort it home. When the countdown ends, the Reaping begins.', 'nucleo' },
 }
 

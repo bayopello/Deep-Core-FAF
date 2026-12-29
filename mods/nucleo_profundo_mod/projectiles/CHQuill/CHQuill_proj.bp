@@ -1,0 +1,8 @@
+ProjectileBlueprint {
+    Audio = {  },
+    Categories = { "CYBRAN", "PROJECTILE", "DIRECTFIRE" },
+    Display = { NoGenericScorchSplats = true, StrategicIconSize = 1, UniformScale = 0.1 },
+    General = { Category = "Direct Fire", EntityCategory = { "CYBRAN", "PROJECTILE", "DIRECTFIRE" }, Faction = "Cybran", Weapon = "Quill" },
+    NPFx = { trail = {  }, tail = "quill", impact = { "gore_drops" }, scale = 0.35 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

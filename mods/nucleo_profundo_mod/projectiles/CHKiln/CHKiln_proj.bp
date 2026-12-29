@@ -1,0 +1,20 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'Chthon', Cue = 'Kiln_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CYBRAN", "PROJECTILE", "DIRECTFIRE" },
+    Display = { NoGenericScorchSplats = true, StrategicIconSize = 1, UniformScale = 0.1 },
+    General = {
+        Category = "Direct Fire",
+        EntityCategory = { "CYBRAN", "PROJECTILE", "DIRECTFIRE" },
+        Faction = "Cybran",
+        Weapon = "Spore Shell",
+    },
+    NPFx = {
+        trail = { "slag_ball", "slag_trail" },
+        impact = { "slag_drops", "slag_splash", "slag_flash", "slag_ring", "hatch" },
+        scale = 0.9,
+    },
+    NPGround = { kind = "fungus", radius = 3.4, seconds = 18, damage = 12, chance = 0.5 },
+    NPInfect = 8,
+    NPReach = 2.6,
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

@@ -1,5 +1,19 @@
 # Changelog
 
+## 4
+
+- A new enemy, the Chthon: twelve creatures made for this mode, with their own
+  models, animations, sounds and abilities. They replace the borrowed units.
+- Infection: what dies infected leaves no wreck. A creature hatches from it.
+- Rest the mouse on a creature and a card explains what it does.
+- Engineers can capture creatures. Their abilities can be used by hand from a bar,
+  or left on automatic, and can be given keys.
+- Ore crates instead of mass deposits: 2000 mass each in the ore stores near the
+  base and 3500 in the far ones, which also give every player more storage. There
+  are two by every commander, and lost ones buried in the rock. The four deposits
+  of each base stay.
+- The Warden, the champions and the Reapers cannot be captured.
+
 ## 3
 
 - Really different mountains: one-player games always used the same random

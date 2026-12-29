@@ -2,11 +2,14 @@
 
 A mod and map featuring a new game mode where you have to dig to find a relic.
 
-Co-op campaign for 1 to 8 players (2 or more recommended) against the mountain,
-made for [RTS Core Engine](https://github.com/ThomasMonkman/rts-core-engine).
+Co-op campaign for 1 to 8 players (2 or more recommended) against the mountain
+and what lives in it, made for
+[RTS Core Engine](https://github.com/ThomasMonkman/rts-core-engine).
 It has not been tested on regular FAF yet.
 
-## [⬇ Download Deep Core v3](https://github.com/bayopello/Deep-Core-FAF/raw/main/download/deep_core_v3.zip)
+By **Bayopello**.
+
+## [⬇ Download Deep Core v4](https://github.com/bayopello/Deep-Core-FAF/raw/main/download/deep_core_v4.zip)
 
 ![An Archive and a relic, two of the things you have to protect](docs/archive.jpg)
 
@@ -29,6 +32,8 @@ the elevator in the middle of the map. You lose if every commander dies.
 
 - **Dig.** Order an excavator, an engineer or your commander to reclaim the
   boulders in the walls. Excavators go on by themselves.
+- **Reclaim the ore crates.** They are full of mass: two next to every commander,
+  3 to 6 in each ore store, and now and then one buried in the rock.
 - **Explore.** Rooms and the Core change every game. Keep a unit next to the green
   terminal for about 6 seconds to claim the reward.
 - **Protect the Archives.** They unlock T2 and T3. If one is destroyed you lose 5
@@ -40,14 +45,49 @@ the elevator in the middle of the map. You lose if every commander dies.
 - **Mind the noise.** Digging fills the noise bar. When it is full, a nest attacks.
 - **Take the Core.** Beat the Warden, keep a unit by the Core for 40 seconds and
   escort it home. It floats, but it cannot cross rock.
-- **Watch the clock.** When the countdown ends the Reaping begins: huge machines
+- **Watch the clock.** When the countdown ends the Reaping begins: huge creatures
   dig in from the edges to kill the commanders. You can still win.
 
 The **?** button on the panel explains this during the game.
 
+![Ore crates](docs/crates.jpg)
+
 ![The vote that opens the game](docs/vote.jpg)
 
 ![Digging out of the starting cave](docs/digging.jpg)
+
+## The Chthon
+
+The mountain has its own faction: twelve creatures with their own models, voices and
+abilities. For now they are only the enemy.
+
+![The twelve creatures](docs/chthon.jpg)
+
+**What does that one do?** Rest the mouse on it, and a card explains what it is for,
+its abilities with their numbers, and when it uses them.
+
+**Capture them.** An engineer can capture a creature, and from then on it obeys you.
+With one selected, its abilities are on the bar at the bottom left:
+
+![The bar and a card](docs/abilities.jpg)
+
+- **Left click** uses it. Some ask for a place, an enemy or a wreck to click.
+- **Right click**, or the AUTO button, switches between automatic and manual. On
+  automatic the creature chooses the moment, but it never drops an order of yours.
+- They can have keys too: look for "Chthon" in the key bindings (F1).
+
+| Creature | Ability |
+| --- | --- |
+| Borer | **Devour**: eats a wreck and gives birth to Skitters and Slagtails |
+| Lurcher | **Hunt**: circles its prey, shooting, until it is dead |
+| Ramback | **Charge**: a straight run that throws units aside and breaks buildings |
+| Cinder Tick | **Burst**: 1000 damage around it, and fungus that infects |
+| Shepherd | **Bloom**: heals everything around it at once, and cures infection |
+| Veilcap | **Thick fog**: its herd stays hidden even while it fights |
+| Mantle | **Ambush**: disappears, and jumps out with a cut that does 2.6 times the damage |
+| Kiln Weaver | **Seed**: covers a place with fungus |
+| Basilisk | **Petrify**: turns an enemy to stone for 4 seconds |
+| The Warden | **Roar**: the hive goes wild. It cannot be captured |
 
 ## Lobby options
 
@@ -72,8 +112,8 @@ M28AI works as an ally: it digs, fights and can finish the campaign on Easy.
 | Folder | Contents |
 | --- | --- |
 | `maps/nucleo_profundo` | The map. The rules are in `nucleo_profundo_script.lua` |
-| `mods/nucleo_profundo_mod` | Units, rocks, textures and interface |
-| `tools` | Python scripts that made the map and the models |
+| `mods/nucleo_profundo_mod` | Units, rocks, textures, sounds and interface |
+| `tools` | The scripts that made the map, the models, the effects and the sounds. [How the Chthon are made](tools/chthon/README.md) |
 | `download` | The zip of each version, ready to install |
 | `docs` | Screenshots and the README that goes in the download |
 

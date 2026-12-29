@@ -1,0 +1,11 @@
+TrailEmitterBlueprint {
+    BlendMode = 3,
+    LODCutoff = 180,
+    Lifetime = -1,
+    RampTexture = "/mods/nucleo_profundo_mod/textures/ch_ember.dds",
+    RepeatTexture = "/textures/particles/railgun_trail_01.dds",
+    Size = 0.11,
+    SortOrder = 0,
+    TextureRepeatRate = 1,
+    TrailLength = 5,
+}

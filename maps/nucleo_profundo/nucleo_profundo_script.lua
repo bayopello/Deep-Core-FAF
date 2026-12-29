@@ -37,6 +37,7 @@ local ScenarioUtils = import('/lua/sim/ScenarioUtilities.lua')
 local ScenarioFramework = import('/lua/ScenarioFramework.lua')
 local Entity = import('/lua/sim/Entity.lua').Entity
 local Game = import('/lua/game.lua')
+local Chthon = import('/mods/nucleo_profundo_mod/lua/chthon.lua')
 
 -- 1. Settings -----------------------------------------------------------------
 
@@ -62,6 +63,14 @@ local ROCKS = {
     rich   = { bp = MOD .. '/props/NP_RocaRica/NP_RocaRica_prop.bp', work = 120, mass = 80, health = 2500 },
 }
 
+-- Ore crates: how much mass each one holds.
+local CRATE = {
+    start = 1000,              -- two next to every commander
+    lost = 1500,               -- hidden in the rock
+    store = { 2000, 3500 },    -- in an ore store, by ring
+    chance = 0.03,             -- of finding a lost one behind a boulder
+}
+
 local NOISE_ENGINEER, NOISE_EXCAVATOR, NOISE_BLAST, NOISE_ROOM = 2, 5, 7, 6
 local NOISE_DECAY = 0.5        -- per second
 local NOISE_AFTER_ATTACK = 30
@@ -79,15 +88,20 @@ local START_VOTE, RELIC_VOTE = 25, 15
 local BREACH_FIRST = 150       -- seconds until the first breach
 local BREACH_GAP = { 75, 115 } -- seconds between breaches (divided by the pace)
 
--- What each creature costs, to spend an attack's strength.
+-- The brood: what each creature costs, to spend an attack's strength, the
+-- levels it comes at, and how many of the ones that help go in one group.
 local CREATURES = {
-    { bp = 'url0106', cost = 1,   from = 1, to = 5 },
-    { bp = 'url0107', cost = 1.6, from = 1, to = 8 },
-    { bp = 'xrl0302', cost = 2.5, from = 3, to = 14 },
-    { bp = 'url0202', cost = 3.5, from = 3, to = 15 },
-    { bp = 'url0203', cost = 3.5, from = 4, to = 15 },
-    { bp = 'url0303', cost = 9,   from = 7, to = 99 },
-    { bp = 'xrl0305', cost = 14,  from = 9, to = 99 },
+    { bp = 'chl0101', cost = 1,   from = 1,  to = 6 },
+    { bp = 'chl0103', cost = 1.6, from = 1,  to = 9 },
+    { bp = 'chl0105', cost = 1.6, from = 2,  to = 12, max = 1 },
+    { bp = 'chl0203', cost = 2.5, from = 3,  to = 14, max = 4 },
+    { bp = 'chl0201', cost = 3.2, from = 3,  to = 16 },
+    { bp = 'chl0202', cost = 4.8, from = 4,  to = 18 },
+    { bp = 'chl0206', cost = 3.5, from = 5,  to = 99, max = 1 },
+    { bp = 'chl0207', cost = 3.5, from = 5,  to = 99, max = 1 },
+    { bp = 'chl0303', cost = 9,   from = 7,  to = 99 },
+    { bp = 'chl0304', cost = 9,   from = 8,  to = 99, max = 2 },
+    { bp = 'chl0305', cost = 15,  from = 9,  to = 99 },
 }
 
 -- Rooms by ring (1: around the base, 2: the outer ring, after the expansion).
@@ -362,6 +376,12 @@ local function decal(x, z, texture, size)
     CreateDecal({ x, FLOOR, z }, Random(0, 3) * 1.5708, MOD .. '/textures/' .. texture .. '.dds', '', 'Albedo', size, size, 900, 0, -1, 0)
 end
 
+local function crate(x, z, mass)
+    local p = CreatePropHPR(MOD .. '/props/NP_Caja/NP_Caja_prop.bp', x, FLOOR, z, Random(0, 359), 0, 0)
+    p:SetMaxReclaimValues(1, mass, 0)
+    return p
+end
+
 local placeRocks, openRoom     -- (below: they need each other)
 
 -- Opens a list of cells at once.
@@ -458,6 +478,10 @@ local function onDug(i, unit, blast)
     else
         dig({ i })
         echo(i)
+        if Random() < CRATE.chance then
+            crate(x, z, CRATE.lost)
+            news('bien', 'Lost crate', 'An ore crate from the first expedition was buried here. Reclaim it: ' .. CRATE.lost .. ' mass.', { x, FLOOR, z })
+        end
     end
 end
 
@@ -513,7 +537,7 @@ end
 -- 6. Rooms --------------------------------------------------------------------
 
 local TITLES = {
-    vein = 'Mass vein', reactor = 'Geothermal vent', ruin = 'Expedition ruins', nest = 'A nest!', relic = 'Relic chamber',
+    vein = 'Ore store', reactor = 'Geothermal vent', ruin = 'Expedition ruins', nest = 'A nest!', relic = 'Relic chamber',
     archive2 = 'T2 Archive', archive3 = 'T3 Archive', outpost = 'Lost colony', core = 'THE VAULT',
 }
 local FLOORS = {
@@ -675,12 +699,11 @@ local function unlockTech(level)
     end
 end
 
-local function deposit(kind, x, z)
+local function vent(x, z)
     x, z = math.floor(x) + 0.5, math.floor(z) + 0.5
-    local mass = kind == 'Mass'
-    CreateResourceDeposit(kind, x, FLOOR, z, mass and 1 or 3)
-    CreatePropHPR(mass and '/env/common/props/massDeposit01_prop.bp' or '/env/common/props/hydrocarbonDeposit01_prop.bp', x, FLOOR, z, Random(0, 360), 0, 0)
-    CreateSplat({ x, FLOOR, z }, 0, mass and '/env/common/splats/mass_marker.dds' or '/env/common/splats/hydrocarbon_marker.dds', mass and 2 or 6, mass and 2 or 6, mass and 100 or 200, 0, -1, 0)
+    CreateResourceDeposit('Hydrocarbon', x, FLOOR, z, 3)
+    CreatePropHPR('/env/common/props/hydrocarbonDeposit01_prop.bp', x, FLOOR, z, Random(0, 360), 0, 0)
+    CreateSplat({ x, FLOOR, z }, 0, '/env/common/splats/hydrocarbon_marker.dds', 6, 6, 200, 0, -1, 0)
 end
 
 local function ownerOf(unit)
@@ -720,17 +743,20 @@ local FORGED = { 'uel0201', 'uel0202', 'uel0303' }   -- by tech
 
 REWARD = {
     vein = function(s)
-        local n = 2 + s.ring + math.floor(count(players) / 3)
+        local n, mass = 2 + s.ring + math.floor(count(players) / 3), CRATE.store[s.ring]
         for k = 0, n - 1 do
             local a = 6.2832 * k / n
-            deposit('Mass', s.x + math.cos(a) * 9, s.z + math.sin(a) * 9)
+            crate(s.x + math.cos(a) * 7, s.z + math.sin(a) * 7, mass)
         end
+        -- somewhere to keep it (GiveStorage replaces what it gave before)
+        G.store = (G.store or 0) + 1000 * s.ring
+        for _, brain in ipairs(players) do brain:GiveStorage('MASS', G.store) end
         everyone('MASS', 150 * s.ring)
-        return n .. ' mass deposits, and ' .. 150 * s.ring .. ' mass for every player.'
+        return n .. ' ore crates. Reclaim them: ' .. mass .. ' mass each. Every player can store ' .. 1000 * s.ring .. ' more mass.'
     end,
 
     reactor = function(s)
-        deposit('Hydrocarbon', s.x, s.z)
+        vent(s.x, s.z)
         everyone('ENERGY', 5000 * s.ring)
         return 'A hydrocarbon deposit, and ' .. 5000 * s.ring .. ' energy for every player.'
     end,
@@ -854,15 +880,18 @@ local function weakened() return math.max(0.4, 1 - 0.12 * nestsKilled) end
 
 -- Spends `force` on creatures allowed at `level`; `only` limits it to one kind.
 local function squad(force, level, only)
-    local list = {}
+    local list, n = {}, {}
     while force > 0 and count(list) < 40 do
         local choices = {}
         for _, c in ipairs(CREATURES) do
-            if (only and c.bp == only or not only and level >= c.from and level <= c.to) and c.cost <= force + 0.7 then table.insert(choices, c) end
+            if (only and c.bp == only or not only and level >= c.from and level <= c.to and (n[c.bp] or 0) < (c.max or 99)) and c.cost <= force + 0.7 then
+                table.insert(choices, c)
+            end
         end
         if count(choices) == 0 then break end
         local c = choices[Random(1, count(choices))]
         table.insert(list, c.bp)
+        n[c.bp] = (n[c.bp] or 0) + 1
         force = force - c.cost
     end
     return list
@@ -883,6 +912,7 @@ local function release(list, x, z, goal)
         local u = spawn(bp, FAUNA, x + math.cos(a) * d, z + math.sin(a) * d, a)
         if G.power.plating == 'fauna' then toughen(u, 1.3) end
         u.NPGoal = goal
+        u.NPWild = true            -- nobody commands it: it may do as it likes
         table.insert(r, u)
     end
     return r
@@ -892,11 +922,31 @@ local function hunt(list)
     for _, u in ipairs(alive(list)) do table.insert(pack, u) end
 end
 
+-- The ones that take orders now: not those that help (they follow the others),
+-- nor any that is busy with something of its own.
+local HELPERS = categories.CHTHON * categories.SUPPORT
+local function led(list)
+    local r, now = {}, GetGameTimeSeconds()
+    for _, u in ipairs(alive(list)) do
+        if not u.Hidden and (u.NPOwnWay or 0) < now and not EntityCategoryContains(HELPERS, u) then table.insert(r, u) end
+    end
+    return r
+end
+
 local function faunaCount()
     return faunaBrain:GetCurrentUnits(categories.MOBILE)
 end
 -- Enough of them for now: nothing but the defence of a nest adds more.
 local function crowded() return faunaCount() > (32 + 9 * count(players)) * (0.6 + 0.4 * difficulty) end
+
+-- What the creatures' own scripts need from the map.
+Chthon.Hooks.Blocked = function(x, z) return not open[cellOf(x, z)] end
+Chthon.Hooks.Full = function(army) return army == faunaArmy and crowded() end
+Chthon.Hooks.Born = function(child, army)
+    if army ~= faunaArmy then return end
+    child.NPWild = true
+    hunt({ child })
+end
 
 -- Nests. One that nobody has disturbed breeds a T1 creature now and then, and
 -- keeps them. Once awake it breeds much more and sends out what doesn't fit.
@@ -964,15 +1014,16 @@ function nestTick(s, now, share)
             for _, u in ipairs(release(squad((0.9 + 0.035 * minutes()) * strength() * share, faunaLevel()), s.x, s.z)) do table.insert(s.guards, u) end
         else
             s.nextBrood = now + 40 / hive
-            if count(s.guards) < nestCap(s) then table.insert(s.guards, release({ 'url0106' }, s.x, s.z)[1]) end
+            if count(s.guards) < nestCap(s) then table.insert(s.guards, release({ 'chl0101' }, s.x, s.z)[1]) end
         end
     end
     if count(s.guards) == 0 then return end
     if alarm then
         local t = closest(count(intruders) > 0 and intruders or playerUnits(categories.ALLUNITS - categories.WALL, s.x, s.z, 70), s.x, s.z, unitXZ)
         if t then
-            IssueClearCommands(s.guards)
-            IssueAggressiveMove(s.guards, t:GetPosition())
+            local guards = led(s.guards)
+            IssueClearCommands(guards)
+            IssueAggressiveMove(guards, t:GetPosition())
         end
     elseif count(s.guards) > nestCap(s) then
         -- no room for more: half of them leave to hunt
@@ -999,7 +1050,7 @@ function deathThroes(s)
     local tier = math.min(3, math.max(tech, s.ring))
     local n = ({ 2, 5, 9 })[tier] + math.floor(count(players) * ({ 0.5, 1, 1.5 })[tier] * difficulty)
     local list = {}
-    for _ = 1, n do table.insert(list, 'xrl0302') end
+    for _ = 1, n do table.insert(list, 'chl0203') end
     local bombs = release(list, s.x, s.z)
     for _, u in ipairs(bombs) do u:SetSpeedMult(1.15) end
     hunt(bombs)
@@ -1114,9 +1165,10 @@ end
 
 local KINDS = {
     { name = 'Breach!', text = 'The wall is giving way to the ' },
-    { name = 'Swarm!', text = 'Dozens of small ones to the ', only = 'url0106', force = 0.8 },
-    { name = 'Sappers!', text = 'Living bombs to the ', only = 'xrl0302', force = 0.8, from = 4 },
-    { name = 'Brutes!', text = 'Something heavy to the ', only = 'url0303', force = 1.1, from = 8 },
+    { name = 'Swarm!', text = 'Dozens of small ones to the ', only = 'chl0101', force = 0.8 },
+    { name = 'Hounds!', text = 'A pack of Lurchers to the ', only = 'chl0201', force = 0.85, from = 4 },
+    { name = 'Living bombs!', text = 'Cinder Ticks to the ', only = 'chl0203', force = 0.8, from = 4 },
+    { name = 'Stampede!', text = 'A herd of Rambacks to the ', only = 'chl0202', force = 1, from = 6 },
 }
 
 -- Something breaks through a wall 5 to 9 cells from (tx, tz).
@@ -1130,7 +1182,7 @@ local function breach(tx, tz, where, force, goal)
         if d >= 5 and diggable(nx, nz) and not open[i] and not roomAt[i] then spot = i break end
     end
     if not spot then return false end
-    local kind = KINDS[Random(1, 4)]
+    local kind = KINDS[Random(1, count(KINDS))]
     if faunaLevel() < (kind.from or 1) then kind = KINDS[1] end
     local list = squad(force * (kind.force or 1), faunaLevel(), kind.only)
     local x, z = centre(spot)
@@ -1225,7 +1277,7 @@ function packThread()
             local pos = {}
             for k, t in ipairs(targets) do pos[k] = t:GetPosition() end
             local groups, order = {}, {}
-            for _, u in ipairs(pack) do
+            for _, u in ipairs(led(pack)) do
                 local p = u:GetPosition()
                 local goal = u.NPGoal
                 if goal and not (goal.point and goal.owner == 'players') then
@@ -1425,7 +1477,7 @@ function NPPowers() applyPowers() end
 -- 9. Guardian, champions and the Reaping ---------------------------------------
 -- Big creatures dig their own way, so they never get stuck.
 
-local GUARDIANS = { 'url0402', 'xrl0403' }
+local WARDEN = 'chl0401'
 local guardianMode = 'asleep'
 
 -- Opens the next cells towards (tx, tz): three wide for the biggest.
@@ -1458,10 +1510,17 @@ end
 
 -- One step of a digging creature: towards (tx, tz), or fight what is close.
 local function advance(u, tx, tz, near, wide)
+    if (u.NPOwnWay or 0) > GetGameTimeSeconds() then return end
     local goal = carve(u, tx, tz, wide)
     IssueClearCommands({ u })
     if near or not goal then
-        IssueAggressiveMove({ u }, { tx, FLOOR, tz })
+        -- the biggest walk right up to it: they shoot on the way, and have drills
+        local x, z = unitXZ(u)
+        if wide > 0 and VDist2(x, z, tx, tz) > 8 then
+            IssueMove({ u }, { tx, FLOOR, tz })
+        else
+            IssueAggressiveMove({ u }, { tx, FLOOR, tz })
+        end
     else
         local x, z = centre(goal)
         IssueAggressiveMove({ u }, { x, FLOOR, z })
@@ -1539,12 +1598,12 @@ function guardianThread(s)
 end
 
 -- Champions: every few minutes a big one sets out for an Archive or a relic.
-local CHAMPIONS = {
-    { bp = 'url0202', name = 'Gnawer',    health = 7000,  mass = 300,  from = 0,  wide = 0 },
-    { bp = 'url0203', name = 'Mauler',    health = 12000, mass = 500,  from = 13, wide = 0 },
-    { bp = 'url0303', name = 'Ripper',    health = 20000, mass = 700,  from = 18, wide = 0 },
-    { bp = 'xrl0305', name = 'Crusher',   health = 32000, mass = 1000, from = 25, wide = 0 },
-    { bp = 'url0402', name = 'Broodlord', health = 38000, mass = 2000, from = 34, wide = 1 },
+local CHAMPIONS = {      -- `size`: how much bigger than its kind it looks
+    { bp = 'chl0202', name = 'Gorehorn',        health = 7000,  mass = 300,  from = 0,  wide = 0, size = 1.35 },
+    { bp = 'chl0304', name = 'The Kilnmother',  health = 12000, mass = 500,  from = 13, wide = 0, size = 1.35 },
+    { bp = 'chl0303', name = 'The Widowmaker',  health = 20000, mass = 700,  from = 18, wide = 0, size = 1.4 },
+    { bp = 'chl0305', name = 'Old Stonegaze',   health = 32000, mass = 1000, from = 25, wide = 0, size = 1.35 },
+    { bp = 'chl0401', name = 'The Broodlord',   health = 38000, mass = 2000, from = 34, wide = 1, size = 0.75 },
 }
 
 local beasts = {}              -- champions and reapers: { u, name, reaper, wide, mass }
@@ -1620,6 +1679,9 @@ function championThread()
             u:SetMaxHealth(health)
             u:SetHealth(u, health)
             u:SetCustomName(kind.name)
+            u:SetCapturable(false)
+            u:SetDrawScale(kind.size)
+            u.NPWild = true
             sharpen(u, 1.3)
             table.insert(beasts, { u = u, name = kind.name, wide = kind.wide, mass = kind.mass })
             local s = closest(heldPoints(), x, z, roomXZ)
@@ -1632,7 +1694,11 @@ end
 
 -- The Reaping: time is up, and the worst of the mountain digs in from the edges
 -- after the commanders, more and more each time. The game can still be won.
-local REAPERS = { 'xrl0305', 'url0402', 'xrl0403' }
+local REAPERS = {              -- `tough`: times its health
+    { bp = 'chl0303', tough = 5,    wide = 0, size = 1.3 },
+    { bp = 'chl0305', tough = 3,    wide = 0, size = 1.25 },
+    { bp = 'chl0401', tough = 0.65, wide = 1, size = 0.85 },
+}
 
 function reapingThread()
     G.reaping = true
@@ -1645,13 +1711,16 @@ function reapingThread()
         for _, b in ipairs(beasts) do if b.reaper then n = n + 1 end end
         for _ = 1, math.min(4 + count(players) - n, 1 + math.floor((wave + count(players)) / 3)) do
             local x, z = hatch(edgeSpot())
-            local bp = REAPERS[math.min(3, Random(1, 1 + wave))]
-            local u = spawn(bp, FAUNA, x, z)
-            toughen(u, (bp == 'xrl0305' and 3 or 1) * math.max(0.8, difficulty) * (0.9 + 0.2 * wave))
+            local kind = REAPERS[math.min(3, Random(1, 1 + wave))]
+            local u = spawn(kind.bp, FAUNA, x, z)
+            u:SetDrawScale(kind.size)
+            u.NPWild = true
+            toughen(u, kind.tough * math.max(0.8, difficulty) * (0.9 + 0.2 * wave))
             sharpen(u, 1.5 + 0.2 * wave)
             u:SetSpeedMult(1.35)
             u:SetCustomName('Reaper')
-            table.insert(beasts, { u = u, name = 'Reaper', reaper = true, wide = bp == 'xrl0305' and 0 or 1, mass = 800 })
+            u:SetCapturable(false)
+            table.insert(beasts, { u = u, name = 'Reaper', reaper = true, wide = kind.wide, mass = 800 })
         end
         WaitSeconds(math.max(25, 60 - 4 * wave))
     end
@@ -1812,9 +1881,9 @@ end
 
 wakeVault = function(s)
     s.unit = makeCore(s.x, s.z)
-    local bp = GUARDIANS[Random(1, 2)]
-    guardian = spawn(bp, FAUNA, s.x, s.z + 13)
+    guardian = spawn(WARDEN, FAUNA, s.x, s.z + 13)
     guardian:SetCustomName('The Warden')
+    guardian:SetCapturable(false)
     -- the vault: veins in the floor, crystals along the wall, and sparks
     for k = 0, 7 do
         local a = 0.785 * k
@@ -2175,6 +2244,7 @@ function setupWorld()
         local p = marker(brain.Name)
         if p then
             for k = -1, 1, 2 do spawn(EXCAVATOR, brain:GetArmyIndex(), p[1] + k * 4, p[3] + (p[3] < 516 and -6 or 6), 3.14) end
+            for k = -1, 1, 2 do crate(p[1] + k * 2.5, p[3] + (p[3] < 516 and 8 or -8), CRATE.start) end
         end
     end
 end
