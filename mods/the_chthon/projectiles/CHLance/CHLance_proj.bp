@@ -1,0 +1,25 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Lance_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0001/CHX0001_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0001/CHX0001_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0001/CHX0001_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0001/CHX0001_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.3,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Great Thorn" },
+    NPFx = { trail = {  }, tail = "lance", impact = { "gore_drops", "rock", "quake", "spit_dust" }, scale = 0.8 },
+    NPPush = true,
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

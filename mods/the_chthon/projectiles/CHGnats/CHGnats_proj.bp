@@ -1,0 +1,9 @@
+ProjectileBlueprint {
+    Audio = {  },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = { NoGenericScorchSplats = true, StrategicIconSize = 1, UniformScale = 0.1 },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Gnats" },
+    NPFx = { trail = { "gnats" }, impact = { "gnats_burst" }, scale = 1 },
+    NPCloud = { radius = 3.8, seconds = 4.5, damage = 34 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

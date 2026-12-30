@@ -1,6 +1,16 @@
 # Changelog
 
-## 4
+## The Chthon 2
+
+First public version of the playable faction, a mod of its own (`mods/the_chthon`).
+
+- Land from T1 to T4: 18 creatures, a commander and 17 buildings.
+- Buildings grow by themselves from seeds, and mycelium grows around them.
+- Pits give birth in litters. Turrets grow with what they kill.
+- The commander can turn into one of three forms, each with improvements of her own.
+- Brood Flats, a small map for two players to try it.
+
+## Deep Core 4
 
 - A new enemy, the Chthon: twelve creatures made for this mode, with their own
   models, animations, sounds and abilities. They replace the borrowed units.
@@ -14,7 +24,7 @@
   of each base stay.
 - The Warden, the champions and the Reapers cannot be captured.
 
-## 3
+## Deep Core 3
 
 - Really different mountains: one-player games always used the same random
   numbers, so the map repeated. Room types are now drawn too.
@@ -36,7 +46,7 @@
 - A commander's death no longer explodes and kills its allies in the cave.
 - The minimap shows only the area in play.
 
-## 2
+## Deep Core 2
 
 - Everything is in English, with radio messages, cutscenes and a briefing window.
 - Up to 8 players. Rooms, deposits and enemy health grow with the player count.
@@ -45,6 +55,6 @@
 - Nests jam radar around them, and creatures attack more often.
 - Every faction can build the Hive. M28AI allies can dig.
 
-## 1
+## Deep Core 1
 
 - First version.

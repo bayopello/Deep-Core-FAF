@@ -1,0 +1,15 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Acid_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = { NoGenericScorchSplats = true, StrategicIconSize = 1, UniformScale = 0.1 },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Blight" },
+    NPFx = {
+        trail = { "acid_ball", "acid_trail" },
+        impact = { "acid_drops", "acid_splash", "acid_flash", "acid_ring", "hatch" },
+        scale = 1,
+    },
+    NPGround = { kind = "fungus", radius = 2.6, seconds = 9, damage = 14, chance = 0.5 },
+    NPInfect = 9,
+    NPReach = 2.6,
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

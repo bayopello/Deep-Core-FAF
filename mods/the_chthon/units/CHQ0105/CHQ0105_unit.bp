@@ -1,0 +1,52 @@
+-- One: Borer.
+UnitBlueprint {
+    Description = "Planter and Devourer",
+    Audio = { Killed = Sound { Bank = 'ChthonHive', Cue = 'Hatch', LodCutoff = 'UnitMove_LodCutoff' } },
+    AverageDensity = 90,
+    BuildIconSortPriority = 10,
+    Categories = { "BUILTBYTIER1FACTORY", "BUILTBYTIER2FACTORY", "BUILTBYTIER3FACTORY", "CHTHON", "CONSTRUCTION", "ENGINEER", "LAND", "MOBILE", "NPLITTER", "TECH1", "VISIBLETORECON" },
+    Defense = { ArmorType = "Normal", Health = 340, MaxHealth = 340, RegenRate = 0 },
+    Display = {
+        Abilities = { "Plants the hive", "Devours wrecks", "Gives birth to Skitters" },
+        Mesh = {
+            IconFadeInZoom = 10,
+            LODs = {
+                {
+                    LODCutoff = 120,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod1.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.8,
+    },
+    Economy = { BuildCostEnergy = 260, BuildCostMass = 60, BuildTime = 260 },
+    General = {
+        CapCost = 1,
+        CommandCaps = { RULEUCC_Attack = true, RULEUCC_Guard = true, RULEUCC_Move = true, RULEUCC_Patrol = true, RULEUCC_Stop = true },
+        FactionName = "Chthon",
+        Icon = "amph",
+        UnitName = "Borer",
+    },
+    Intel = { VisionRadius = 4 },
+    NPLitter = { bp = "chl0105", count = 1 },
+    Physics = { MaxAcceleration = 1, MaxBrake = 1, MaxSpeed = 0.01, MotionType = "RULEUMT_Land", TurnRate = 10 },
+    SelectionSizeX = 0.8,
+    SelectionSizeZ = 0.8,
+    SizeX = 0.8,
+    SizeY = 0.6,
+    SizeZ = 0.8,
+    StrategicIconName = "icon_land1_engineer",
+    StrategicIconSortPriority = 250,
+}

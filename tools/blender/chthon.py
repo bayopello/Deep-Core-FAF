@@ -645,6 +645,7 @@ class Beast:
 
     def finish(self):
         self.ob, self.rig = self.b.finish()
+        Beast.last = self
         self.info = {n: (h, p) for n, h, t, p in self.b.bones}
         return self.ob, self.rig
 
@@ -803,7 +804,8 @@ def deliver(beast, folder, size=512, ratio=.34, samples=24):
     rig.data.pose_position = 'POSE'
     for clip, frames in beast.clips.items():
         write_sca(rig, f'{beast.name}_{clip}', frames, os.path.join(folder, f'{beast.id}_a{clip}.sca'))
-    rig.animation_data.action = bpy.data.actions[f'{beast.name}_{"idle" if "idle" in beast.clips else "walk"}']
+    if beast.clips:
+        rig.animation_data.action = bpy.data.actions[f'{beast.name}_{"idle" if "idle" in beast.clips else next(iter(beast.clips))}']
     bpy.context.scene.frame_set(0)
     return out
 

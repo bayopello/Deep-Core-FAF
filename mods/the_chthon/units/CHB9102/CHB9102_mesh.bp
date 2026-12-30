@@ -1,0 +1,23 @@
+-- the little eye a Mote leaves behind
+MeshBlueprint {
+    IconFadeInZoom = 130,
+    LODs = {
+        {
+            LODCutoff = 80,
+            ShaderName = "Unit",
+            MeshName = "/mods/the_chthon/units/CHB9102/CHB9102_lod0.scm",
+            AlbedoName = "/mods/the_chthon/units/CHB9102/CHB9102_albedo.dds",
+            NormalsName = "/mods/the_chthon/units/CHB9102/CHB9102_normalsts.dds",
+            SpecularName = "/mods/the_chthon/units/CHB9102/CHB9102_specteam.dds",
+        },
+        {
+            LODCutoff = 150,
+            ShaderName = "Unit",
+            MeshName = "/mods/the_chthon/units/CHB9102/CHB9102_lod1.scm",
+            AlbedoName = "/mods/the_chthon/units/CHB9102/CHB9102_albedo.dds",
+            NormalsName = "/mods/the_chthon/units/CHB9102/CHB9102_normalsts.dds",
+            SpecularName = "/mods/the_chthon/units/CHB9102/CHB9102_specteam.dds",
+        },
+    },
+    UniformScale = 0.22,
+}

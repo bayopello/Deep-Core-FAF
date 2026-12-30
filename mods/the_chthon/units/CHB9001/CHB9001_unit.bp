@@ -1,0 +1,39 @@
+-- Root: under every seed, what makes it grow by itself. Nobody sees it.
+UnitBlueprint {
+    Description = "Root",
+    Categories = { "CHTHON", "REPAIR", "INSIGNIFICANTUNIT", "BENIGN", "UNTARGETABLE", "NOSPLASHDAMAGE", "NOFORMATION", "UNSELECTABLE" },
+    Defense = { ArmorType = "Normal", Health = 10, MaxHealth = 10 },
+    Display = {
+        Mesh = {
+            IconFadeInZoom = 1,
+            LODs = {
+                {
+                    LODCutoff = 1,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHB9102/CHB9102_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHB9102/CHB9102_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHB9102/CHB9102_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHB9102/CHB9102_specteam.dds",
+                },
+                {
+                    LODCutoff = 2,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHB9102/CHB9102_lod1.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHB9102/CHB9102_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHB9102/CHB9102_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHB9102/CHB9102_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.01,
+    },
+    Economy = { BuildRate = 2.5, BuildCostEnergy = 1, BuildCostMass = 1, BuildTime = 1, MaxBuildDistance = 20 },
+    Footprint = { SizeX = 1, SizeZ = 1 },
+    General = { CapCost = 0, CommandCaps = { RULEUCC_Repair = true, RULEUCC_Guard = true }, FactionName = "Chthon", UnitName = "Root" },
+    Intel = { VisionRadius = 0 },
+    Physics = { MotionType = "RULEUMT_Air", Elevation = 1, MaxSpeed = 2, MaxAcceleration = 2, TurnRate = 60 },
+    Air = { CanFly = true, MaxAirspeed = 2, TurnSpeed = 1, KMove = 0.5, KMoveDamping = 1, KLift = 1, KLiftDamping = 1 },
+    SizeX = 0.1,
+    SizeY = 0.1,
+    SizeZ = 0.1,
+}

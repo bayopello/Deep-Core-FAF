@@ -1,0 +1,9 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Slag_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = { NoGenericScorchSplats = true, StrategicIconSize = 1, UniformScale = 0.1 },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Slag" },
+    NPFx = { trail = { "slag_ball", "slag_trail" }, impact = { "slag_drops", "slag_splash", "slag_flash" }, scale = 0.55 },
+    NPGround = { kind = "slag", radius = 1.4, seconds = 3, damage = 7 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

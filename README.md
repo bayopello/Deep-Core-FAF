@@ -11,6 +11,9 @@ By **Bayopello**.
 
 ## [⬇ Download Deep Core v4](https://github.com/bayopello/Deep-Core-FAF/raw/main/download/deep_core_v4.zip)
 
+**New: [the Chthon as a playable faction](docs/the_chthon.md)**, for any map, in a mod of its own.
+[⬇ Download The Chthon v2](https://github.com/bayopello/Deep-Core-FAF/releases/tag/chthon-v2)
+
 ![An Archive and a relic, two of the things you have to protect](docs/archive.jpg)
 
 ## Install
@@ -59,7 +62,9 @@ The **?** button on the panel explains this during the game.
 ## The Chthon
 
 The mountain has its own faction: twelve creatures with their own models, voices and
-abilities. For now they are only the enemy.
+abilities. In Deep Core they are the enemy. To play as them on any other map there is
+[a separate mod](docs/the_chthon.md), with a commander, buildings and more creatures. For now
+the two mods cannot be on at the same time.
 
 ![The twelve creatures](docs/chthon.jpg)
 
@@ -113,7 +118,8 @@ M28AI works as an ally: it digs, fights and can finish the campaign on Easy.
 | --- | --- |
 | `maps/nucleo_profundo` | The map. The rules are in `nucleo_profundo_script.lua` |
 | `mods/nucleo_profundo_mod` | Units, rocks, textures, sounds and interface |
-| `tools` | The scripts that made the map, the models, the effects and the sounds. [How the Chthon are made](tools/chthon/README.md) |
+| `mods/the_chthon`, `maps/brood_flats` | [The playable faction](docs/the_chthon.md), and a small map to try it |
+| `tools` | The scripts that made the map, the models, the effects and the sounds. [How the Chthon are made](tools/chthon/README.md), and [the playable faction](tools/the_chthon/README.md) |
 | `download` | The zip of each version, ready to install |
 | `docs` | Screenshots and the README that goes in the download |
 

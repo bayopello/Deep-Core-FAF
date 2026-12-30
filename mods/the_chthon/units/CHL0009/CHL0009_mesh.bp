@@ -1,0 +1,23 @@
+-- the chrysalis: what the queen shuts herself in to change
+MeshBlueprint {
+    IconFadeInZoom = 130,
+    LODs = {
+        {
+            LODCutoff = 160,
+            ShaderName = "Unit",
+            MeshName = "/mods/the_chthon/units/CHL0009/CHL0009_lod0.scm",
+            AlbedoName = "/mods/the_chthon/units/CHL0009/CHL0009_albedo.dds",
+            NormalsName = "/mods/the_chthon/units/CHL0009/CHL0009_normalsts.dds",
+            SpecularName = "/mods/the_chthon/units/CHL0009/CHL0009_specteam.dds",
+        },
+        {
+            LODCutoff = 340,
+            ShaderName = "Unit",
+            MeshName = "/mods/the_chthon/units/CHL0009/CHL0009_lod1.scm",
+            AlbedoName = "/mods/the_chthon/units/CHL0009/CHL0009_albedo.dds",
+            NormalsName = "/mods/the_chthon/units/CHL0009/CHL0009_normalsts.dds",
+            SpecularName = "/mods/the_chthon/units/CHL0009/CHL0009_specteam.dds",
+        },
+    },
+    UniformScale = 0.46,
+}
