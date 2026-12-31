@@ -1,0 +1,24 @@
+ProjectileBlueprint {
+    Audio = {  },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0010/CHX0010_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0010/CHX0010_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0010/CHX0010_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0010/CHX0010_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.34,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Larva" },
+    NPFx = { trail = {  }, impact = { "gore_drops", "spit_dust" }, scale = 0.5 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

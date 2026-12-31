@@ -17,7 +17,7 @@ EmitterBlueprint {
 	OnlyEmitOnWater = false,
 	ParticleResistance = false,
 	InterpolateEmission = true,
-	TextureStripcount = 1,
+	TextureStripcount = 4,
 	SortOrder = 0,
 	LowFidelity = true,
 	MedFidelity = true,
@@ -43,6 +43,6 @@ EmitterBlueprint {
 	InitialRotationCurve = { XRange = 40, Keys = { { x=0,y=0,z=360 }, } },
 	RotationRateCurve = { XRange = 40, Keys = { { x=0,y=0,z=3 }, } },
 	FrameRateCurve = { XRange = 40, Keys = { { x=0,y=1,z=0 }, } },
-	TextureSelectionCurve = { XRange = 40, Keys = { { x=0,y=0,z=0 }, } },
+	TextureSelectionCurve = { XRange = 40, Keys = { { x=0,y=2,z=4 }, } },
 	RampSelectionCurve = { XRange = 40, Keys = { { x=0,y=0,z=0 }, } },
 }

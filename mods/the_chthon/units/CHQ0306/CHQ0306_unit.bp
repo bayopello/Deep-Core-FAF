@@ -1,0 +1,52 @@
+-- One: Impaler.
+UnitBlueprint {
+    Description = "Bone Thrower",
+    Audio = { Killed = Sound { Bank = 'ChthonHive', Cue = 'Hatch', LodCutoff = 'UnitMove_LodCutoff' } },
+    AverageDensity = 90,
+    BuildIconSortPriority = 22,
+    Categories = { "BOT", "BUILTBYTIER3FACTORY", "CHTHON", "DIRECTFIRE", "LAND", "MOBILE", "NPLITTER", "TECH3", "VISIBLETORECON" },
+    Defense = { ArmorType = "Normal", Health = 6700, MaxHealth = 6700, RegenRate = 0 },
+    Display = {
+        Abilities = { "Its bones go through one and into the next", "Bone collar" },
+        Mesh = {
+            IconFadeInZoom = 10,
+            LODs = {
+                {
+                    LODCutoff = 120,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod1.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 1.08,
+    },
+    Economy = { BuildCostEnergy = 12800, BuildCostMass = 1200, BuildTime = 4600 },
+    General = {
+        CapCost = 1,
+        CommandCaps = { RULEUCC_Attack = true, RULEUCC_Guard = true, RULEUCC_Move = true, RULEUCC_Patrol = true, RULEUCC_Stop = true },
+        FactionName = "Chthon",
+        Icon = "land",
+        UnitName = "Impaler",
+    },
+    Intel = { VisionRadius = 4 },
+    NPLitter = { bp = "chl0306", count = 1 },
+    Physics = { MaxAcceleration = 1, MaxBrake = 1, MaxSpeed = 0.01, MotionType = "RULEUMT_Land", TurnRate = 10 },
+    SelectionSizeX = 0.8,
+    SelectionSizeZ = 0.8,
+    SizeX = 0.8,
+    SizeY = 0.6,
+    SizeZ = 0.8,
+    StrategicIconName = "icon_bot3_armored",
+    StrategicIconSortPriority = 250,
+}

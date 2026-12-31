@@ -1,0 +1,52 @@
+-- One: Strangler.
+UnitBlueprint {
+    Description = "Living Grappler",
+    Audio = { Killed = Sound { Bank = 'ChthonHive', Cue = 'Hatch', LodCutoff = 'UnitMove_LodCutoff' } },
+    AverageDensity = 90,
+    BuildIconSortPriority = 25,
+    Categories = { "ANTINAVY", "BUILTBYTIER3FACTORY", "CHTHON", "DIRECTFIRE", "MOBILE", "NAVAL", "NPLITTER", "TECH3", "VISIBLETORECON" },
+    Defense = { ArmorType = "Normal", Health = 30000, MaxHealth = 30000, RegenRate = 0 },
+    Display = {
+        Abilities = { "Takes hold of ships and chews them", "Lays eggs that sink and burst", "Live torpedoes", "Eats torpedoes" },
+        Mesh = {
+            IconFadeInZoom = 10,
+            LODs = {
+                {
+                    LODCutoff = 120,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod1.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 1.08,
+    },
+    Economy = { BuildCostEnergy = 56000, BuildCostMass = 6500, BuildTime = 22000 },
+    General = {
+        CapCost = 1,
+        CommandCaps = { RULEUCC_Attack = true, RULEUCC_Guard = true, RULEUCC_Move = true, RULEUCC_Patrol = true, RULEUCC_Stop = true },
+        FactionName = "Chthon",
+        Icon = "sea",
+        UnitName = "Strangler",
+    },
+    Intel = { VisionRadius = 4 },
+    NPLitter = { bp = "chs0305", count = 1 },
+    Physics = { MaxAcceleration = 1, MaxBrake = 1, MaxSpeed = 0.01, MotionType = "RULEUMT_Water", TurnRate = 10 },
+    SelectionSizeX = 0.8,
+    SelectionSizeZ = 0.8,
+    SizeX = 0.8,
+    SizeY = 0.6,
+    SizeZ = 0.8,
+    StrategicIconName = "icon_ship3_antinavy",
+    StrategicIconSortPriority = 250,
+}

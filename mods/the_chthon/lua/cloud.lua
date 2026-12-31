@@ -1,4 +1,4 @@
--- The cloud of the Spore Canopy. It is not a bubble: shots go in and hit, but what they
+-- The cloud of the Spore Canopy, of what it grows into, and of the one that walks. It is not a bubble: shots go in and hit, but what they
 -- would do to whoever is underneath, the cloud pays. When it has nothing left it wilts,
 -- and grows back after a while. Whoever shoots from inside is not stopped by it.
 
@@ -7,9 +7,7 @@ local Hive = import('/mods/the_chthon/lua/hive.lua')
 local Data = import('/mods/the_chthon/lua/chdata.lua')
 local StructureUnit = import('/lua/defaultunits.lua').StructureUnit
 
-local COVER = Data.Passive('chb4202', 'Cloud')
 local GUESTS = categories.ALLUNITS - categories.AIR - categories.UNTARGETABLE - categories.WALL
-local Base = Hive.Grown(StructureUnit)
 
 -- What is left of a blow for the one that got it.
 function Absorb(unit, instigator, amount, damageType)
@@ -22,7 +20,7 @@ function Absorb(unit, instigator, amount, damageType)
     if amount <= 0 or not instigator or damageType == 'Reclaimed' or not instigator.Army or not IsEnemy(instigator.Army, unit.Army) then return amount end
     if IsUnit(instigator) and not instigator.Dead then
         local p, q = canopy:GetPosition(), instigator:GetPosition()
-        if VDist2(p[1], p[3], q[1], q[3]) < COVER.radius then return amount end
+        if VDist2(p[1], p[3], q[1], q[3]) < canopy.Cover.radius then return amount end
     end
     local paid = math.min(amount, canopy.Cloud)
     canopy.Cloud = canopy.Cloud - paid
@@ -35,9 +33,11 @@ function Absorb(unit, instigator, amount, damageType)
     return amount - paid
 end
 
-Canopy = ClassUnit(Base) {
+-- `Base`: a building or a creature. What its cloud is like is in lua/chdata.lua (Cloud).
+function Cloudy(Base) return ClassUnit(Base) {
     OnStopBeingBuilt = function(self, builder, layer)
         if Base.OnStopBeingBuilt(self, builder, layer) == false then return false end
+        self.Cover = Data.Passive(self.UnitId, 'Cloud')
         self.Cloud, self.Struck, self.Fed = 0, 0, true
         self:SetMaintenanceConsumptionActive()
         self:ForkThread(self.Breathe)
@@ -47,9 +47,10 @@ Canopy = ClassUnit(Base) {
         if on == (self.Puffs ~= nil) then return end
         if on then
             self.Puffs = {}
+            local size = self.Cover.radius / 13
             for _, name in { 'canopy', 'canopy_edge', 'motes' } do
                 local e = CreateAttachedEmitter(self, 0, self.Army, Chthon.FX .. name .. '_emit.bp')
-                if name == 'motes' then e:ScaleEmitter(2.5) end
+                e:ScaleEmitter(name == 'motes' and 2.5 * size or size)
                 table.insert(self.Puffs, e)
                 self.Trash:Add(e)
             end
@@ -61,21 +62,22 @@ Canopy = ClassUnit(Base) {
 
     Wilt = function(self)
         self.Cloud = 0
-        self.Rest = GetGameTimeSeconds() + COVER.rest
+        self.Withered = GetGameTimeSeconds() + self.Cover.rest
         self:Puff(false)
         self:PlayUnitSound('Wilt')
-        Chthon.Burst(self.Army, self:GetPosition(), { 'spores', 'hatch', 'acid_ring' }, 4)
+        Chthon.Burst(self.Army, self:GetPosition(), { 'spores', 'hatch', 'acid_ring' }, self.Cover.radius / 3.3)
         if self.Living then self.Living:SetRate(0.25) end
     end,
 
     -- Twice a second: it grows, and says who is under it.
     Breathe = function(self)
-        self.Rest = 0
+        local COVER = self.Cover
+        self.Withered = 0
         self.Cloud = COVER.cloud * 0.3
         while not self.Dead do
             WaitTicks(5)
             local now, fed = GetGameTimeSeconds(), self:GetResourceConsumed() >= 0.9
-            if self.Cloud <= 0 and now >= self.Rest and fed then
+            if self.Cloud <= 0 and now >= self.Withered and fed then
                 self.Cloud = COVER.cloud * 0.4
                 self:PlayUnitSound('Puff')
                 if self.Living then self.Living:SetRate(1) end
@@ -105,4 +107,6 @@ Canopy = ClassUnit(Base) {
         self:SetShieldRatio(0)
         Base.OnKilled(self, instigator, type, overkill)
     end,
-}
+} end
+
+Canopy = Cloudy(Hive.Grown(StructureUnit))

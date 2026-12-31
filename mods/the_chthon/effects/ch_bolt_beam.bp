@@ -1,0 +1,8 @@
+BeamBlueprint {
+    Blendmode = 3,
+    StartColor = { x = 0.42, y = 0.7, z = 1, w = 0 },
+    EndColor = { x = 0.3, y = 0.6, z = 1, w = 0 },
+    Length = 1, Lifetime = 0.16, LODCutoff = 220, Thickness = 0.85,
+    TextureName = "/textures/particles/electricity_beam_02.dds",
+    UShift = 0, VShift = 0.4, RepeatRate = 0.12,
+}

@@ -40,6 +40,8 @@ def emitter(name, tex, rmp, blend=3, life=-1, repeat=20, flat=False, resist=Fals
     RT = repeat
     d = dict(XDirection=0, YDirection=0, ZDirection=0, EmitRate=1, Lifetime=10, Velocity=0, XAccel=0, YAccel=0, ZAccel=0, Resistance=0, Size=0,
              XPos=0, YPos=0, ZPos=0, StartSize=1, EndSize=1, InitialRotation=(0, 360), RotationRate=0, FrameRate=1, TextureSelection=0, RampSelection=0)
+    if tex == 'cloud_smoke_alpha_04':       # four clouds, one over the other
+        strips, d['TextureSelection'] = 4, (2, 4)
     d.update(c)
     b = lambda v: 'true' if v else 'false'
     if tex.startswith('ch_'):
@@ -120,6 +122,96 @@ trail('quill', 'bone', .05, 4)
 trail('vent', 'ember', .11, 5)
 trail('lance', 'bone', .16, 5)
 open(f'{M}/effects/ch_tongue_beam.bp', 'w').write('BeamBlueprint {\n    Blendmode = 0,\n    StartColor = { x = .34, y = .10, z = .07, w = 1 },\n    EndColor = { x = .45, y = .16, z = .10, w = 1 },\n    Length = 1, Lifetime = 0.3, Thickness = 0.16,\n    TextureName = "/textures/particles/beam_white_01.dds",\n}\n')
+
+
+# -- v3 ---------------------------------------------------------------------------------
+def beam(name, c0, c1, thick, texture='beam_white_01', life=.32, blend=0, shift=0, repeat=0, lod=220):
+    """A line between two things. c0 and c1: colour and opacity at each end."""
+    v = lambda c: '{ x = %g, y = %g, z = %g, w = %g }' % c
+    open(f'{M}/effects/ch_{name}_beam.bp', 'w').write(f'BeamBlueprint {{\n    Blendmode = {blend},\n    StartColor = {v(c0)},\n    EndColor = {v(c1)},\n    Length = 1, Lifetime = {life}, LODCutoff = {lod}, Thickness = {thick},\n    TextureName = "/textures/particles/{texture}.dds",\n    UShift = 0, VShift = {shift}, RepeatRate = {repeat},\n}}\n')
+
+
+beam('bolt', (.42, .70, 1, 0), (.30, .60, 1, 0), .85, 'electricity_beam_02', .16, 3, .4, .12)
+beam('aim', (.55, 1, .25, 0), (.75, 1, .35, 0), .07, 'beam_white_01', .30, 3)
+beam('mend', (.25, .9, .65, 0), (.35, 1, .75, 0), .10, 'beam_white_01', .35, 3)
+beam('feed', (.45, .75, .15, 0), (.65, .95, .25, 0), .09, 'beam_white_01', -1, 3)
+beam('gullet', (.36, .11, .08, 1), (.50, .18, .12, 1), .34, 'beam_white_01', .36)
+beam('call', (.45, 1, .20, 0), (.20, .60, .08, 0), 1.1, 'electricity_beam_01', .34, 3, .25, .08, 500)
+trail('needle', 'acid', .07, 7)
+ramp('volt', [(0, (0, 0, 0, 0)), (.08, (210, 245, 255, 230)), (.4, (90, 190, 255, 170)), (1, (0, 0, 0, 0))])
+ramp('haze', [(0, (84, 100, 80, 0)), (.3, (116, 132, 106, 46)), (.7, (94, 110, 88, 40)), (1, (60, 72, 58, 0))])
+ramp('puppet', [(0, (0, 0, 0, 0)), (.15, (190, 255, 90, 200)), (.6, (70, 170, 30, 130)), (1, (0, 0, 0, 0))])
+ramp('plague', [(0, (0, 0, 0, 0)), (.06, (225, 255, 150, 235)), (.3, (130, 215, 50, 200)), (.7, (54, 110, 22, 140)), (1, (0, 0, 0, 0))])
+ramp('murk', [(0, (120, 140, 70, 0)), (.12, (110, 132, 62, 200)), (.6, (70, 82, 46, 150)), (1, (36, 42, 28, 0))])
+AROUND = dict(XDirection=(0, 2), YDirection=(0, 2), ZDirection=(0, 2))
+emitter('gnats_few', 'ch_dot', 'fly', blend=0, life=-1, repeat=20, EmitRate=2.2, Lifetime=(12, 6), StartSize=(.055, .025), EndSize=(.045, .02), Velocity=(.05, .04), XPos=(0, 1.1), ZPos=(0, 1.1), YPos=(0, 1.0), **AROUND)
+emitter('heat', 'cloud_smoke_alpha_03', 'ember', life=-1, repeat=10, EmitRate=.9, Lifetime=(14, 5), StartSize=(.30, .12), EndSize=(.95, .3), Velocity=(.05, .02), XDirection=(0, .3), YDirection=1, ZDirection=(0, .3), RotationRate=(0, 6))
+emitter('static', 'electricity_bolts_add_01', 'volt', life=-1, repeat=12, EmitRate=.55, Lifetime=(4, 2), StartSize=(.35, .2), EndSize=(.7, .3), XPos=(0, .6), YPos=(0, .5), ZPos=(0, .6), RotationRate=(0, 20))
+emitter('spark', 'glow_02', 'volt', life=3, repeat=3, EmitRate=(6, 2), Lifetime=(7, 4), StartSize=(.35, .2), EndSize=.06, Velocity=(.26, .16), YAccel=-.02, **AROUND)
+emitter('marked', 'ring_06', 'acid', life=-1, repeat=20, flat=True, EmitRate=.12, Lifetime=14, StartSize=2.4, EndSize=.8, YPos=.4, lod=260)
+emitter('dustball', 'cloud_smoke_alpha_03', 'murk', blend=0, life=-1, repeat=6, EmitRate=2.0, Lifetime=(9, 4), StartSize=(.35, .15), EndSize=(.9, .3), Velocity=.01, local=False, **UP)
+emitter('choke_burst', 'cloud_smoke_alpha_04', 'murk', blend=0, life=5, repeat=5, EmitRate=(4.5, 1), Lifetime=(24, 8), StartSize=(1.0, .4), EndSize=(3.4, 1.0), Velocity=(.13, .08), RotationRate=(0, 6), lod=240, **AROUND)
+emitter('choke', 'cloud_smoke_alpha_03', 'murk', blend=0, life=-1, repeat=10, EmitRate=1.3, Lifetime=(16, 6), StartSize=(.45, .2), EndSize=(1.5, .5), Velocity=.012, RotationRate=(0, 6), local=False, lod=240, **AROUND)
+emitter('mire', 'cloud_smoke_alpha_04', 'acid', life=-1, repeat=30, EmitRate=.22, Lifetime=(34, 10), StartSize=(1.0, .4), EndSize=(2.6, .8), Velocity=(.02, .01), XPos=(0, 3.6), ZPos=(0, 3.6), YPos=.3, RotationRate=(0, 4), **UP)
+emitter('furrow', 'ch_dot', 'stone', blend=0, life=-1, repeat=8, EmitRate=(5, 2), Lifetime=(10, 5), StartSize=(.13, .08), EndSize=(.10, .05), Velocity=(.16, .10), YAccel=-.026, XPos=(0, .7), ZPos=(0, .7), local=False, lod=260, **OUT)
+emitter('furrow_dust', 'cloud_smoke_alpha_03', 'dust', blend=0, life=-1, repeat=10, EmitRate=1.5, Lifetime=(24, 8), StartSize=(.6, .3), EndSize=(2.2, .7), Velocity=(.04, .02), XPos=(0, .7), ZPos=(0, .7), YPos=.2, RotationRate=(0, 5), local=False, lod=260, **UP)
+emitter('haze', 'cloud_smoke_alpha_04', 'haze', blend=0, life=-1, repeat=60, EmitRate=.7, Lifetime=(110, 30), StartSize=(5, 1.4), EndSize=(10, 2.4), Velocity=(.014, .01), XPos=(0, 42), ZPos=(0, 42), YPos=(-2.0, 2.0), RotationRate=(0, .8), lod=320, **UP)
+emitter('puppet', 'cloud_speck_alpha_01', 'puppet', life=-1, repeat=20, EmitRate=.9, Lifetime=(20, 8), StartSize=(.45, .25), EndSize=(.9, .4), Velocity=(.05, .02), XPos=(0, 1.0), ZPos=(0, 1.0), YPos=(.6, .6), RotationRate=(0, 8), lod=240, **UP)
+# the great spore: leaving, on its way, and where it lands
+emitter('spore_puff', 'cloud_smoke_alpha_04', 'murk', blend=0, life=26, repeat=26, EmitRate=2.4, Lifetime=(50, 16), StartSize=(2.2, .8), EndSize=(6.5, 2), Velocity=(.10, .06), XDirection=(0, 2), YDirection=(-.4, .5), ZDirection=(0, 2), RotationRate=(0, 3), local=False, lod=600)
+emitter('spore_tail', 'cloud_smoke_alpha_03', 'plague', life=-1, repeat=10, EmitRate=3.0, Lifetime=(38, 12), StartSize=(1.8, .6), EndSize=(4.2, 1.2), Velocity=.02, RotationRate=(0, 4), local=False, lod=900, **AROUND)
+emitter('spore_dome', 'cloud_smoke_alpha_04', 'plague', life=14, repeat=14, EmitRate=(9, 2), Lifetime=(80, 24), StartSize=(8, 3), EndSize=(26, 6), Velocity=(.55, .30), YAccel=-.004, resist=True, Resistance=.03, XDirection=(0, 2), YDirection=(.35, .5), ZDirection=(0, 2), RotationRate=(0, 2), lod=900)
+emitter('spore_wave', 'ring_06', 'plague', life=8, repeat=8, flat=True, EmitRate=.5, Lifetime=(46, 8), StartSize=4, EndSize=96, YPos=.8, lod=900)
+emitter('spore_column', 'cloud_smoke_alpha_04', 'murk', blend=0, life=60, repeat=60, EmitRate=1.7, Lifetime=(120, 30), StartSize=(5, 2), EndSize=(17, 4), Velocity=(.20, .08), XPos=(0, 5), ZPos=(0, 5), XDirection=(0, .25), YDirection=1, ZDirection=(0, .25), RotationRate=(0, 1.6), lod=900)
+emitter('spore_rain', 'cloud_speck_alpha_01', 'plague', life=130, repeat=130, EmitRate=2.2, Lifetime=(90, 30), StartSize=(1.1, .6), EndSize=(1.8, .8), Velocity=(.05, .03), XPos=(0, 56), ZPos=(0, 56), YPos=(9, 9), XDirection=(0, .5), YDirection=-1, ZDirection=(0, .5), RotationRate=(0, 5), lod=600)
+
+
+def stain(kind, seed, n=256):
+    """What acid and tunnels leave on the ground."""
+    r = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:n, 0:n]
+    ang, rad = np.arctan2(yy - n / 2, xx - n / 2), np.hypot(xx - n / 2, yy - n / 2) / (n / 2)
+    g = np.asarray(Image.fromarray((r.random((20, 20)) * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), float) / 255
+    edge = .74 + sum(.055 / k * np.sin(k * 3 * ang + r.uniform(0, 6)) for k in (1, 2, 3)) + (g - .5) * .16
+    a = np.clip((edge - rad) / .13, 0, 1)
+    if kind == 'mire':
+        rim = np.exp(-((edge - rad) / .07 - .8) ** 2)
+        rgb = np.array([58, 92, 14.]) * (1 - g[..., None] * .45) + np.array([150, 210, 50.]) * rim[..., None] * .55 + np.array([120, 200, 40.]) * np.clip(g - .72, 0, 1)[..., None] * 2
+        return np.dstack([rgb, a * 215])
+    rgb = np.array([66, 54, 43.]) * (.65 + .7 * g[..., None])
+    return np.dstack([rgb, a * (.45 + .5 * g) * 210])
+
+
+# the water
+ramp('water', [(0, (0, 0, 0, 0)), (.08, (225, 238, 240, 200)), (.4, (170, 196, 204, 150)), (1, (90, 120, 130, 0))])
+emitter('splash', 'cloud_smoke_alpha_04', 'water', blend=0, life=5, repeat=5, grav=False, EmitRate=(7, 2), Lifetime=(16, 6), StartSize=(.35, .2), EndSize=(1.35, .5), Velocity=(.30, .16), YAccel=-.028, YPos=.1, RotationRate=(0, 6), lod=260, **UP)
+emitter('foam', 'ring_06', 'water', blend=0, life=1, repeat=1, flat=True, EmitRate=1, Lifetime=24, StartSize=.6, EndSize=5.0, YPos=.08, lod=260)
+emitter('foamball', 'cloud_smoke_alpha_04', 'water', blend=0, life=-1, repeat=10, EmitRate=1.6, Lifetime=(9, 3), StartSize=(.45, .15), EndSize=(1.2, .3), Velocity=(.02, .02), RotationRate=(0, 8), lod=320, **AROUND)
+emitter('whirl_foam', 'cloud_smoke_alpha_04', 'water', blend=0, life=-1, repeat=30, EmitRate=1.6, Lifetime=(22, 8), StartSize=(1.4, .5), EndSize=(.5, .2), Velocity=(.03, .02), XPos=(0, 14), ZPos=(0, 14), YPos=.12, RotationRate=(-9, 3), lod=360, **UP)
+emitter('whirl', 'ch_whirl', 'whirl', blend=0, life=-1, repeat=20, flat=True, EmitRate=.11, Lifetime=36, StartSize=21, EndSize=9, YPos=.12, RotationRate=-7, sort=1, lod=420)
+ramp('whirl', [(0, (255, 255, 255, 0)), (.2, (255, 255, 255, 170)), (.75, (255, 255, 255, 190)), (1, (255, 255, 255, 0))])
+
+
+def spiral(n=256):
+    """Arms of foam around a dark hole."""
+    yy, xx = np.mgrid[0:n, 0:n]
+    x, y = (xx - n / 2 + .5) / (n / 2), (yy - n / 2 + .5) / (n / 2)
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    q = np.random.default_rng(9)
+    cloud = np.asarray(Image.fromarray((q.random((26, 26)) * 255).astype(np.uint8)).resize((n, n), Image.BICUBIC), float) / 255
+    arms = np.clip(np.sin(5 * a + 13 * np.sqrt(r) + cloud * 2.4) * .5 + .5, 0, 1) ** 2.2
+    foam = arms * np.clip(1.15 - r, 0, 1) * np.clip(r * 3 - .25, 0, 1) * (.55 + .6 * cloud)
+    dark = np.clip(1 - r * 1.35, 0, 1) ** .7
+    rgb = np.array([16, 30, 36.]) * (1 - foam[..., None]) + np.array([214, 230, 232.]) * foam[..., None]
+    a_ = np.clip(foam * .95 + dark * .75, 0, 1) * np.clip((1 - r) / .12, 0, 1)
+    return np.dstack([rgb, a_ * 255])
+
+
+raw(f'{M}/textures/ch_whirl.dds', spiral())
+
+
+raw(f'{M}/textures/ch_mire.dds', stain('mire', 5))
+raw(f'{M}/textures/ch_furrow.dds', stain('furrow', 9))
 
 
 def mycelium(seed=3, n=512):

@@ -1,0 +1,34 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Hornet_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE", "NOSPLASHDAMAGE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHA9001/CHA9001_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHA9001/CHA9001_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHA9001/CHA9001_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHA9001/CHA9001_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.46,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE", "NOSPLASHDAMAGE" }, Weapon = "Vespid" },
+    NPFx = { trail = { "gnats_few" }, impact = { "slag_flash", "gore", "gore_drops" }, scale = 0.7 },
+    Physics = {
+        DestroyOnWater = false,
+        InitialSpeed = 13,
+        Lifetime = 9,
+        VelocityAlign = true,
+        MaxSpeed = 30,
+        Acceleration = 13,
+        TrackTarget = true,
+        TurnRate = 160,
+        UseGravity = false,
+    },
+}

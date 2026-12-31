@@ -174,8 +174,8 @@ def specks(b, n, box, r, mat='spore', seed=3, inside=None):
 def crown(b, form, base=(0, 4.12, -.20)):
     """A fan of bone behind the head with lights of fungus between the points."""
     o = V(base)
-    back = {'queen': .42, 'hunter': 1.25, 'mother': .30, 'plague': .55}[form]
-    big = {'queen': 1.55, 'hunter': 1.45, 'mother': 1.05, 'plague': 1.10}[form]
+    back = {'queen': .42, 'hunter': 1.25, 'mother': .30, 'plague': .55, 'princess': .60}[form]
+    big = {'queen': 1.55, 'hunter': 1.45, 'mother': 1.05, 'plague': 1.10, 'princess': .92}[form]
     if form == 'plague':        # no bone is left to see: a grove
         for x, y, z, r, l in ((0, 1.50, -.20, .30, 1.4), (.34, 1.12, -.10, .24, 1.0), (-.36, 1.22, -.16, .22, 1.1), (.62, .74, -.20, .21, .72), (-.64, .70, -.16, .24, .70), (.16, .86, .10, .17, .8), (-.17, .80, .12, .15, .75), (.12, 1.05, -.48, .24, 1.0), (-.30, .62, -.50, .26, .7)):
             c = o + V((x, y, z))
@@ -205,14 +205,14 @@ def crown(b, form, base=(0, 4.12, -.20)):
 def regent(form='queen'):
     """The queen of the hive, upright: a crown of fungus and scythes for arms."""
     hunter, mother, plague = (form == q for q in ('hunter', 'mother', 'plague'))
-    B, b = begin('Regent' + ('' if form == 'queen' else '_' + form), {'queen': 'CHL0001', 'hunter': 'CHL0002', 'mother': 'CHL0003', 'plague': 'CHL0004'}[form], (0, 2.0, 0))
+    B, b = begin('Regent' + ('' if form == 'queen' else '_' + form), {'queen': 'CHL0001', 'hunter': 'CHL0002', 'mother': 'CHL0003', 'plague': 'CHL0004', 'princess': 'CHL0301'}[form], (0, 2.0, 0))
     b.add_bone('Abdomen', (0, 1.95, -.25), (0, 1.8, -1.4), 'Body')
     b.add_bone('Torso', (0, 2.25, .06), (0, 3.4, .05), 'Body')
     b.add_bone('Head', (0, 3.72, .0), (0, 3.95, .5), 'Torso')
     b.use('Body')
     curve(b, [(0, 1.66, -.12), (0, 1.95, -.04), (0, 2.32, .06)], [(.26, .24), (.40, .36), (.23, .20)], 'tendon', 10, up=(0, 0, 1))
     # the gown: armour over leaves of fungus
-    long = {'queen': 1.0, 'hunter': .55, 'mother': 1.25, 'plague': 1.05}[form]
+    long = {'queen': 1.0, 'hunter': .55, 'mother': 1.25, 'plague': 1.05, 'princess': .72}[form]
     for a in (18, 162, 218, 322) + ((-15, 195) if not hunter else ()):
         petal(b, math.radians(a), [(.20, 2.36), (.52, 2.12), (.74, 2.12 - .52 * long), (.80, 2.12 - 1.02 * long)], .30, 'iron', .06, team=a in (18, 162), tip=.10)
     if not hunter:
@@ -221,7 +221,7 @@ def regent(form='queen'):
     petal(b, FRONT, [(.20, 2.34), (.36, 2.10), (.40, 1.74), (.34, 1.40)], .17, 'iron', .06, team=True, tip=.08)
     # the abdomen, with what is about to be born showing through
     b.use('Abdomen')
-    q = {'queen': 1.0, 'hunter': .62, 'mother': 1.75, 'plague': 1.05}[form]
+    q = {'queen': 1.0, 'hunter': .62, 'mother': 1.75, 'plague': 1.05, 'princess': .80}[form]
     drop = .10 if mother else 0
     secs = [(-.12, .20, .20, 1.96), (-.50 * q, .40 * q, .38 * q, 1.96 + drop), (-1.05 * q, .56 * q, .52 * q, 1.90 + drop * 2), (-1.60 * q, .50 * q, .46 * q, 1.76 + drop * 2), (-2.10 * q, .30 * q, .28 * q, 1.56 + drop), (-2.45 * q, .12 * q, .12 * q, 1.38)]
     trunk(b, secs, 'tendon' if not mother else 'flesh', 12)
@@ -272,7 +272,7 @@ def regent(form='queen'):
             for x, l in ((.12, 1.5), (.26, 1.9), (.40, 1.5)):
                 bead(b, [(x, 4.18, -.36), (x * 1.5, 3.9, -.66), (x * 1.9, 3.3, -.80), (x * 2.0, 4.1 - l, -.74)], .017, (.45, .75, 1))
     # arms
-    k = {'queen': 1.15, 'hunter': 1.35, 'mother': .8, 'plague': 1.0}[form]
+    k = {'queen': 1.15, 'hunter': 1.35, 'mother': .8, 'plague': 1.0, 'princess': .95}[form]
     for n in both(b):
         if plague:              # cannons instead of blades
             A = [V((.72, 3.30, .02)), V((1.42, 3.02, -.42)), V((1.52, 2.62, 2.55))]
@@ -335,6 +335,15 @@ def regent(form='queen'):
         for a in range(200, 341, 20):
             petal(b, math.radians(a), [(.26, 3.30), (.66, 2.9), (.92, 2.1), (1.10, 1.25), (1.35, .55)], .24, 'fungus', .03, tip=.6)
         BARE or specks(b, 70, ((-2.0, 2.0), (.4, 4.4), (-1.2, 3.2)), .020)
+    if form == 'princess':      # the wings of the ones that leave the nest to found another
+        b.use('Torso')
+        for _ in both(b):
+            for (x1, y1, z1), (x2, y2, z2), w in (((1.05, 3.95, -1.05), (1.75, 3.10, -2.75), .42), ((.80, 3.10, -1.00), (1.30, 1.85, -2.35), .32)):
+                p, m, t = V((.20, 3.34, -.24)), V((x1, y1, z1)), V((x2, y2, z2))
+                e = (t - m).cross(V((1, 0, 0))).normalized()
+                b.loft([[p, p + V((0, .02, 0)), p + V((0, 0, .02))], [m + e * w * .55, m - e * w * .75, m + V((.02, 0, 0))], [m.lerp(t, .55) + e * w * .70, m.lerp(t, .55) - e * w * .95, m.lerp(t, .55) + V((.02, 0, 0))], [t + e * w * .22, t - e * w * .30, t + V((.02, 0, 0))]], 'spore')
+                curve(b, [p, m + e * w * .52, m.lerp(t, .55) + e * w * .68, t], [.050, .038, .026, .010], 'bone', 5)
+                curve(b, [p, m - e * w * .05, m.lerp(t, .6) - e * w * .30, t - e * w * .1], [.030, .024, .016, .006], 'tendon', 4)
     if mother:                  # a parasol over the head
         b.use('Head')
         wheel(b, [(.10, 4.35), (.09, 4.95)], 'fungus', 8)
@@ -1522,3 +1531,11 @@ MODELS = {
     'Economy': lambda: row((taproot, -7.0, 0), (ember, -3.6, 0), (crop, 0, 0), (hearth, 3.5, 0), (listener, 7.0, 0)),
     'RibWall': wall,
 }
+
+
+# v3: the rest of the land army lives in a file of its own, and joins the same tables
+exec(compile(open(os.path.join(HERE, 'arsenal.py'), encoding='utf-8').read(), 'arsenal.py', 'exec'))
+# v4: what flies and what swims
+for _f in ('sky.py', 'sea.py'):
+    if os.path.exists(os.path.join(HERE, _f)):
+        exec(compile(open(os.path.join(HERE, _f), encoding='utf-8').read(), _f, 'exec'))

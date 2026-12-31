@@ -12,7 +12,7 @@ By **Bayopello**.
 ## [⬇ Download Deep Core v4](https://github.com/bayopello/Deep-Core-FAF/raw/main/download/deep_core_v4.zip)
 
 **New: [the Chthon as a playable faction](docs/the_chthon.md)**, for any map, in a mod of its own.
-[⬇ Download The Chthon v2](https://github.com/bayopello/Deep-Core-FAF/releases/tag/chthon-v2)
+[⬇ Download The Chthon v4](https://github.com/bayopello/Deep-Core-FAF/releases/tag/chthon-v4)
 
 ![An Archive and a relic, two of the things you have to protect](docs/archive.jpg)
 
@@ -118,7 +118,7 @@ M28AI works as an ally: it digs, fights and can finish the campaign on Easy.
 | --- | --- |
 | `maps/nucleo_profundo` | The map. The rules are in `nucleo_profundo_script.lua` |
 | `mods/nucleo_profundo_mod` | Units, rocks, textures, sounds and interface |
-| `mods/the_chthon`, `maps/brood_flats` | [The playable faction](docs/the_chthon.md), and a small map to try it |
+| `mods/the_chthon`, `maps/brood_flats`, `maps/brood_tides` | [The playable faction](docs/the_chthon.md), and two small maps to try it |
 | `tools` | The scripts that made the map, the models, the effects and the sounds. [How the Chthon are made](tools/chthon/README.md), and [the playable faction](tools/the_chthon/README.md) |
 | `download` | The zip of each version, ready to install |
 | `docs` | Screenshots and the README that goes in the download |

@@ -1,0 +1,43 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Biter_Bite', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "ANTIMISSILE", "NOSPLASHDAMAGE", "TECH3" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0003/CHX0003_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0003/CHX0003_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0003/CHX0003_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0003/CHX0003_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 1,
+    },
+    General = {
+        Category = "Direct Fire",
+        EntityCategory = { "CHTHON", "PROJECTILE", "ANTIMISSILE", "NOSPLASHDAMAGE", "TECH3" },
+        Weapon = "Biter",
+    },
+    NPFx = { trail = { "slag_trail" }, tail = "vent", impact = { "slag_flash", "gore", "gore_drops", "slag_drops", "spark" }, scale = 2.2 },
+    Physics = {
+        DestroyOnWater = false,
+        InitialSpeed = 0,
+        Lifetime = 20,
+        VelocityAlign = true,
+        MaxSpeed = 60,
+        Acceleration = 26,
+        TrackTarget = true,
+        TurnRate = 220,
+        HitAssignedTarget = true,
+        LeadTarget = true,
+        UseGravity = false,
+    },
+    Economy = { BuildCostEnergy = 360000, BuildCostMass = 3600, BuildTime = 259200 },
+    Interface = { HelpText = "Biter: it is thrown at nuclear missiles" },
+    StrategicIconName = "/textures/ui/common/game/strategicicons/the_chthon/icon_chthon_biter.dds",
+}

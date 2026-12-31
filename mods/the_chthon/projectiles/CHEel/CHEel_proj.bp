@@ -1,0 +1,44 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Eel_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "ANTINAVY", "NOSPLASHDAMAGE", "TORPEDO" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0011/CHX0011_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0011/CHX0011_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0011/CHX0011_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0011/CHX0011_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.42,
+    },
+    General = {
+        Category = "Direct Fire",
+        EntityCategory = { "CHTHON", "PROJECTILE", "ANTINAVY", "NOSPLASHDAMAGE", "TORPEDO" },
+        Weapon = "Eel",
+    },
+    NPFx = { trail = {  }, impact = { "gore_drops", "gore", "foam", "slag_flash" }, scale = 0.8 },
+    Physics = {
+        DestroyOnWater = false,
+        InitialSpeed = 4,
+        Lifetime = 12,
+        VelocityAlign = true,
+        Acceleration = 6,
+        AccelerationRange = 1,
+        MaxSpeed = 15,
+        MaxZigZag = 1.2,
+        ZigZagFrequency = 0.5,
+        StayUnderwater = true,
+        TrackTarget = true,
+        TurnRate = 170,
+        UseGravity = true,
+    },
+    Defense = { Health = 1, MaxHealth = 1 },
+    DesiredShooterCap = 1,
+}

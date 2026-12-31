@@ -1,0 +1,24 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Sower_Split', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0004/CHX0004_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0004/CHX0004_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0004/CHX0004_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0004/CHX0004_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.45,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Sowing" },
+    NPFx = { trail = { "acid_ball", "acid_trail", "spores" }, impact = { "acid_flash", "hatch" }, scale = 2.4 },
+    Physics = { DestroyOnWater = false, InitialSpeed = 20, Lifetime = 60, VelocityAlign = true },
+}

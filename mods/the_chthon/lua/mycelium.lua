@@ -64,7 +64,7 @@ end
 
 local function mend()
     for army, brain in ipairs(ArmyBrains) do
-        for _, u in brain:GetListOfUnits(categories.CHTHON * categories.MOBILE - categories.INSIGNIFICANTUNIT - categories.NPLITTER, false) do
+        for _, u in brain:GetListOfUnits(categories.CHTHON * categories.MOBILE - categories.AIR - categories.INSIGNIFICANTUNIT - categories.NPLITTER, false) do
             if not u.Dead and u:GetFractionComplete() == 1 then
                 local health, most = u:GetHealth(), u:GetMaxHealth()
                 if health < most then

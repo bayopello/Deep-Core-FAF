@@ -1,0 +1,30 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Siege_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0002/CHX0002_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0002/CHX0002_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0002/CHX0002_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0002/CHX0002_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 1,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Maw Shell" },
+    NPFx = {
+        trail = { "slag_ball", "slag_trail" },
+        impact = { "slag_drops", "slag_splash", "slag_flash", "slag_ring", "rock", "quake" },
+        scale = 2.4,
+    },
+    NPGround = { kind = "slag", radius = 4.5, seconds = 8, damage = 55 },
+    NPShake = { 40, 1.6, 0.5 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 14, VelocityAlign = true },
+}

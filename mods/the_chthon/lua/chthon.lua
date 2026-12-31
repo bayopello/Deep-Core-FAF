@@ -96,6 +96,34 @@ function Burst(army, pos, list, scale)
     ForkThread(function() WaitSeconds(6) e:Destroy() end)
 end
 
+-- One of our sounds, from something that is not a unit.
+function Cue(e, cue)
+    e:PlaySound(Sound({ Bank = 'ChthonHive', Cue = cue, LodCutoff = 'Weapon_LodCutoff' }))
+end
+
+-- A little eye on the ground, that sees `radius` around it for so many seconds.
+local EYE = MOD .. '/units/chb9102/chb9102_mesh'
+function Eye(army, x, z, radius, seconds)
+    import('/lua/sim/vizmarker.lua').VizMarker({ X = x, Z = z, Radius = radius, LifeTime = seconds, Army = army, Omni = false, Radar = false, Vision = true, WaterVision = false })
+    local eye = Entity()
+    eye.Army = army
+    eye:SetMesh(EYE, false)
+    eye:SetDrawScale(0.05)
+    Warp(eye, Vector(x, GetSurfaceHeight(x, z), z))
+    ForkThread(function()
+        for k = 1, 5 do
+            eye:SetDrawScale(0.05 + 0.19 * k / 5)
+            WaitTicks(1)
+        end
+        WaitSeconds(seconds - 1)
+        for k = 4, 0, -1 do
+            eye:SetDrawScale(0.05 + 0.19 * k / 5)
+            WaitTicks(1)
+        end
+        eye:Destroy()
+    end)
+end
+
 -- 1. Hatching ------------------------------------------------------------------
 
 function Hatch(bp, army, x, z, mother)
@@ -139,7 +167,13 @@ end
 -- An infected unit loses a little health. If it dies before it wears off, no
 -- wreck is left: something of about the same worth hatches from it.
 
-local HATCHES = { { 1100, 'chl0202' }, { 420, 'chl0201' }, { 160, 'chl0103' }, { 0, 'chl0101' } }
+local HATCHES = { { 5000, 'chl0305' }, { 1100, 'chl0202' }, { 420, 'chl0201' }, { 160, 'chl0103' }, { 0, 'chl0101' } }
+local WET = { { 5000, 'chs0204' }, { 420, 'chs0103' }, { 0, 'chs0104' } }
+
+-- Whether there is water there, and enough to float.
+function Deep(x, z)
+    return GetSurfaceHeight(x, z) > GetTerrainHeight(x, z) + 1.2
+end
 
 local function infectedDeath(self)
     local i = self.NPInfection
@@ -154,7 +188,7 @@ local function infectedDeath(self)
     ForkThread(function()
         WaitSeconds(1.8)
         e:Destroy()
-        for _, h in HATCHES do
+        for _, h in Deep(x, z) and WET or HATCHES do
             if mass >= h[1] then Fleeting(Hatch(h[2], i.army, x, z), i.lasts or Data.FLEETING) break end
         end
     end)
@@ -184,11 +218,32 @@ function Infect(target, army, seconds, harsh, lasts)
         while GetGameTimeSeconds() < i.till do
             WaitSeconds(1)
             if self.Dead then return end
-            Damage(self, self:GetPosition(), self, math.max(1, self:GetMaxHealth() * 0.007) * (i.harsh or 1), 'Normal')
+            -- (nobody does it: what comes from its own side does not hurt)
+            Damage(nil, self:GetPosition(), self, math.max(1, self:GetMaxHealth() * 0.007) * (i.harsh or 1), 'Normal')
             if self.Dead then return end
         end
         e:Destroy()
         self.NPInfection = nil
+    end)
+end
+
+-- One that has come over: `share` % of its health a second goes to the fungus, and what
+-- hatches from it when it falls lives so many seconds.
+function Puppet(u, army, share, lasts)
+    u.NPInfection = { army = army, till = 1e9, lasts = lasts }
+    if not u.NPHost then
+        u.NPHost = true
+        u:AddUnitCallback(infectedDeath, 'OnKilled')
+    end
+    local bp = u.Blueprint
+    local size = math.max(0.8, math.min(3, ((bp.SizeX or 1) + (bp.SizeZ or 1)) * 0.5))
+    for _, name in { 'infected', 'puppet' } do u.Trash:Add(CreateAttachedEmitter(u, 0, army, FX .. name .. '_emit.bp'):ScaleEmitter(size)) end
+    u:ForkThread(function(u)
+        while not u.Dead do
+            WaitSeconds(1)
+            if u.Dead or not u.NPInfection then return end
+            Damage(nil, u:GetPosition(), u, u:GetMaxHealth() * share / 100, 'Normal')
+        end
     end)
 end
 
@@ -269,6 +324,24 @@ function Vault(u, x, z, height, ticks, landed)
     end)
 end
 
+-- It falls from where it is to (x, z) in so many ticks, as heavy as it is.
+function Fall(u, from, x, z, ticks, landed)
+    local x0, y0, z0 = from[1], from[2], from[3]
+    u.NPBusy = true
+    u:SetImmobile(true)
+    u:ForkThread(function(self)
+        for k = 1, ticks do
+            local t = k / ticks
+            self:SetPosition({ x0 + (x - x0) * t, y0 + (GetSurfaceHeight(x, z) - y0) * t * t, z0 + (z - z0) * t }, true)
+            WaitTicks(1)
+        end
+        if self.Dead then return end
+        self.NPBusy = false
+        self:SetImmobile(false)
+        if landed then landed(self) end
+    end)
+end
+
 -- 4. The ground --------------------------------------------------------------------
 -- Acid, slag and fungus stay where they fall. One thread looks after them all.
 
@@ -276,6 +349,8 @@ local GROUNDS = {
     slag   = { fx = { 'slag_trail' } },
     acid   = { fx = { 'acid_pool', 'acid_bubbles' }, infect = 5, stone = true },
     fungus = { fx = { 'spores', 'motes' }, infect = 7, heal = 0.012, decal = 'ch_mycelium' },
+    mire   = { fx = { 'acid_pool', 'acid_bubbles', 'mire' }, decal = 'ch_mire' },
+    blight = { fx = { 'spores', 'motes', 'acid_bubbles' }, infect = 7, heal = 0.012, decal = 'ch_mycelium' },
 }
 local patches, patchThread = {}, nil
 
@@ -289,7 +364,7 @@ local function patchTick(g, now)
         end
     end
     if kind.heal then
-        for _, u in Around(g.army, BROOD, g.x, g.z, g.radius, 'Ally') do
+        for _, u in Around(g.army, BROOD - categories.AIR, g.x, g.z, g.radius, 'Ally') do
             if not gone(u) and u:GetHealth() < u:GetMaxHealth() then u:AdjustHealth(u, math.min(120, u:GetMaxHealth() * kind.heal)) end
         end
     end
@@ -312,30 +387,43 @@ local function patchLoop()
     patchThread = nil
 end
 
-function Ground(kind, pos, army, radius, seconds, damage, owner)
+-- what is seen of it
+local function lay(g, seconds)
+    local e, look = Entity(), GROUNDS[g.kind]
+    e.Army = g.army
+    local y = GetSurfaceHeight(g.x, g.z)
+    Warp(e, Vector(g.x, y, g.z))
+    for _, name in look.fx do
+        CreateEmitterAtEntity(e, g.army, FX .. name .. '_emit.bp'):ScaleEmitter(g.radius / 2.5)
+    end
+    if look.decal then
+        CreateDecal({ g.x, y, g.z }, Random() * 6.28, MOD .. '/textures/' .. look.decal .. '.dds', '', 'Albedo', g.radius * 2.7, g.radius * 2.7, 400, seconds + 3, g.army, 0)
+    end
+    if g.entity then g.entity:Destroy() end
+    g.entity = e
+end
+
+-- `grow`: what falls on one of its own makes it bigger, up to `most`.
+function Ground(kind, pos, army, radius, seconds, damage, owner, grow, most)
     local x, z, now = pos[1], pos[3], GetGameTimeSeconds()
     for _, g in patches do       -- one on top of another only lasts longer
-        if g.kind == kind and g.army == army and VDist2(g.x, g.z, x, z) < g.radius * 0.6 then
+        if g.kind == kind and g.army == army and VDist2(g.x, g.z, x, z) < g.radius * (grow and 1.1 or 0.6) then
             g.till = math.max(g.till, now + seconds)
+            if grow and g.radius < most then
+                g.radius = math.min(most, g.radius + grow)
+                lay(g, seconds)
+            end
             return
         end
     end
-    if getn(patches) >= 48 then
+    if getn(patches) >= 64 then
         patches[1].entity:Destroy()
         remove(patches, 1)
     end
-    local e = Entity()
-    e.Army = army
-    local y = GetSurfaceHeight(x, z)
-    Warp(e, Vector(x, y, z))
-    for _, name in GROUNDS[kind].fx do
-        CreateEmitterAtEntity(e, army, FX .. name .. '_emit.bp'):ScaleEmitter(radius / 2.5)
-    end
-    if GROUNDS[kind].decal then
-        CreateDecal({ x, y, z }, Random() * 6.28, MOD .. '/textures/' .. GROUNDS[kind].decal .. '.dds', '', 'Albedo', radius * 2.7, radius * 2.7, 400, seconds + 3, army, 0)
-    end
-    if kind == 'fungus' then Mycelium.Spread(army, x, z, radius, { seconds = seconds, bare = true }) end
-    insert(patches, { kind = kind, x = x, z = z, army = army, radius = radius, till = now + seconds, damage = damage, owner = owner, entity = e })
+    if GROUNDS[kind].heal then Mycelium.Spread(army, x, z, radius, { seconds = seconds, bare = true }) end
+    local g = { kind = kind, x = x, z = z, army = army, radius = radius, till = now + seconds, damage = damage, owner = owner }
+    lay(g, seconds)
+    insert(patches, g)
     if not patchThread then patchThread = ForkThread(patchLoop) end
 end
 
@@ -507,10 +595,14 @@ local function clip(u, name)
     return MOD .. '/units/' .. id .. '/' .. id .. '_a' .. name .. '.sca'
 end
 
--- Makes a creature of any class that walks.
-function Body(Base) return ClassUnit(Base) {
-    ShowUnitDestructionDebris = false,
-    GoreScale = 1,
+-- Whatever has abilities, creature or building: on their own, or when the player says.
+-- lua/chdata.lua lists them; the unit script says how, in its class:
+--   Abilities = { Charge = {
+--       Use = function(self, a, x, z, target) ... end,    returns false if it can't
+--       Auto = function(self, a) return x, z, target end, nothing if it isn't the moment
+--   } }
+function Skilled(Base) return ClassUnit(Base) {
+    Abilities = {},
 
     OnCreate = function(self)
         Base.OnCreate(self)
@@ -520,27 +612,21 @@ function Body(Base) return ClassUnit(Base) {
     end,
 
     OnStopBeingBuilt = function(self, builder, layer)
-        Base.OnStopBeingBuilt(self, builder, layer)
-        self:Rest()
+        if Base.OnStopBeingBuilt(self, builder, layer) == false then return false end
         for _, what in self.Abilities do
             if what.Auto then self:ForkThread(self.Instinct) break end
         end
     end,
 
-    -- Abilities: on their own, or when the player says. lua/chdata.lua lists them;
-    -- the unit script says how, in its class:
-    --   Abilities = { Charge = {
-    --       Use = function(self, a, x, z, target) ... end,    returns false if it can't
-    --       Auto = function(self, a) return x, z, target end, nothing if it isn't the moment
-    --   } }
-    Abilities = {},
-
     Skills = function(self)
         return (Data.Brood[self.UnitId] or {}).abilities or {}
     end,
 
+    -- (some come with an improvement: `needs`)
     Skill = function(self, id)
-        return Data.Ability(self.UnitId, id)
+        local a = Data.Ability(self.UnitId, id)
+        if a and a.needs and not self:HasEnhancement(a.needs) then return end
+        return a
     end,
 
     Ready = function(self, id)
@@ -567,7 +653,14 @@ function Body(Base) return ClassUnit(Base) {
     Tell = function(self)
         if self.Brain.BrainType ~= 'Human' then return end
         Sync.ChthonState = Sync.ChthonState or {}
-        Sync.ChthonState[self.EntityId] = { auto = table.copy(self.NPAuto), ready = table.copy(self.NPReady) }
+        local lacks
+        for _, a in ipairs(self:Skills()) do
+            if a.needs and not self:HasEnhancement(a.needs) then
+                lacks = lacks or {}
+                lacks[a.id] = true
+            end
+        end
+        Sync.ChthonState[self.EntityId] = { auto = table.copy(self.NPAuto), ready = table.copy(self.NPReady), lacks = lacks }
     end,
 
     Instinct = function(self)
@@ -576,7 +669,7 @@ function Body(Base) return ClassUnit(Base) {
             if not self.NPBusy and not self:IsStunned() then
                 for _, a in ipairs(self:Skills()) do
                     local what = self.Abilities[a.id]
-                    if what.Auto and self.NPAuto[a.id] and self:Ready(a.id) then
+                    if what.Auto and self.NPAuto[a.id] and self:Ready(a.id) and self:Skill(a.id) then
                         local x, z, target = what.Auto(self, a)
                         if x and self:Use(a.id, x, z, target) then break end
                     end
@@ -584,6 +677,19 @@ function Body(Base) return ClassUnit(Base) {
             end
             WaitSeconds(0.7)
         end
+    end,
+} end
+
+-- Makes a creature of any class that walks.
+function Body(Walker)
+    local Base = Skilled(Walker)
+    return ClassUnit(Base) {
+    ShowUnitDestructionDebris = false,
+    GoreScale = 1,
+
+    OnStopBeingBuilt = function(self, builder, layer)
+        Base.OnStopBeingBuilt(self, builder, layer)
+        self:Rest()
     end,
 
     -- Walks until `where()` (x, z; nothing if it is gone) is closer than `range` and
@@ -736,6 +842,13 @@ function Command(units, data)
     end
 end
 
+-- Whether a blow came from in front.
+function InFront(u, instigator, vector, damageType)
+    if not vector or not vector[1] or not instigator or instigator == u or damageType == 'Reclaimed' then return false end
+    local h, l = u:GetHeading(), math.sqrt(vector[1] * vector[1] + vector[3] * vector[3])
+    return l > 0.01 and (vector[1] * math.sin(h) + vector[3] * math.cos(h)) / l < -0.5
+end
+
 -- The closest wreck to a place, with something left to eat.
 function Wreck(x, z, radius)
     local best, dmin
@@ -875,17 +988,22 @@ Pounce = ClassWeapon(Strike) {
 -- Spits and shells. Works out the throw itself, so it needs no turret:
 --   NPBones (one shot from each in turn), NPShots, NPGap, NPSpeed (over the ground),
 --   NPDrop (gravity: how high it arches), NPSpread, NPHoming (degrees a second it turns
---   after its target: for aircraft).
+--   after its target: for aircraft), NPSides (two arms, in turns: Muzzle_L and Muzzle_R).
 Lob = ClassWeapon(Weapon) {
     OnFire = function(self)
         local unit, bp = self.unit, self.Blueprint
         local target = self:GetCurrentTarget()
         local at = self:GetCurrentTargetPos()
         if unit.Dead or unit.NPBusy or not (target or at) then return end
-        if bp.NPClip then unit:Act(bp.NPClip, bp.NPRate, bp.NPClipTime or 0.9) end
+        local bones, side = bp.NPBones, ''
+        if bp.NPSides then             -- one arm and then the other: a clip for each
+            self.Left = not self.Left
+            side = self.Left and 'L' or 'R'
+            bones = { 'Muzzle_' .. side }
+        end
+        if bp.NPClip then unit:Act(bp.NPClip .. side, bp.NPRate, bp.NPClipTime or 0.9) end
         unit:ForkThread(function()
             if bp.NPHit then WaitSeconds(bp.NPHit) end
-            local bones = bp.NPBones
             for k = 1, bp.NPShots or 1 do
                 if unit.Dead then return end
                 self:Throw(bones[math.mod(k - 1, getn(bones)) + 1], target, at)
@@ -926,6 +1044,7 @@ Lob = ClassWeapon(Weapon) {
             proj:TrackTarget(true)
             proj:SetTurnRate(bp.NPHoming)
         end
+        proj.NPTime, proj.NPGoal = t, { x, y, z }          -- how long it takes, and to where
         proj:SetBallisticAcceleration(-g)
         proj:SetVelocity((x - from[1]) / t, (y - from[2]) / t + 0.5 * g * t, (z - from[3]) / t)
         if bp.NPMuzzle then CreateAttachedEmitter(unit, bone, unit.Army, FX .. bp.NPMuzzle .. '_emit.bp'):ScaleEmitter(bp.NPMuzzleScale or 0.5) end

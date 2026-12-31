@@ -8,7 +8,7 @@ UnitBlueprint {
     },
     AverageDensity = 40,
     BuildIconSortPriority = 180,
-    Categories = { "BUILTBYTIER1ENGINEER", "BUILTBYTIER2COMMANDER", "BUILTBYTIER2ENGINEER", "BUILTBYTIER3ENGINEER", "CHTHON", "DRAGBUILD", "INTELLIGENCE", "OVERLAYRADAR", "RADAR", "RECLAIMABLE", "SELECTABLE", "SIZE4", "SORTINTEL", "STRUCTURE", "TECH1", "VISIBLETORECON" },
+    Categories = { "BUILTBYTIER1ENGINEER", "BUILTBYTIER2COMMANDER", "BUILTBYTIER2ENGINEER", "BUILTBYTIER3ENGINEER", "CHTHON", "DRAGBUILD", "INTELLIGENCE", "OVERLAYRADAR", "RADAR", "RECLAIMABLE", "SELECTABLE", "SHOWQUEUE", "SIZE4", "SORTINTEL", "STRUCTURE", "TECH1", "VISIBLETORECON" },
     Defense = { ArmorType = "Structure", Health = 40, MaxHealth = 40, RegenRate = 0, SurfaceThreatLevel = 0, AirThreatLevel = 0 },
     Display = {
         Abilities = { "Radar" },
@@ -40,6 +40,8 @@ UnitBlueprint {
         BuildTime = 80,
         RebuildBonusIds = { "chb3101" },
         MaintenanceConsumptionPerSecondEnergy = 20,
+        BuildRate = 13,
+        BuildableCategory = { "chb3201" },
     },
     Footprint = { SizeX = 1, SizeZ = 1 },
     General = {
@@ -48,6 +50,8 @@ UnitBlueprint {
         SelectionPriority = 5,
         UnitName = "Listener",
         CommandCaps = { RULEUCC_Pause = true },
+        UpgradesTo = "chb3201",
+        ConstructionBar = true,
         ToggleCaps = { RULEUTC_IntelToggle = true },
         OrderOverrides = { RULEUTC_IntelToggle = { bitmapId = "radar", helpText = "toggle_radar" } },
     },

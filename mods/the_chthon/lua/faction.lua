@@ -3,7 +3,7 @@
 -- both take it from here.
 local MOD = '/mods/the_chthon'
 
-UID = '7c0de5a2-4b1f-4e0e-9d57-thechthon0001'
+UID = '7c0de5a2-4b1f-4e0e-9d57-thechthon0004'
 KEY = 'chthon'
 
 local function icon(id) return MOD .. '/icons/units/' .. id .. '_icon.dds' end
@@ -28,11 +28,11 @@ function Data()
         loadingMovie = '/movies/cybran_load.sfd',
         loadingColor = 'FFff9a4a',
         loadingTexture = '/cybran_load.dds',
-        IdleEngTextures = { T1 = icon('CHL0105'), T2 = icon('CHL0105'), T3 = icon('CHL0105'), SCU = icon('CHL0001') },
+        IdleEngTextures = { T1 = icon('CHL0105'), T2 = icon('CHL0208'), T3 = icon('CHL0309'), SCU = icon('CHL0301') },
         IdleFactoryTextures = {
-            LAND = { icon('CHB0101'), icon('CHB0101'), icon('CHB0101') },
-            AIR = { icon('CHB0101'), icon('CHB0101'), icon('CHB0101') },
-            NAVAL = { icon('CHB0101'), icon('CHB0101'), icon('CHB0101') },
+            LAND = { icon('CHB0101'), icon('CHB0201'), icon('CHB0301') },
+            AIR = { icon('CHB0102'), icon('CHB0202'), icon('CHB0302') },
+            NAVAL = { icon('CHB0103'), icon('CHB0203'), icon('CHB0303') },
         },
         GAZ_UI_Info = { BuildingIdPrefixes = { 'chb' } },
     }

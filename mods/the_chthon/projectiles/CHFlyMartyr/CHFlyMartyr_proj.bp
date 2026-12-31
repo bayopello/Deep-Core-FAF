@@ -1,0 +1,36 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Bladder_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE", "NOSPLASHDAMAGE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHA0206/CHA0206_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHA0206/CHA0206_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHA0206/CHA0206_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHA0206/CHA0206_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.48,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE", "NOSPLASHDAMAGE" }, Weapon = "Martyr" },
+    NPFx = { trail = { "acid_trail" }, impact = { "acid_drops", "acid_splash", "acid_flash", "acid_ring", "gore", "quake" }, scale = 1.9 },
+    NPGround = { kind = "mire", radius = 3.6, seconds = 10, damage = 50 },
+    NPShake = { 26, 1, 0.4 },
+    Physics = {
+        DestroyOnWater = false,
+        InitialSpeed = 13,
+        Lifetime = 9,
+        VelocityAlign = true,
+        MaxSpeed = 30,
+        Acceleration = 13,
+        TrackTarget = true,
+        TurnRate = 160,
+        UseGravity = false,
+    },
+}

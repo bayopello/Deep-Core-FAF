@@ -84,11 +84,7 @@ CHL0401 = ClassUnit(Creature) {
 
     -- the shell is thickest in front
     OnDamage = function(self, instigator, amount, vector, damageType)
-        if vector and instigator and instigator ~= self and vector[1] and damageType ~= 'Reclaimed' then
-            local h = self:GetHeading()
-            local l = math.sqrt(vector[1] * vector[1] + vector[3] * vector[3])
-            if l > 0.01 and (vector[1] * math.sin(h) + vector[3] * math.cos(h)) / l < -0.5 then amount = amount * (1 - PLATES.share / 100) end
-        end
+        if Chthon.InFront(self, instigator, vector, damageType) then amount = amount * (1 - PLATES.share / 100) end
         Creature.OnDamage(self, instigator, amount, vector, damageType)
     end,
 

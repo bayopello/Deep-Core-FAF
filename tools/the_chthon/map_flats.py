@@ -1,6 +1,7 @@
-"""Brood Flats: a small flat map for two, to try the Chthon on. Any faction and AI can play it.
+"""Two small maps for two, to try the Chthon on. Any faction and AI can play them.
+Brood Flats is all flat; Brood Tides has a sea in the middle, deep enough for anything that swims.
 
-    python map_flats.py <folder of the map>
+    python map_flats.py <folder of the map> [tides]
 """
 import os
 import struct
@@ -8,12 +9,17 @@ import sys
 import numpy as np
 
 OUT = sys.argv[1]
-NAME = 'brood_flats'
+SEA = 'tides' in sys.argv[2:]
+NAME, TITLE = ('brood_tides', 'Brood Tides') if SEA else ('brood_flats', 'Brood Flats')
+LEVEL, BOTTOM = 18.0, 5.0       # of the water, and of what is under it
 N, FLOOR, SCALE = 256, 20.0, 1 / 128
 STARTS = [(46, 128), (210, 128)]
 MASS = [(38, 118), (38, 138), (54, 116), (54, 140), (40, 70), (62, 48), (86, 128), (40, 186), (62, 208), (100, 88), (100, 168), (112, 34), (112, 222)]      # and the same on the other side
 HYDRO = [(30, 100)]
 CENTRE = [(128, 118), (128, 138)]
+if SEA:         # some of it under the water, and none on what is a slope
+    MASS = [(38, 118), (38, 138), (54, 116), (54, 140), (40, 70), (56, 48), (40, 186), (56, 208), (112, 60), (112, 196), (112, 128)]
+    CENTRE = [(128, 90), (128, 166)]
 
 
 def noise(n, cells, keep=.5, seed=0):
@@ -49,6 +55,20 @@ rough = noise(v, 40, .5, 7)
 rough = (rough + rough[:, ::-1]) / 2
 h = FLOOR + rock * (5.5 + rough * 4) + np.where(rock > .3, (rough - .5) * 3, 0)
 h = (h + h[:, ::-1]) / 2
+if SEA:         # the shore goes in and out, and the bottom has hills
+    coast = noise(v, 5, .5, 11) * 22 - 11
+    coast = (coast + coast[:, ::-1]) / 2
+    out = np.abs(x - 128) + coast              # how far from the middle
+    k = np.clip((84 - out) / 26, 0, 1)
+    k = k * k * (3 - 2 * k)
+    k = np.where(edge < 13, k * np.clip(edge / 13, 0, 1), k)
+    land = FLOOR + np.where(np.abs(x - 128) > 88, h - FLOOR, 0)
+    hills = noise(v, 12, .5, 13)
+    hills = (hills + hills[:, ::-1]) / 2
+    h = land * (1 - k) + (BOTTOM + np.clip(hills - .5, 0, 1) * 9) * k
+    for q, w in [(a, b) for a, b in MASS + CENTRE] + [(N - a, b) for a, b in MASS]:       # flat where there is mass
+        near = np.clip(1.6 - np.hypot(x - q, z - w) / 5, 0, 1)
+        h = h * (1 - near) + h[w, q] * near
 
 
 def i(*a): return struct.pack('<%di' % len(a), *a)
@@ -71,6 +91,7 @@ shade = np.clip((c - np.roll(c, 1, 0) + c - np.roll(c, 1, 1)) * .12, -.4, .4)
 k = np.clip((c - FLOOR) / 6, 0, 1)[..., None]
 view = np.array([96, 128, 158.]) * (1 - k) + np.array([62, 70, 82.]) * k
 view = view * (.88 + .24 * noise(N, 20, .6, 5)[..., None]) * (1 + shade[..., None])
+if SEA: view = np.where((c < LEVEL)[..., None], np.array([92, 66, 30.]) * (.45 + .55 * np.clip((c - BOTTOM) / 13, 0, 1))[..., None] + 14, view)
 view = np.dstack([view, np.full((N, N), 255.)])
 
 o = b'Map\x1a' + i(2) + struct.pack('<I', 0xBEEFFEED) + i(2) + f(N, N) + i(0) + struct.pack('<h', 0) + blob(bgra(view))
@@ -80,7 +101,7 @@ o += i(1) + s('<default>') + s('/textures/environment/defaultenvcube.dds')
 sun = np.array((-.55, .72, -.42))
 sun /= np.linalg.norm(sun)
 o += f(1.35) + f(*sun) + f(.10, .10, .12) + f(1.25, 1.10, .92) + f(.42, .44, .52) + f(.12, .12, .12, 0) + f(.12) + f(.40, .42, .48) + f(0, 1000)
-o += b'\0' + f(-10000, -10000, -10000) + f(0, .7, 1.5) + f(.06, .12) + f(.375, .15, 1.5, .5, 1.5, 50, 10) + f(.0995, -.9626, .2519) + f(.81, .47, .34) + f(5, .1)      # no water
+o += (b'\1' + f(LEVEL, LEVEL - 4, BOTTOM) if SEA else b'\0' + f(-10000, -10000, -10000)) + f(0, .7, 1.5) + f(.06, .12) + f(.375, .15, 1.5, .5, 1.5, 50, 10) + f(.0995, -.9626, .2519) + f(.81, .47, .34) + f(5, .1)
 o += s('/textures/engine/waterCubemap.dds') + s('/textures/engine/waterramp.dds') + f(.0009, .009, .05, .5)
 for mv in ((.5, -.95), (.05, -.095), (.01, .03), (.0005, .0009)):
     o += f(*mv) + s('/textures/engine/waves.dds')
@@ -92,10 +113,12 @@ for p, e in ALB + NRM:
     o += s(p) + f(e)
 o += i(0, 0) + i(0) + i(0) + i(N, N) + i(1) + blob(dxt5(N, N, bytes([127, 127, 0, 0, 0, 0, 0, 0]) + struct.pack('<HHI', 0x03E0, 0x03E0, 0)))
 m = np.zeros((N // 2, N // 2, 4))
+wet = m.copy()                  # what the water is drawn with: the sun on it (red) and how deep it is (green)
+if SEA: wet[..., 2], wet[..., 1] = 255, np.clip((LEVEL - c[::2, ::2]) / (LEVEL - BOTTOM), 0, 1) * 255
 half = c[::2, ::2]
 m[..., 2] = 128 + np.clip((noise(N // 2, 14, .55, 21) - .52) * 6, 0, 1) * 110
 m[..., 1] = 128 + np.clip((half - FLOOR - .25) * .8, 0, 1) * 127
-o += blob(bgra(m)) + blob(bgra(m * 0)) + i(1) + blob(dxt5(N // 2, N // 2, b'\0' * 16)) + bytes(3 * (N // 2) ** 2) + bytes([1]) * (N * N) + i(0)
+o += blob(bgra(m)) + blob(bgra(m * 0)) + i(1) + blob(bgra(wet) if SEA else dxt5(N // 2, N // 2, b'\0' * 16)) + bytes(3 * (N // 2) ** 2) + bytes([1]) * (N * N) + i(0)
 os.makedirs(OUT, exist_ok=True)
 open(f'{OUT}/{NAME}.scmap', 'wb').write(o)
 
@@ -106,7 +129,7 @@ def mark(name, kind, px, pz, extra=''):
     marks.append(f"""                ['{name}'] = {{
 {extra}                    ['type'] = STRING( '{kind}' ),
                     ['orientation'] = VECTOR3( 0, 0, 0 ),
-                    ['position'] = VECTOR3( {px}, {FLOOR}, {pz} ),
+                    ['position'] = VECTOR3( {px}, {round(float(h[int(pz), int(px)]), 2)}, {pz} ),
                 }},""")
 
 
@@ -122,7 +145,7 @@ for n, (px, pz) in enumerate(STARTS):
     mark(f'ARMY_{n + 1}', 'Blank Marker', px + .5, pz + .5, BLANK)
 spots = CENTRE + [(q if side == 0 else N - q, w) for side in (0, 1) for q, w in MASS]
 for n, (px, pz) in enumerate(spots):
-    assert abs(h[pz - 2:pz + 3, px - 2:px + 3] - FLOOR).max() < .2, ('mass on rock', px, pz)
+    assert np.ptp(h[pz - 2:pz + 3, px - 2:px + 3]) < .4, ('mass on a slope', px, pz)
     mark(f'Mass {n:02d}', 'Mass', px + .5, pz + .5, REC.format(1, 'ff808080', 'mass', 'Mass'))
 for n, (px, pz) in enumerate(HYDRO + [(N - a, b) for a, b in HYDRO]):
     mark(f'Hydrocarbon {n:02d}', 'Hydrocarbon', px + .5, pz + .5, REC.format(3, 'ff008000', 'hydrocarbon', 'Hydrocarbon'))
@@ -164,8 +187,8 @@ Scenario = {{
 """)
 open(f'{OUT}/{NAME}_scenario.lua', 'w').write(f"""version = 3
 ScenarioInfo = {{
-    name = 'Brood Flats',
-    description = 'A small flat battlefield for two players, open enough to try every creature and building of the Chthon. Works with any faction and with AIs.',
+    name = '{TITLE}',
+    description = '{'Two shores and a deep sea between them, for two players: to try what flies and what swims. Works with any faction.' if SEA else 'A small flat battlefield for two players, open enough to try every creature and building of the Chthon. Works with any faction and with AIs.'}',
     preview = '',
     map_version = 1,
     type = 'skirmish',

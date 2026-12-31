@@ -1,0 +1,34 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Tick_Burst', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "ANTIAIR", "NOSPLASHDAMAGE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHA0207/CHA0207_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHA0207/CHA0207_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHA0207/CHA0207_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHA0207/CHA0207_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.5,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "ANTIAIR", "NOSPLASHDAMAGE" }, Weapon = "Puffer" },
+    NPFx = { trail = { "dustball" }, impact = { "choke_burst", "gore", "hatch" }, scale = 1.4 },
+    Physics = {
+        DestroyOnWater = false,
+        InitialSpeed = 13,
+        Lifetime = 9,
+        VelocityAlign = true,
+        MaxSpeed = 34,
+        Acceleration = 13,
+        TrackTarget = true,
+        TurnRate = 240,
+        UseGravity = false,
+    },
+}

@@ -29,10 +29,10 @@ def wreck(mult=.9):
 # -- the queen ------------------------------------------------------------------------
 
 def aim(w, prio, cat='Direct Fire', caps=LAND, rng='UWRC_DirectFire'):
-    w = {k: v for k, v in w.items() if v is not None and k not in ('prio', 'cat', 'caps')}
-    w.update(AboveWaterTargetsOnly=cat != 'Anti Air', DamageType='Normal', FireTargetLayerCapsTable=caps, RangeCategory=rng, BallisticArc='RULEUBA_None', TargetPriorities=prio,
-             TargetRestrictDisallow='UNTARGETABLE', TargetCheckInterval=.3, WeaponCategory=cat)
-    return dict(sorted(w.items()))
+    w = {k: v for k, v in w.items() if v is not None and k not in ('prio', 'cat', 'caps') and not k.endswith('_')}
+    w.update(AboveWaterTargetsOnly=cat not in ('Anti Air', 'Anti Navy', 'Defense'), DamageType='Normal', FireTargetLayerCapsTable=caps, RangeCategory=rng, BallisticArc='RULEUBA_None', TargetPriorities=prio,
+             TargetRestrictDisallow=w.get('TargetRestrictDisallow', 'UNTARGETABLE'), TargetCheckInterval=.3, WeaponCategory=cat)
+    return dict(sorted((a, b) for a, b in w.items() if b is not None))
 
 
 DEATH = dict(AboveWaterTargetsOnly=True, CollideFriendly=False, Damage=0, DamageFriendly=True, DamageRadius=0, DamageType='Deathnuke', DisplayName='Death Nuke', FireOnDeath=True, FiringTolerance=2, Label='DeathWeapon',
@@ -136,7 +136,7 @@ def building(i, name, desc, icon, hp, mass, energy, time, scale, skirt=2, foot=N
         'Description': desc, **({'Adjacency': adjacency} if adjacency else {}),
         'Audio': {'UISelection': cue(voice), 'Killed': cue('Building_Death'), 'Rooted': cue('Rooted'), **(audio or {})},
         'AverageDensity': hp, 'BuildIconSortPriority': sort,
-        'Categories': sorted({'CHTHON', 'RECLAIMABLE', 'SELECTABLE', 'STRUCTURE', f'TECH{tier}', 'VISIBLETORECON', 'DRAGBUILD', *by, *cats}),
+        'Categories': sorted({'CHTHON', 'RECLAIMABLE', 'SELECTABLE', 'STRUCTURE', f'TECH{tier}' if tier < 4 else 'EXPERIMENTAL', 'VISIBLETORECON', 'DRAGBUILD', *by, *cats}),
         'Defense': {'ArmorType': 'Structure', 'Health': hp, 'MaxHealth': hp, 'RegenRate': regen, 'SurfaceThreatLevel': threat, 'AirThreatLevel': air},
         'Display': {'Abilities': list(abilities), 'Mesh': {'IconFadeInZoom': 130, 'LODs': lods(i, near, far)}, 'UniformScale': scale, **({'NPClip': clip} if clip else {}), **(extra or {})},
         'Economy': {'BuildCostEnergy': energy, 'BuildCostMass': mass, 'BuildTime': time, 'RebuildBonusIds': [i.lower()], **(eco or {})},
@@ -144,7 +144,7 @@ def building(i, name, desc, icon, hp, mass, energy, time, scale, skirt=2, foot=N
         'General': {'FactionName': 'Chthon', 'Icon': 'land', 'SelectionPriority': 5, 'UnitName': name, **({'CapCost': cap} if cap is not None else {}), **({'CommandCaps': {f'RULEUCC_{c}': True for c in caps}} if caps else {}), **({'UpgradesFrom': up[0]} if up[0] else {}), **({'UpgradesTo': up[1]} if up[1] else {}), **(general or {})},
         'Intel': {'VisionRadius': 20, **(intel or {})},
         'LifeBarHeight': .075, 'LifeBarOffset': .35 * size[1] + .1, 'LifeBarSize': bar,
-        'NPMycelium': mycelium, 'NPRoot': root or (0, 2.5, 6, 14)[tier],
+        'NPMycelium': mycelium, 'NPRoot': root or (0, 2.5, 6, 14, 24)[tier],
         'Physics': {'BuildOnLayerCaps': {'LAYER_Air': False, 'LAYER_Land': True, 'LAYER_Orbit': False, 'LAYER_Seabed': False, 'LAYER_Sub': False, 'LAYER_Water': False}, 'DragCoefficient': .2, 'FlattenSkirt': True,
                     'MotionType': 'RULEUMT_None', **skirts, 'SkirtSizeX': skirt, 'SkirtSizeZ': skirt, **(physics or {})},
         'SelectionSizeX': round(size[0] * .85, 2), 'SelectionSizeZ': round(size[2] * .85, 2), 'SelectionThickness': .5, 'SizeX': size[0], 'SizeY': size[1], 'SizeZ': size[2],
@@ -173,7 +173,7 @@ def buildings():
             head='a root that drinks the ore.' if tier == 1 else 'the same root, with more hearts.', cats=ECO + ['MASSEXTRACTION', 'MASSPRODUCTION'] + (['SHOWQUEUE'] if builds else []), by=by, adjacency=f'T{tier}MassExtractorAdjacencyBuffs',
             eco={'ProductionPerSecondMass': make, 'MaintenanceConsumptionPerSecondEnergy': uses, **({'BuildRate': rate, 'BuildableCategory': builds} if builds else {})}, caps=['Pause'],
             general={'ToggleCaps': {'RULEUTC_ProductionToggle': True}, **({'ConstructionBar': True} if builds else {}), **({'UpgradesFromBase': 'chb1103'} if tier > 1 else {})},
-            physics={'BuildRestriction': 'RULEUBR_OnMassDeposit', 'FlattenSkirt': False, 'AlwaysAlignToTerrain': True, 'MaxGroundVariation': 512}, **k)
+            physics={'BuildOnLayerCaps': {'LAYER_Air': False, 'LAYER_Land': True, 'LAYER_Orbit': False, 'LAYER_Seabed': True, 'LAYER_Sub': False, 'LAYER_Water': False}, 'BuildRestriction': 'RULEUBR_OnMassDeposit', 'FlattenSkirt': False, 'AlwaysAlignToTerrain': True, 'MaxGroundVariation': 512}, **k)
     tap('CHB1103', 'Taproot', 360, 36, 360, 60, .60, 1, 2, 2, PLANTED + QUEEN, (None, 'chb1202'), 10, ['chb1202'])
     tap('CHB1202', 'Old Taproot', 2000, 900, 5400, 900, .56, 2, 6, 9, PLANTED2, ('chb1103', 'chb1302'), 15, ['chb1302'])
     tap('CHB1302', 'Great Taproot', 7000, 4600, 31625, 2875, .60, 3, 18, 54, PLANTED3, ('chb1202', None), 0, None)
@@ -188,9 +188,9 @@ def buildings():
              head='keeps the mass, and swells with it.', cats=ECO + ['MASSSTORAGE'], by=PLANTED + LATER, adjacency='T1MassStorageAdjacencyBuffs', eco={'StorageMass': 500})
     building('CHB1105', 'Hearth', 'Energy Storage', 'icon_structure_energy_storage', 500, 250, 1200, 200, .64, size=(1, 1.3, 1), sort=90, mycelium=4, voice='Ember_Call',
              head='embers kept between ribs.', cats=ECO + ['ENERGYSTORAGE', 'VOLATILE'], by=PLANTED + LATER, adjacency='T1EnergyStorageAdjacencyBuffs', eco={'StorageEnergy': 10000}, abilities=['Volatile'], blow=(1000, 5))
-    building('CHB3101', 'Listener', 'Radar System', 'icon_structure1_intel', 40, 80, 720, 80, .60, size=(.7, 1.9, .7), sort=180, mycelium=4,
-             head='an ear.', cats=['INTELLIGENCE', 'OVERLAYRADAR', 'RADAR', 'SIZE4', 'SORTINTEL'], by=PLANTED + LATER[:1], eco={'MaintenanceConsumptionPerSecondEnergy': 20}, caps=['Pause'],
-             general={'ToggleCaps': {'RULEUTC_IntelToggle': True}, 'OrderOverrides': {'RULEUTC_IntelToggle': {'bitmapId': 'radar', 'helpText': 'toggle_radar'}}}, intel={'RadarRadius': 116, 'ReactivateTime': 2, 'ShowIntelOnSelect': True}, abilities=['Radar'])
+    building('CHB3101', 'Listener', 'Radar System', 'icon_structure1_intel', 40, 80, 720, 80, .60, size=(.7, 1.9, .7), sort=180, mycelium=4, up=(None, 'chb3201'),
+             head='an ear.', cats=['INTELLIGENCE', 'OVERLAYRADAR', 'RADAR', 'SHOWQUEUE', 'SIZE4', 'SORTINTEL'], by=PLANTED + LATER[:1], eco={'MaintenanceConsumptionPerSecondEnergy': 20, 'BuildRate': 13, 'BuildableCategory': ['chb3201']}, caps=['Pause'],
+             general={'ConstructionBar': True, 'ToggleCaps': {'RULEUTC_IntelToggle': True}, 'OrderOverrides': {'RULEUTC_IntelToggle': {'bitmapId': 'radar', 'helpText': 'toggle_radar'}}}, intel={'RadarRadius': 116, 'ReactivateTime': 2, 'ShowIntelOnSelect': True}, abilities=['Radar'])
     building('CHB5101', 'Rib Wall', 'Wall Section', 'icon_structure_wall', 520, 3, 20, 15, .80, skirt=1, size=(1, .8, 1), sort=200, regen=3, mycelium=0, cap=.1, bar=.8,
              head='ribs joined by a root; it heals.', cats=['BENIGN', 'DEFENSE', 'SORTDEFENSE', 'WALL'], by=PLANTED + QUEEN, intel={'VisionRadius': 0}, abilities=['Regenerates'], physics={'AlwaysAlignToTerrain': True, 'MaxGroundVariation': 50, 'FlattenSkirt': False}, near=110, far=200)
     turret = dict(Turreted=True, TurretBoneYaw='Yaw', TurretBonePitch='Pitch', TurretBoneMuzzle='Pitch', TurretDualManipulators=False, TurretPitch=10, TurretPitchRange=60, TurretPitchSpeed=70, TurretYaw=0, TurretYawRange=180, TurretYawSpeed=150)
@@ -209,8 +209,9 @@ def buildings():
 def grove():
     """The defences of T2: a cloud that takes the blows, and an arm that catches missiles."""
     building('CHB4202', 'Spore Canopy', 'Living Shield', 'icon_structure2_shield', 1500, 540, 6000, 1100, .62, skirt=6, foot=3, size=(1.8, 3.2, 1.8), sort=150, regen=6, mycelium=9, clip='idle', tier=2, voice='Veilcap_Call', bar=2,
-             head='what is under its cloud is not hurt: the cloud is.', cats=['DEFENSE', 'SHIELD', 'SIZE12', 'SORTDEFENSE', 'OVERLAYDEFENSE'], by=PLANTED2, abilities=['Its cloud takes the damage'],
-             eco={'MaintenanceConsumptionPerSecondEnergy': 150}, audio={'Puff': cue('Veilcap_Puff'), 'Wilt': cue('Veilcap_Death')}, extra={'NPRing': 13}, near=200, far=400)
+             head='what is under its cloud is not hurt: the cloud is.', cats=['DEFENSE', 'SHIELD', 'SHOWQUEUE', 'SIZE12', 'SORTDEFENSE', 'OVERLAYDEFENSE'], by=PLANTED2, abilities=['Its cloud takes the damage'],
+             up=(None, 'chb4301'), general={'ConstructionBar': True}, caps=['Pause'],
+             eco={'MaintenanceConsumptionPerSecondEnergy': 150, 'BuildRate': 25, 'BuildableCategory': ['chb4301']}, audio={'Puff': cue('Veilcap_Puff'), 'Wilt': cue('Veilcap_Death')}, near=200, far=400)
     w = dict(Label='Lash', DisplayName='Lash', Damage=1, MaxRadius=34, MinRadius=0, RateOfFire=10 / 16, FiringTolerance=180, Turreted=False, DamageType='Normal', FireTargetLayerCapsTable=AIR, BallisticArc='RULEUBA_None', RangeCategory='UWRC_Countermeasure',
              TargetRestrictDisallow='UNTARGETABLE', TargetRestrictOnlyAllow='TACTICAL MISSILE', TargetType='RULEWTT_Projectile', WeaponCategory='Defense', TargetCheckInterval=.2, Audio={'Fire': cue('Swatter_Lash', 'Weapon_LodCutoff')})
     building('CHB4201', 'Swatter', 'Tactical Missile Defense', 'icon_structure2_antimissile', 800, 280, 2400, 420, .46, size=(1, 1.8, 1), sort=160, regen=4, mycelium=4, clip='idle', tier=2, voice='Spine_Call',
@@ -223,29 +224,33 @@ LITTERS = {'CHQ0101': ('CHL0101', 3, 20, ['BOT', 'DIRECTFIRE']), 'CHQ0102': ('CH
            'CHQ0104': ('CHL0104', 6, 40, ['ANTIAIR']), 'CHQ0105': ('CHL0105', 1, 10, ['CONSTRUCTION', 'ENGINEER']),
            'CHQ0201': ('CHL0201', 1, 20, ['DIRECTFIRE', 'BOT']), 'CHQ0202': ('CHL0202', 1, 25, ['DIRECTFIRE', 'TANK']), 'CHQ0203': ('CHL0203', 2, 30, ['BOMB']), 'CHQ0204': ('CHL0204', 1, 40, ['ANTIAIR']),
            'CHQ0206': ('CHL0206', 1, 50, ['SHIELD']), 'CHQ0207': ('CHL0207', 1, 60, ['COUNTERINTELLIGENCE']), 'CHQ0208': ('CHL0208', 1, 10, ['CONSTRUCTION', 'ENGINEER']),
-           'CHQ0303': ('CHL0303', 1, 20, ['DIRECTFIRE', 'BOT']), 'CHQ0304': ('CHL0304', 1, 30, ['INDIRECTFIRE', 'ARTILLERY']), 'CHQ0305': ('CHL0305', 1, 25, ['DIRECTFIRE', 'TANK']), 'CHQ0309': ('CHL0309', 1, 10, ['CONSTRUCTION', 'ENGINEER'])}
-WORDS = {2: 'two', 3: 'three', 6: 'six'}
-KNOWN = {'CHL0101': dict(name='Skitter', desc='Raider', mass=35, time=175, energy=175, hp=150, icon='icon_bot1_directfire', abilities=['Stronger in a swarm'])}
+           'CHQ0303': ('CHL0303', 1, 20, ['DIRECTFIRE', 'BOT']), 'CHQ0304': ('CHL0304', 1, 30, ['INDIRECTFIRE', 'ARTILLERY']), 'CHQ0305': ('CHL0305', 1, 25, ['DIRECTFIRE', 'TANK']),
+           'CHQ0106': ('CHL0106', 2, 25, ['DIRECTFIRE', 'TANK']), 'CHQ0205': ('CHL0205', 1, 22, ['DIRECTFIRE', 'TANK']), 'CHQ0209': ('CHL0209', 1, 35, ['INDIRECTFIRE', 'MISSILE']), 'CHQ0306': ('CHL0306', 1, 22, ['DIRECTFIRE', 'BOT']),
+           'CHQ0307': ('CHL0307', 1, 35, ['DIRECTFIRE', 'SNIPER']), 'CHQ0308': ('CHL0308', 1, 40, ['ANTIAIR']), 'CHQ0310': ('CHL0310', 1, 50, ['SHIELD']), 'CHQ0301': ('CHL0301', 1, 10, ['SUBCOMMANDER', 'ENGINEER']), 'CHQ0309': ('CHL0309', 1, 10, ['CONSTRUCTION', 'ENGINEER'])}
+WORDS = {2: 'two', 3: 'three', 4: 'four', 6: 'six'}
+KNOWN = {'CHL0301': dict(name='Princess', desc='Royal Heir', mass=2100, energy=26000, time=14400, hp=17000, icon='icon_subcommander', abilities=['Engineering Suite T3', 'Takes root']),
+         'CHL0101': dict(name='Skitter', desc='Raider', mass=35, time=175, energy=175, hp=150, icon='icon_bot1_directfire', abilities=['Stronger in a swarm'])}
 ICONS = {}
 
 
-def litters():
-    for i, (child, n, sort, cats) in LITTERS.items():
+def litters(table=None):
+    for i, (child, n, sort, cats) in (table or LITTERS).items():
         u = KNOWN.get(child) or U[child]
         t = int(i[4])
+        realm = u.get('realm', 'LAND')
         mass, energy, time = u['mass'], u.get('energy', u['mass'] * (5 if t < 3 else 9)), u.get('time', u['mass'] * (5 if t < 3 else 5.5))
         cap = {'CHL0105': (260, 260)}.get(child)
         if cap: energy, time = cap
         write(i, f'{"A litter of " + WORDS[n] if n > 1 else "One"}: {u["name"]}.', {
             'Description': f'{u["desc"]}, litter of {WORDS[n]}' if n > 1 else u['desc'],
             'Audio': {'Killed': cue('Hatch')}, 'AverageDensity': 90, 'BuildIconSortPriority': sort,
-            'Categories': sorted({'CHTHON', 'MOBILE', 'LAND', f'TECH{t}', *(f'BUILTBYTIER{k}FACTORY' for k in range(t, 4)), 'NPLITTER', 'VISIBLETORECON', *cats}),
+            'Categories': sorted({'CHTHON', 'MOBILE', realm, f'TECH{t}', *((f'BUILTBYTIER{k}FACTORY' for k in range(t, 4)) if child != 'CHL0301' else ['BUILTBYQUANTUMGATE']), 'NPLITTER', 'VISIBLETORECON', *cats}),
             'Defense': {'ArmorType': 'Normal', 'Health': u['hp'], 'MaxHealth': u['hp'], 'RegenRate': 0},
             'Display': {'Abilities': u['abilities'], 'Mesh': {'IconFadeInZoom': 10, 'LODs': lods(i, 120, 260, 'CHQ0101')}, 'UniformScale': (.95 if n > 1 else .8) * (1, 1.15, 1.35)[t - 1]},
             'Economy': {'BuildCostEnergy': energy * n, 'BuildCostMass': mass * n, 'BuildTime': time * n},
-            'General': {'CapCost': n, 'CommandCaps': {f'RULEUCC_{c}': True for c in ('Attack', 'Guard', 'Move', 'Patrol', 'Stop')}, 'FactionName': 'Chthon', 'Icon': 'amph' if 'ENGINEER' in cats else 'land', 'UnitName': u['name'] + (f' x{n}' if n > 1 else '')},
+            'General': {'CapCost': n, 'CommandCaps': {f'RULEUCC_{c}': True for c in ('Attack', 'Guard', 'Move', 'Patrol', 'Stop')}, 'FactionName': 'Chthon', 'Icon': 'amph' if 'ENGINEER' in cats else {'LAND': 'land', 'AIR': 'air', 'NAVAL': 'sea'}[realm], 'UnitName': u['name'] + (f' x{n}' if n > 1 else '')},
             'Intel': {'VisionRadius': 4}, 'NPLitter': {'bp': child.lower(), 'count': n},
-            'Physics': {'MaxAcceleration': 1, 'MaxBrake': 1, 'MaxSpeed': .01, 'MotionType': 'RULEUMT_Land', 'TurnRate': 10},
+            'Physics': {'MaxAcceleration': 1, 'MaxBrake': 1, 'MaxSpeed': .01, 'MotionType': 'RULEUMT_Water' if realm == 'NAVAL' else 'RULEUMT_Amphibious' if 'ENGINEER' in cats else 'RULEUMT_Land', 'TurnRate': 10},
             'SelectionSizeX': .8, 'SelectionSizeZ': .8, 'SizeX': .8, 'SizeY': .6, 'SizeZ': .8, 'StrategicIconName': u['icon'], 'StrategicIconSortPriority': 250})
 
 

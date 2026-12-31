@@ -1,0 +1,52 @@
+-- One: Maelstrom.
+UnitBlueprint {
+    Description = "Living Battleship",
+    Audio = { Killed = Sound { Bank = 'ChthonHive', Cue = 'Hatch', LodCutoff = 'UnitMove_LodCutoff' } },
+    AverageDensity = 90,
+    BuildIconSortPriority = 20,
+    Categories = { "BATTLESHIP", "BUILTBYTIER3FACTORY", "CHTHON", "DIRECTFIRE", "MOBILE", "NAVAL", "NPLITTER", "TECH3", "VISIBLETORECON" },
+    Defense = { ArmorType = "Normal", Health = 42000, MaxHealth = 42000, RegenRate = 0 },
+    Display = {
+        Abilities = { "Shoots from very far away", "Opens whirlpools", "Live torpedoes", "Eats torpedoes" },
+        Mesh = {
+            IconFadeInZoom = 10,
+            LODs = {
+                {
+                    LODCutoff = 120,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod1.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 1.08,
+    },
+    Economy = { BuildCostEnergy = 66000, BuildCostMass = 9500, BuildTime = 30300 },
+    General = {
+        CapCost = 1,
+        CommandCaps = { RULEUCC_Attack = true, RULEUCC_Guard = true, RULEUCC_Move = true, RULEUCC_Patrol = true, RULEUCC_Stop = true },
+        FactionName = "Chthon",
+        Icon = "sea",
+        UnitName = "Maelstrom",
+    },
+    Intel = { VisionRadius = 4 },
+    NPLitter = { bp = "chs0302", count = 1 },
+    Physics = { MaxAcceleration = 1, MaxBrake = 1, MaxSpeed = 0.01, MotionType = "RULEUMT_Water", TurnRate = 10 },
+    SelectionSizeX = 0.8,
+    SelectionSizeZ = 0.8,
+    SizeX = 0.8,
+    SizeY = 0.6,
+    SizeZ = 0.8,
+    StrategicIconName = "icon_ship3_directfire",
+    StrategicIconSortPriority = 250,
+}

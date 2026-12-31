@@ -1,0 +1,48 @@
+ProjectileBlueprint {
+    Audio = {  },
+    Categories = { "CHTHON", "PROJECTILE", "INDIRECTFIRE", "MISSILE", "NOSPLASHDAMAGE", "STRATEGIC" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0004/CHX0004_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0004/CHX0004_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0004/CHX0004_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0004/CHX0004_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 1.25,
+    },
+    General = {
+        Category = "Direct Fire",
+        EntityCategory = { "CHTHON", "PROJECTILE", "INDIRECTFIRE", "MISSILE", "NOSPLASHDAMAGE", "STRATEGIC" },
+        Weapon = "Great Spore",
+    },
+    NPFx = { trail = {  }, impact = {  }, scale = 1 },
+    Physics = {
+        DestroyOnWater = false,
+        InitialSpeed = 0,
+        Lifetime = 600,
+        VelocityAlign = true,
+        Acceleration = 3,
+        CollideEntity = false,
+        CollideSurface = false,
+        MaxSpeed = 40,
+        RotationalVelocity = 0,
+        RotationalVelocityRange = 0,
+        TrackTarget = true,
+        TrackTargetGround = true,
+        TurnRate = 0,
+        UseGravity = false,
+    },
+    Defense = { Health = 25000, MaxHealth = 25000 },
+    DesiredShooterCap = 1,
+    Economy = { BuildCostEnergy = 1500000, BuildCostMass = 12000, BuildTime = 450000 },
+    Interface = { HelpText = "Great Spore" },
+    StrategicIconName = "/textures/ui/common/game/unit-over/icon-nuke_bmp.dds",
+}

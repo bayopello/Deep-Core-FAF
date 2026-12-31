@@ -1,0 +1,52 @@
+-- One: Broodrain.
+UnitBlueprint {
+    Description = "Larva Bomber",
+    Audio = { Killed = Sound { Bank = 'ChthonHive', Cue = 'Hatch', LodCutoff = 'UnitMove_LodCutoff' } },
+    AverageDensity = 90,
+    BuildIconSortPriority = 30,
+    Categories = { "AIR", "BOMBER", "BUILTBYTIER2FACTORY", "BUILTBYTIER3FACTORY", "CHTHON", "MOBILE", "NPLITTER", "TECH2", "VISIBLETORECON" },
+    Defense = { ArmorType = "Normal", Health = 1000, MaxHealth = 1000, RegenRate = 0 },
+    Display = {
+        Abilities = { "Rains larvae", "They hold on and bite" },
+        Mesh = {
+            IconFadeInZoom = 10,
+            LODs = {
+                {
+                    LODCutoff = 120,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHQ0101/CHQ0101_lod1.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHQ0101/CHQ0101_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHQ0101/CHQ0101_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHQ0101/CHQ0101_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.92,
+    },
+    Economy = { BuildCostEnergy = 8600, BuildCostMass = 340, BuildTime = 1900 },
+    General = {
+        CapCost = 1,
+        CommandCaps = { RULEUCC_Attack = true, RULEUCC_Guard = true, RULEUCC_Move = true, RULEUCC_Patrol = true, RULEUCC_Stop = true },
+        FactionName = "Chthon",
+        Icon = "air",
+        UnitName = "Broodrain",
+    },
+    Intel = { VisionRadius = 4 },
+    NPLitter = { bp = "cha0205", count = 1 },
+    Physics = { MaxAcceleration = 1, MaxBrake = 1, MaxSpeed = 0.01, MotionType = "RULEUMT_Land", TurnRate = 10 },
+    SelectionSizeX = 0.8,
+    SelectionSizeZ = 0.8,
+    SizeX = 0.8,
+    SizeY = 0.6,
+    SizeZ = 0.8,
+    StrategicIconName = "icon_bomber2_directfire",
+    StrategicIconSortPriority = 250,
+}

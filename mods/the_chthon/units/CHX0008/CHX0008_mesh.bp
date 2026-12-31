@@ -1,0 +1,22 @@
+MeshBlueprint {
+    IconFadeInZoom = 130,
+    LODs = {
+        {
+            LODCutoff = 90,
+            ShaderName = "Unit",
+            MeshName = "/mods/the_chthon/units/CHX0008/CHX0008_lod0.scm",
+            AlbedoName = "/mods/the_chthon/units/CHX0008/CHX0008_albedo.dds",
+            NormalsName = "/mods/the_chthon/units/CHX0008/CHX0008_normalsts.dds",
+            SpecularName = "/mods/the_chthon/units/CHX0008/CHX0008_specteam.dds",
+        },
+        {
+            LODCutoff = 180,
+            ShaderName = "Unit",
+            MeshName = "/mods/the_chthon/units/CHX0008/CHX0008_lod1.scm",
+            AlbedoName = "/mods/the_chthon/units/CHX0008/CHX0008_albedo.dds",
+            NormalsName = "/mods/the_chthon/units/CHX0008/CHX0008_normalsts.dds",
+            SpecularName = "/mods/the_chthon/units/CHX0008/CHX0008_specteam.dds",
+        },
+    },
+    UniformScale = 0.34,
+}

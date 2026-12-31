@@ -1,0 +1,8 @@
+BeamBlueprint {
+    Blendmode = 3,
+    StartColor = { x = 0.25, y = 0.9, z = 0.65, w = 0 },
+    EndColor = { x = 0.35, y = 1, z = 0.75, w = 0 },
+    Length = 1, Lifetime = 0.35, LODCutoff = 220, Thickness = 0.1,
+    TextureName = "/textures/particles/beam_white_01.dds",
+    UShift = 0, VShift = 0, RepeatRate = 0,
+}

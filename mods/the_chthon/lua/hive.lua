@@ -98,6 +98,22 @@ function Planter(Base) return ClassUnit(Base) {
 
 local SEED = 0.16              -- how big a seed is, next to what it becomes
 
+-- How fast a building of the hive grows or, once it has grown, breeds: with what others give
+-- it (a Tender: Help). It pays for it, as with any other help.
+function Rate(u)
+    local more = u.NPHelp or 0
+    if u:GetFractionComplete() < 1 then
+        if u.Root and not u.Root:BeenDestroyed() then u.Root:SetBuildRate((u.Blueprint.NPRoot or 2) + more) end
+    elseif u.Blueprint.Economy.BuildRate then
+        u:SetBuildRate(u.Blueprint.Economy.BuildRate * (u.NPSettled or 1) + more)
+    end
+end
+
+function Help(u, power)
+    u.NPHelp = math.max(0, (u.NPHelp or 0) + power)
+    Rate(u)
+end
+
 -- Makes a building of the hive of any building of the game.
 function Grown(Base) return ClassUnit(Base) {
     OnStartBeingBuilt = function(self, builder, layer)
@@ -132,7 +148,7 @@ function Grown(Base) return ClassUnit(Base) {
             Game.IgnoreRestrictions(false)
             if root and not root:BeenDestroyed() then
                 self.Root = root
-                root:SetBuildRate(self.Blueprint.NPRoot or 2)
+                Rate(self)
                 IssueRepair({ root }, self)
             end
         end
@@ -295,7 +311,7 @@ function Pit(Factory)
         local p = self:GetPosition()
         local x, y, z = p[1], p[2], p[3]
         local goal = orders[1]
-        local LEAP = LEAP[EntityCategoryContains(categories.TECH3, self) and 3 or EntityCategoryContains(categories.TECH2, self) and 2 or 1]
+        local LEAP = self.Leap or LEAP[EntityCategoryContains(categories.TECH3, self) and 3 or EntityCategoryContains(categories.TECH2, self) and 2 or 1]
         local heading = goal and goal.x and math.atan2(goal.x - x, goal.z - z) or self:GetHeading()
         eggs:Destroy()
         self:PlayUnitSound('Birth')
@@ -304,21 +320,36 @@ function Pit(Factory)
         for k = 1, what.count do
             if self.Dead then return end
             local child = Chthon.Hatch(what.bp, self.Army, x, z, self)
-            if child then
-                -- the ways out that are free, the closest to where they are going first
-                local a = heading + (k - (what.count + 1) / 2) * 0.62
-                for try = 0, 7 do
-                    local b = a + math.floor((try + 1) / 2) * 0.78 * (math.mod(try, 2) == 0 and 1 or -1)
-                    local tx, tz = x + math.sin(b) * LEAP, z + math.cos(b) * LEAP
-                    if Chthon.Open(tx, tz) and not self:Taken(tx, tz) then a = b break end
-                end
-                child:SetOrientation(import('/lua/utilities.lua').QuatFromXZDirection(math.sin(a), math.cos(a)), true)
-                Chthon.Vault(child, x + math.sin(a) * LEAP, z + math.cos(a) * LEAP, 1.6, 6, function(u)
-                    Chthon.Resume(u, orders)
-                end)
-            end
+            if child then self:Leaves(child, heading + (k - (what.count + 1) / 2) * 0.62, x, z, LEAP, orders) end
             WaitTicks(3)
         end
+    end,
+
+    -- How each kind goes: the ones that fly, by the top; the ones that swim, by the mouth of
+    -- the reef; and the others jump, by the way out that is free and closest to where they go.
+    Leaves = function(self, child, a, x, z, far, orders)
+        local dir = import('/lua/utilities.lua').QuatFromXZDirection
+        if EntityCategoryContains(categories.AIR, child) then
+            local q = self:GetPosition('Nest')
+            child:SetPosition({ q[1], q[2] + 0.8, q[3] }, true)
+            child:SetOrientation(dir(math.sin(a), math.cos(a)), true)
+            if orders[1] then Chthon.Resume(child, orders) else IssueMove({ child }, { x + math.sin(a) * far * 2.2, q[2], z + math.cos(a) * far * 2.2 }) end
+            return
+        end
+        local swims = EntityCategoryContains(categories.NAVAL, child)
+        if swims then
+            local size = math.max(self.Blueprint.SizeX or 8, 8)
+            a, far = self:GetHeading(), size * 0.62 + (child.Blueprint.SizeZ or 3) * 0.7
+        end
+        for try = 0, 7 do
+            local b = a + math.floor((try + 1) / 2) * 0.78 * (math.mod(try, 2) == 0 and 1 or -1)
+            local tx, tz = x + math.sin(b) * far, z + math.cos(b) * far
+            if (swims and Chthon.Deep(tx, tz) or not swims and Chthon.Open(tx, tz)) and not self:Taken(tx, tz) then a = b break end
+        end
+        child:SetOrientation(dir(math.sin(a), math.cos(a)), true)
+        Chthon.Vault(child, x + math.sin(a) * far, z + math.cos(a) * far, swims and 0 or 1.6, swims and 24 or 6, function(u)
+            Chthon.Resume(u, orders)
+        end)
     end,
 
     -- a building of somebody stands there
@@ -330,6 +361,7 @@ function Pit(Factory)
     end,
 
     Open = function(self)
+        if self.Blueprint.Display.NPQuiet then return end
         if self.Opening then self.Opening:Destroy() end
         self.Opening = CreateAnimator(self)
         self.Opening:SetPrecedence(20)
@@ -357,6 +389,7 @@ function Pit(Factory)
     -- Once its mycelium has spread, it breeds faster.
     Settle = function(self)
         while not self.Dead and not Mycelium.Grown(self.NPPatch) do WaitSeconds(2) end
-        if not self.Dead then self:SetBuildRate(self.Blueprint.Economy.BuildRate * (1 + Data.MYCELIUM.breed / 100)) end
+        self.NPSettled = 1 + Data.MYCELIUM.breed / 100
+        if not self.Dead then Rate(self) end
     end,
 } end

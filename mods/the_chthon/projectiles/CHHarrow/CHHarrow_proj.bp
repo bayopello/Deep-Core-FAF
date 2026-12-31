@@ -1,0 +1,32 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Siege_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0004/CHX0004_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0004/CHX0004_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0004/CHX0004_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0004/CHX0004_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.4,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Plague" },
+    NPFx = {
+        trail = { "acid_ball", "spores", "acid_trail" },
+        impact = { "acid_drops", "acid_splash", "hatch", "acid_ring", "slag_flash", "quake", "gore" },
+        scale = 2.6,
+    },
+    NPGround = { kind = "fungus", radius = 5, seconds = 14, damage = 40 },
+    NPInfect = 16,
+    NPReach = 7,
+    NPShake = { 40, 1.8, 0.5 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 8, VelocityAlign = true },
+}

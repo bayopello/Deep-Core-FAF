@@ -41,7 +41,7 @@ UnitBlueprint {
     },
     Intel = { VisionRadius = 4 },
     NPLitter = { bp = "chl0309", count = 1 },
-    Physics = { MaxAcceleration = 1, MaxBrake = 1, MaxSpeed = 0.01, MotionType = "RULEUMT_Land", TurnRate = 10 },
+    Physics = { MaxAcceleration = 1, MaxBrake = 1, MaxSpeed = 0.01, MotionType = "RULEUMT_Amphibious", TurnRate = 10 },
     SelectionSizeX = 0.8,
     SelectionSizeZ = 0.8,
     SizeX = 0.8,

@@ -290,6 +290,30 @@ local function refresh(row)
     row.chip:SetColor(auto == n and READY or auto == 0 and SOFT or 'ffffd24a')
 end
 
+-- What the queen remembers: a film. Its button is over her abilities.
+local QUEENS, reel = { chl0001 = true, chl0002 = true, chl0003 = true, chl0004 = true }, nil
+
+local function memory(units)
+    if reel then reel:Destroy() reel = nil end
+    local queen
+    for _, u in units or {} do if QUEENS[u:GetBlueprint().BlueprintId] then queen = true end end
+    if not queen or not rows[1] then return end
+    reel = Bitmap(root)
+    reel:SetSolidColor(CHIP)
+    LayoutHelpers.SetDimensions(reel, 78, 20)
+    LayoutHelpers.AtLeftIn(reel, root, 8)
+    reel.Top:Set(function() return rows[1].Top() - S(24) end)
+    LayoutHelpers.DepthOverParent(reel, root, 50)
+    local t = label(reel, 'MEMORY', 12, HIVE)
+    LayoutHelpers.AtCenterIn(t, reel)
+    LayoutHelpers.DepthOverParent(t, reel, 1)
+    reel.HandleEvent = function(self, ev)
+        if ev.Type == 'ButtonPress' then import('/mods/the_chthon/lua/ui/film.lua').Play('TheLongWar') return true
+        elseif ev.Type == 'MouseEnter' then self:SetSolidColor(CHIP_OVER) return true
+        elseif ev.Type == 'MouseExit' then self:SetSolidColor(CHIP) return true end
+    end
+end
+
 local function selected(units)
     Unaim()
     for _, r in ipairs(rows) do r:Destroy() end
@@ -298,20 +322,25 @@ local function selected(units)
     local kinds, list = {}, {}
     for _, u in units or {} do
         local id = u:GetBlueprint().BlueprintId
-        if Data.Brood[id] and Data.Brood[id].abilities then
-            if not kinds[id] then
-                kinds[id] = {}
-                for n, a in ipairs(Data.Brood[id].abilities) do table.insert(list, { id = id, a = a, n = n }) end
+        for n, a in ipairs((Data.Brood[id] or {}).abilities or {}) do
+            local s = state[u:GetEntityId()]
+            if not (a.needs and (not s or s.lacks and s.lacks[a.id])) then
+                local kind = id .. a.id
+                if not kinds[kind] then
+                    kinds[kind] = {}
+                    table.insert(list, { id = id, a = a, n = n })
+                end
+                table.insert(kinds[kind], u)
             end
-            table.insert(kinds[id], u)
         end
     end
     table.sort(list, function(a, b) return a.id < b.id or a.id == b.id and a.n < b.n end)
     local total = math.min(10, table.getn(list))
     for k = 1, total do
-        makeRow(list[k].id, list[k].a, kinds[list[k].id], k, total)
+        makeRow(list[k].id, list[k].a, kinds[list[k].id .. list[k].a.id], k, total)
         refresh(rows[k])
     end
+    memory(units)
 end
 
 -- For the keys (hook/lua/keymap/keyactions.lua): the first, second... of the bar.
@@ -415,7 +444,13 @@ function Create(parent)
     root.Depth:Set(function() return parent.Depth() + 60 end)
     root:DisableHitTest()
     AddOnSyncHashedCallback(function(data)
-        for id, s in data do state[id] = s end
+        local new
+        for id, s in data do
+            local was = state[id]
+            if chosen[id] and was and table.getsize(was.lacks or {}) ~= table.getsize(s.lacks or {}) then new = true end
+            state[id] = s
+        end
+        if new then selected(GetSelectedUnits()) end        -- an improvement brought something new
     end, 'ChthonState', 'ChthonPanel')
     import('/lua/ui/game/gamemain.lua').ObserveSelection:AddObserver(function(s)
         chosen = {}

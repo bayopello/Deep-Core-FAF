@@ -12,8 +12,8 @@ Spit = ClassProjectile(EmitterProjectile) {
     FxTrails = {},
     FxImpactUnit = {}, FxImpactLand = {}, FxImpactProp = {}, FxImpactShield = {}, FxImpactWater = {}, FxImpactUnderWater = {}, FxImpactAirUnit = {}, FxImpactProjectile = {},
 
-    OnCreate = function(self)
-        EmitterProjectile.OnCreate(self)
+    OnCreate = function(self, inWater)
+        EmitterProjectile.OnCreate(self, inWater)
         local fx = self.Blueprint.NPFx
         for _, name in fx.trail do
             CreateEmitterOnEntity(self, self.Army, Chthon.FX .. name .. '_emit.bp'):ScaleEmitter(fx.scale or 1)
@@ -37,7 +37,7 @@ Spit = ClassProjectile(EmitterProjectile) {
         if kind ~= 'Shield' then
             local g = self.NPSeed
             if g == nil then g = bp.NPGround end      -- (false: this one leaves nothing)
-            if g and Random() < (g.chance or 1) then Chthon.Ground(g.kind, p, army, g.radius, g.seconds, g.damage, self.NPOwner) end
+            if g and Random() < (g.chance or 1) then Chthon.Ground(g.kind, p, army, g.radius, g.seconds, g.damage, self.NPOwner, g.grow, g.most) end
             if bp.NPInfect or bp.NPPetrify then
                 for _, u in Chthon.Struck(army, STRUCK, p[1], p[3], bp.NPReach or 1.5) do
                     if bp.NPInfect then Chthon.Infect(u, army, bp.NPInfect, self.NPHarsh, self.NPLasts) end

@@ -1,0 +1,29 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Hurl_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0007/CHX0007_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0007/CHX0007_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0007/CHX0007_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0007/CHX0007_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.95,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Brood Pod" },
+    NPFx = {
+        trail = { "slag_ball", "slag_trail", "spores" },
+        impact = { "slag_flash", "slag_splash", "gore", "gore_drops", "hatch", "rock", "quake" },
+        scale = 2.4,
+    },
+    NPShake = { 36, 1.6, 0.5 },
+    Physics = { DestroyOnWater = false, InitialSpeed = 20, Lifetime = 60, VelocityAlign = true },
+}

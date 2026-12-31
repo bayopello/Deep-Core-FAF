@@ -1,5 +1,36 @@
 # Changelog
 
+## The Chthon 4
+
+- **The air**: 17 creatures and a T4, the Vespiary, a floating nest that breeds wasps and sends
+  them by itself. Four of them are the bomb.
+- **The sea**: 10 creatures and a T4, the Kraken, that stays at the bottom while its arms come up
+  beside each ship. Live torpedoes, eggs that sink, whirlpools, and reefs that take root on a beach.
+- Factories for both, from T1 to T3, a Roost, sonar and three defences for the water. The one of T3
+  grows on the bottom and sends torpedoes back.
+- The Princess chooses between nine improvements in three slots: she can fly, leap, throw bones,
+  breed, or feed the hive.
+- The Impaler and the Nailer have a new body: they throw bones.
+- The Broodhurler costs 140000 mass, twice as much as a T3 artillery. The Usurper costs 32000, like
+  a Novax.
+- Brood Tides, a small map with a sea in the middle.
+- The first film of the faction, inside the game.
+
+## The Chthon 3
+
+- Nine new creatures. One that shoots from afar in each tech: Bristle, Brazier, Stinger,
+  Impaler and Lancet, the sniper. Stormcoil, Parasol, the Princess and the Siegemaw, a T4
+  that plants itself to bombard.
+- Twenty new buildings, all that the other factions have on land: turrets of T2 and T3 against
+  land and air, artillery, tactical missiles, a nuclear missile and its defence, omni, stealth,
+  a T3 shield, mass from energy, a station and a gateway.
+- Two weapons to end a game: the Broodhurler throws armies across the map, and the Usurper
+  takes those of the enemy.
+- Fixed: infection never took health from the infected. It does now, so it is stronger.
+- The cards of the game show what each creature really does, instead of 0 damage a second and
+  the numbers of its egg.
+- Clearer icons for everything.
+
 ## The Chthon 2
 
 First public version of the playable faction, a mod of its own (`mods/the_chthon`).

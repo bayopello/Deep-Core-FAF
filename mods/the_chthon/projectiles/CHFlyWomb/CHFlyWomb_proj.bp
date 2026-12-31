@@ -1,0 +1,39 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Hurl_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE", "NOSPLASHDAMAGE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHA0306/CHA0306_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHA0306/CHA0306_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHA0306/CHA0306_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHA0306/CHA0306_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.58,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE", "NOSPLASHDAMAGE" }, Weapon = "Womb" },
+    NPFx = {
+        trail = { "slag_trail", "spores" },
+        impact = { "slag_flash", "slag_splash", "gore", "gore_drops", "hatch", "rock", "quake" },
+        scale = 2.4,
+    },
+    NPShake = { 36, 1.6, 0.5 },
+    Physics = {
+        DestroyOnWater = false,
+        InitialSpeed = 13,
+        Lifetime = 9,
+        VelocityAlign = true,
+        MaxSpeed = 24,
+        Acceleration = 13,
+        TrackTarget = true,
+        TurnRate = 160,
+        UseGravity = false,
+    },
+}

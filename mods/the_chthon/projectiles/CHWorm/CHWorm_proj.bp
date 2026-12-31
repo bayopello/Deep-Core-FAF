@@ -1,0 +1,32 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Worm_Burst', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "INDIRECTFIRE", "MISSILE", "TACTICAL", "NOSPLASHDAMAGE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0006/CHX0006_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0006/CHX0006_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0006/CHX0006_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0006/CHX0006_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.62,
+    },
+    General = {
+        Category = "Direct Fire",
+        EntityCategory = { "CHTHON", "PROJECTILE", "INDIRECTFIRE", "MISSILE", "TACTICAL", "NOSPLASHDAMAGE" },
+        Weapon = "Worm",
+    },
+    NPFx = { trail = { "rock" }, impact = { "slag_flash", "gore", "gore_drops", "rock", "quake", "spit_dust" }, scale = 2.4 },
+    NPShake = { 36, 2, 0.6 },
+    Physics = { DestroyOnWater = false, InitialSpeed = 20, Lifetime = 60, VelocityAlign = true },
+    Defense = { Health = 2, MaxHealth = 2 },
+    Economy = { BuildCostEnergy = 3600, BuildCostMass = 240, BuildTime = 2400 },
+    Interface = { HelpText = "Tunnelling worm" },
+}

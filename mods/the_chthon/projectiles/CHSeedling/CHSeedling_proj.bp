@@ -1,0 +1,9 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Acid_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = { NoGenericScorchSplats = true, StrategicIconSize = 1, UniformScale = 0.1 },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Seedling" },
+    NPFx = { trail = { "acid_ball" }, impact = { "acid_drops", "acid_splash", "rock" }, scale = 1 },
+    NPGround = { kind = "mire", radius = 2.4, seconds = 6, damage = 25, chance = 0.25 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 12, VelocityAlign = true },
+}

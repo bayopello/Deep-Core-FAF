@@ -1,0 +1,25 @@
+ProjectileBlueprint {
+    Audio = { Impact = Sound { Bank = 'ChthonHive', Cue = 'Maelstrom_Hit', LodCutoff = 'Weapon_LodCutoff' } },
+    Categories = { "CHTHON", "PROJECTILE", "DIRECTFIRE" },
+    Display = {
+        NoGenericScorchSplats = true,
+        StrategicIconSize = 1,
+        Mesh = {
+            LODs = {
+                {
+                    LODCutoff = 260,
+                    ShaderName = "Unit",
+                    MeshName = "/mods/the_chthon/units/CHX0004/CHX0004_lod0.scm",
+                    AlbedoName = "/mods/the_chthon/units/CHX0004/CHX0004_albedo.dds",
+                    NormalsName = "/mods/the_chthon/units/CHX0004/CHX0004_normalsts.dds",
+                    SpecularName = "/mods/the_chthon/units/CHX0004/CHX0004_specteam.dds",
+                },
+            },
+        },
+        UniformScale = 0.32,
+    },
+    General = { Category = "Direct Fire", EntityCategory = { "CHTHON", "PROJECTILE", "DIRECTFIRE" }, Weapon = "Breath" },
+    NPFx = { trail = { "foamball", "acid_trail" }, impact = { "splash", "foam", "acid_ring", "quake" }, scale = 2.6 },
+    NPShake = { 40, 1.6, 0.5 },
+    Physics = { DestroyOnWater = true, InitialSpeed = 20, Lifetime = 16, VelocityAlign = true },
+}

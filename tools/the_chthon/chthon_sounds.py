@@ -622,6 +622,396 @@ def thorn_hit():
     return mix((crunch(.13, 150, 700, 4600), 0, .9), (thump(.10, v(320), 110, 26, .4), 0, .6))
 
 
+# -- v3 -------------------------------------------------------------------------------
+
+def bristle_call():
+    return mix((cry(.42, [(0, v(330)), (.4, 420), (1, 250)], [(900, 300, 1), (1900, 500, .5)], .5, .5, .5, .05, 2.4, .05, .4), 0, .8), (chitter(.40, [(0, 40), (1, 90)], (1700, 2900), .006), 0, .7))
+
+
+def bristle_burst():
+    return mix((chitter(.34, [(0, 180), (1, 60)], (2100, 3600), .005, .3, .01, .5), 0, .9), (whoosh(.34, [(0, v(5200)), (1, 1700)], .5, .03, .7), 0, .8), (thump(.16, 240, 90, 18, .4), 0, .6))
+
+
+def brazier_call():
+    return mix((cry(.95, [(0, v(70)), (.5, 92), (1, 58)], [(260, 120, 1), (620, 220, .5)], .5, .4, .7, .04, 2.6, .10, .4, -4), 0, 1), (sizzle(.7, 700, 4200, .15, .6), .05, .4))
+
+
+def brazier_shot():
+    return mix((thump(.24, v(210), 55, 13, .6), 0, 1), (sizzle(.30, 900, 6500, .01, .8), .01, .5), (crunch(.08, 120, 500, 3000), 0, .4))
+
+
+def stinger_call():
+    return mix((drone(.8), 0, .7), (chitter(.6, [(0, 22), (1, 40)], (1500, 2600), .006), .05, .7))
+
+
+def hornet_launch():
+    return mix((drone(.55) * env(int(.55 * SR), .05, .7), 0, .9), (whoosh(.40, [(0, 700), (1, v(3400))], .5, .10, .6), 0, .7), (thump(.10, 330, 140, 26, .3), 0, .5))
+
+
+def hornet_hit():
+    return mix((crunch(.14, 130, 900, 5200), 0, .8), (drone(.30) * env(int(.30 * SR), .02, .8), .02, .7))
+
+
+def impaler_call():
+    return slower(ramback_bellow(1.0, 1.0), 1.16)
+
+
+def impaler_shot():
+    return mix((thump(.30, v(300), 70, 12, .9), 0, 1), (whoosh(.32, [(0, v(3800)), (1, 900)], .5, .01, .75), .01, .8), (chitter(.18, 60, (420, 760), .018, .2, .01, .5), 0, .7))
+
+
+def lancet_call():
+    return mix((cry(.7, [(0, v(620)), (.3, 840), (1, 560)], [(1500, 400, 1), (2900, 700, .5)], .3, .5, .3, .03, 1.8, .08, .5), 0, .7), (chitter(.5, 30, (3000, 4700), .004), .1, .5))
+
+
+def lancet_shot():
+    return mix((crunch(.05, 260, 1500, 8000, .001, .6), 0, 1), (whoosh(.42, [(0, v(7200)), (.3, 3200), (1, 900)], .4, .004, .85), 0, .9), (thump(.22, 420, 80, 20, .8), 0, .8))
+
+
+def storm_call():
+    return mix((electric(.75, 38), 0, .7), (cry(.8, [(0, v(120)), (.6, 160), (1, 100)], [(420, 160, 1), (1300, 400, .4)], .6, .3, .6, .05, 2.4, .08, .4), 0, .7))
+
+
+def electric(d, rate):
+    """Sparks: bursts of noise at a rough 100 Hz, that come and go."""
+    n = int(d * SR)
+    x = band(noise(n), 1200, 11000) * (np.sin(2 * pi * 100 * t_(d)[:n] + R.uniform(0, 6)) > .55)
+    gate = np.repeat(R.random(int(d * rate) + 2) > .35, SR // rate)[:n]
+    return norm(x * gate * env(n, .01, .4))
+
+
+def storm_bolt():
+    return mix((electric(.26, 90), 0, .9), (crunch(.10, 260, 1500, 10000, .001, .8), 0, 1), (thump(.20, v(260), 60, 16, .5), 0, .6))
+
+
+def siege_call():
+    return slower(warden_roar(1.6), 1.12)
+
+
+def siege_plant():
+    return mix((chitter(1.2, [(0, 9), (1, 16)], (230, 410), .03, .3, .05, .3), 0, .8), (crunch(1.3, 40, 160, 1100, .1, .4), 0, .7), (thump(.7, 90, 34, 6, .6), .75, 1.2), (whoosh(1.0, [(0, 300), (1, 900)], .5, .4, .4), .4, .4))
+
+
+def siege_shot():
+    return mix((thump(.85, v(120), 26, 5, .8), 0, 1.2), (warden_beam()[:int(.6 * SR)] * env(int(.6 * SR), .01, .8), 0, .5), (crunch(.35, 90, 180, 1900, .002, .8), 0, .7), (whoosh(.8, [(0, 1600), (1, 260)], .5, .02, .8), .03, .6))
+
+
+def siege_hit():
+    return mix((kiln_hit(), 0, .8), (thump(1.0, v(95), 24, 4.5, .7), 0, 1.2), (crunch(.7, 70, 140, 1500, .01, .8), .04, .8))
+
+
+def bladder_shot():
+    return mix((bubbles(.5, 60, 90, 420, .02, .4), 0, .8), (thump(.45, v(170), 48, 9, .4), .08, 1), (cry(.5, [(0, 90), (.4, 170), (1, 70)], [(300, 140, 1), (760, 260, .5)], .3, .8, .4, .04, 2, .05, .5), .05, .6))
+
+
+def bladder_hit():
+    return mix((acid_hit(), 0, .9), (bubbles(1.0, 60, 120, 700, .02, .6), .05, .7), (thump(.45, v(130), 40, 9, .5), 0, .9))
+
+
+def worm_dive():
+    return mix((crunch(.9, 90, 130, 1300, .03, .5), 0, 1), (cry(.8, [(0, v(80)), (.4, 130), (1, 52)], [(240, 110, 1), (640, 240, .5)], .6, .4, .8, .05, 3, .05, .5, -4), 0, .8), (thump(.6, 100, 32, 7, .5), .05, .9))
+
+
+def worm_dig():
+    return mix((crunch(1.0, 60, 70, 620, .25, .4), 0, 1), (thump(.5, v(66), 34, 6, .2), .1, .6), (thump(.5, v(70), 34, 6, .2), .55, .6))
+
+
+def worm_burst():
+    return mix((tick_burst(), 0, .8), (siege_hit(), 0, .8))
+
+
+def sower_shot():
+    return mix((slower(siege_shot(), 1.25), 0, 1), (bubbles(.6, 50, 90, 420, .05, .5), .05, .5))
+
+
+def sower_split():
+    return mix((crunch(.5, 120, 300, 3000, .005, .7), 0, .9), (whoosh(1.1, [(0, 500), (.2, v(2600)), (1, 700)], .5, .05, .7), .02, .8), (thump(.4, 150, 50, 10, .4), 0, .7))
+
+
+def gullet_chew():
+    return mix((borer_devour(), 0, .7), (crunch(.5, 120, 170, 1500, .02, .5), 0, .9), (bubbles(.5, 50, 100, 500), .03, .7))
+
+
+def slinger_throw():
+    return mix((chitter(.10, 110, (300, 620), .02, .2, .005, .5), 0, .8), (whoosh(.55, [(0, 500), (.25, v(3600)), (1, 1200)], .5, .08, .6), .02, 1), (cry(.6, [(0, v(420)), (.3, 760), (1, 520)], [(1000, 340, 1), (2300, 600, .5)], .6, .3, .4, .05, 2.6, .05, .5), .12, .8))
+
+
+def biter_bite():
+    return mix((vaulter_bite(), 0, .8), (tick_burst(), .04, .9), (cry(.7, [(0, v(500)), (.3, 700), (1, 260)], [(900, 300, 1), (2100, 600, .5)], .7, .3, .5, .06, 3, .02, .6), 0, .6))
+
+
+def spore_launch():
+    return mix((slower(broodmother_call(1.8), 1.15), 0, .8), (bubbles(2.4, 60, 70, 380, .2, .4), 0, .6), (thump(1.4, 80, 24, 3.4, .5), 1.4, 1.1), (whoosh(2.4, [(0, 160), (.5, 500), (1, 1500)], .6, .5, .4), .8, .8))
+
+
+def spore_hit():
+    return mix((thump(3.0, 62, 18, 1.5, .6), 0, 1.3), (crunch(1.8, 90, 90, 1100, .01, .8), .02, .8), (whoosh(4.0, [(0, 1500), (.2, 420), (1, 130)], .7, .02, .85), .02, 1), (slower(broodmother_call(2.2), 1.3), 1.0, .5), (bubbles(3.0, 50, 80, 500, .3, .5), .8, .5))
+
+
+def hurl_shot():
+    return mix((slower(siege_shot(), 1.3), 0, 1.1), (pit_birth(), .04, .6), (whoosh(1.6, [(0, 300), (.2, 1200), (1, 220)], .6, .08, .7), .02, .8))
+
+
+def hurl_hit():
+    return mix((siege_hit(), 0, 1), (hatch(), .15, .8), (bubbles(.7, 50, 110, 600, .02, .5), .1, .5))
+
+
+def usurper_call():
+    a = cry(2.0, [(0, v(105)), (.3, 150), (.7, 132), (1, 90)], [([(0, 300), (.5, 620), (1, 340)], 150, 1), (1050, 260, .6), (2500, 500, .25)], .15, .5, .2, .02, 1.6, .15, .4)
+    b = cry(2.0, [(0, 158), (.3, 226), (.7, 197), (1, 136)], [([(0, 420), (.5, 800), (1, 480)], 180, 1), (1400, 300, .5)], .1, .6, .1, .02, 1.4, .25, .45)
+    return mix((a, 0, .9), (b, .06, .6), (veilcap_moan(), .1, .4))
+
+
+def usurper_take():
+    return mix((hatch(), 0, .7), (bubbles(.9, 60, 110, 620, .02, .5), 0, .7), (slower(usurper_call(), .72)[:int(.9 * SR)] * env(int(.9 * SR), .02, .6), .05, .8))
+
+
+# -- v4: what flies, and what swims ----------------------------------------------------
+
+def flaps(d, rate, low=90, high=520, soft=.5):
+    """Wings of skin: each beat pushes air."""
+    n = int(d * SR)
+    out = np.zeros(n + SR)
+    t, k = 0.0, 0
+    while t < d:
+        m = int(min(.9 / rate, .30) * SR)
+        x = band(noise(m), low, high * R.uniform(.8, 1.2)) * np.sin(np.linspace(0, pi, m)) ** 1.5
+        out[int(t * SR):int(t * SR) + m] += x * (1 if k % 2 == 0 else soft)
+        t += .5 / rate * R.uniform(.96, 1.04)
+        k += 1
+    return norm(out[:n])
+
+
+def buzz(d, f0, wob=5, many=5):
+    """Hard little wings, a few of them."""
+    t = t_(d)
+    x = sum(np.sign(np.sin(2 * pi * (f0 * R.uniform(.94, 1.06) * t + .5 * np.sin(2 * pi * wob * t + q)))) for q in R.uniform(0, 6, many))
+    return norm(band(x, f0 * 1.2, 6500))
+
+
+def wing_loop():
+    return seam(mix((flaps(2.1, 6), 0, 1.0), (buzz(2.1, 118, 3, 4), 0, .16))[:int(2.1 * SR)])
+
+
+def nest_loop():
+    d = 2.6
+    x = drone(d)
+    n = len(x)
+    q = np.arange(n) / SR
+    hum = sum(np.sin(2 * pi * f * q + k) * a for k, (f, a) in enumerate(((54, 1), (81, .6), (108.5, .4))))
+    return seam(norm(x) * .7 + norm(hum * (1 + .3 * np.sin(2 * pi * .8 * q))) * .6)
+
+
+def sea_loop():
+    d = 2.6
+    return seam(mix((bubbles(d, 34, 90, 620, .001, .001), 0, .8), (norm(band(noise(int(d * SR)), 120, 900) * (1.1 + np.sin(2 * pi * np.arange(int(d * SR)) / SR / d * 2))), 0, .35))[:int(d * SR)])
+
+
+def flit_call():
+    return mix((chitter(.35, [(0, 40), (1, 90)], (3200, 5200), .003, .2, .05, .4), 0, .7), (cry(.32, [(0, v(720)), (.4, 1100), (1, 860)], [(2300, 500, 1), (4100, 700, .5)], .2, .3, .1, .03, 1.6, .05, .5, -2), .04, .5))
+
+
+def spitfly_call():
+    x = buzz(.55, v(205), 9, 4)
+    return mix((x * env(len(x), .05, .4), 0, .8), (cry(.35, [(0, 300), (.3, v(520)), (1, 260)], [(900, 260, 1), (2400, 500, .6)], .6, .3, .3, .05, 3, .04, .5, -3), .08, .8), (chitter(.2, 60, (2200, 3600)), .34, .4))
+
+
+def spitfly_spit():
+    return mix((whoosh(.14, [(0, 900), (.3, v(3600)), (1, 1400)], .5, .05, .6), 0, .9), (bubbles(.12, 120, 700, 2600, .01, .5), 0, .6), (thump(.07, v(420), 160, 32, .4), 0, .5))
+
+
+def smear_call():
+    return mix((flaps(.9, 5, 70, 420), 0, .8), (cry(.8, [(0, v(96)), (.4, 128), (1, 84)], [(480, 180, 1), (1250, 300, .5)], .6, .5, .5, .04, 2.6, .1, .4, -4), .05, .9), (bubbles(.5, 60, 240, 1100), .3, .4))
+
+
+def bearer_call():
+    p = v(62)
+    return mix((cry(1.2, [(0, p), (.45, p * 1.6), (1, p * .9)], [([(0, 260), (.45, 520), (1, 260)], 130, 1), ([(0, 760), (.45, 1100), (1, 700)], 240, .5)], .3, .5, .4, .03, 2, .18, .5, -4), 0, 1), (flaps(1.0, 3.4, 60, 300), .05, .5))
+
+
+def razor_call():
+    return mix((cry(.55, [(0, v(560)), (.18, 1050), (.5, 900), (1, 420)], [([(0, 1700), (.3, 2900), (1, 1500)], 420, 1), (4300, 900, .5)], .7, .35, .4, .05, 3.2, .02, .5, -2), 0, 1), (whoosh(.4, [(0, 1200), (.5, 4200), (1, 1600)], .4, .2, .5), .06, .4))
+
+
+def drench_call():
+    return mix((bubbles(.9, 220, 160, 900, .05, .4), 0, .9), (cry(.8, [(0, v(120)), (.4, 190), (1, 100)], [([(0, 380), (.5, 700), (1, 340)], 160, 1), (1500, 300, .4)], .7, .5, .6, .06, 3, .08, .5, -4), .05, .8))
+
+
+def drench_pour():
+    return mix((whoosh(.36, [(0, 500), (.3, v(1700)), (1, 700)], .7, .06, .7), 0, .8), (bubbles(.4, 260, 260, 1700, .02, .6), 0, .9))
+
+
+def gannet_call():
+    return mix((cry(.45, [(0, 380), (.2, v(690)), (.6, 610), (1, 340)], [(1250, 300, 1), (2800, 500, .6)], .5, .4, .5, .05, 2.8, .03, .4, -3), 0, .9), (cry(.35, [(0, 340), (.3, v(600)), (1, 320)], [(1150, 300, 1), (2600, 500, .5)], .5, .4, .5, .05, 2.8, .03, .5, -3), .42, .7))
+
+
+def puffer_call():
+    n = int(.7 * SR)
+    f = curve(n, (0, v(300)), (.7, 760), (1, 820))
+    x = np.sin(2 * pi * np.cumsum(f * (1 + .02 * norm(band(noise(n), hi=40)))) / SR) + .5 * np.sin(4 * pi * np.cumsum(f) / SR)
+    return mix((norm(np.tanh(x * 1.5)) * env(n, .2, .2), 0, .6), (whoosh(.7, [(0, 600), (.8, 2600), (1, 900)], .5, .4, .2), 0, .7), (chitter(.25, 50, (1800, 3000)), .5, .4))
+
+
+def urchin_call():
+    out = [(chitter(1.0, [(0, 8), (.5, 22), (1, 7)], (560, 980), .014, .2, .05, .3), 0, .9)]
+    for k in range(4): out.append((thump(.3, v(190) * 1.26 ** k, 120 * 1.2 ** k, 10, .1), .08 + .2 * k, .5))
+    return mix(*out, (whoosh(1.0, [(0, 400), (.5, 900), (1, 380)], .4, .4, .5), 0, .3))
+
+
+def harrow_call():
+    p = v(70)
+    return mix((cry(1.5, [(0, p * 1.8), (.25, p * 3.1), (.6, p * 2.2), (1, p)], [([(0, 700), (.3, 1300), (1, 480)], 220, 1), ([(0, 1900), (.3, 2700), (1, 1300)], 360, .6)], .8, .4, .7, .05, 3.6, .06, .5, -3), 0, 1), (flaps(1.3, 3, 50, 260), 0, .6), (whoosh(1.2, [(0, 600), (.5, 1500), (1, 500)], .4, .3, .5), .1, .3))
+
+
+def snatcher_call():
+    p = v(88)
+    return mix((cry(1.0, [(0, p), (.25, p * 2.2), (1, p * .9)], [([(0, 420), (.3, 980), (1, 400)], 180, 1), ([(0, 1400), (.3, 2200), (1, 1200)], 320, .6)], .9, .5, .8, .05, 3.8, .04, .45, -4), 0, 1), (chitter(.6, 34, (1100, 2100), .007), .3, .45), (buzz(.8, 96, 4, 4) * env(int(.8 * SR), .1, .5), 0, .25))
+
+
+def kamikaze_dive():
+    p = v(420)
+    return mix((cry(.75, [(0, p), (.6, p * 2.6), (1, p * 3.2)], [([(0, 1100), (1, 2700)], 380, 1), ([(0, 2400), (1, 4600)], 600, .6)], .8, .4, .4, .06, 3.6, .04, .15, -2), 0, .9), (whoosh(.8, [(0, 500), (1, 3800)], .5, .5, .15), 0, .8), (buzz(.7, 230, 12, 3) * env(int(.7 * SR), .1, .2), 0, .35))
+
+
+def vespiary_call():
+    d = 2.2
+    x = drone(d)
+    n = len(x)
+    p = v(46)
+    many = [(slower(spitfly_call(), R.uniform(.8, 1.3)), R.uniform(.1, 1.4), .22) for _ in range(6)]
+    return mix((x * curve(n, (0, .15), (.4, 1), (1, .1)), 0, .9), (cry(d, [(0, p), (.4, p * 2.0), (.7, p * 1.7), (1, p * .8)], [([(0, 260), (.4, 640), (1, 250)], 150, 1), ([(0, 900), (.4, 1600), (1, 800)], 300, .5)], .8, .5, .8, .05, 3.4, .15, .4, -5), 0, .9), *many)
+
+
+# the water: everything with some of it on top
+
+def under(x, dark=1500, wet=.5):
+    """As it is heard from above when it happens below."""
+    return cave(norm(band(x, 40, dark)), wet, 1.1, dark)
+
+
+def splash_(d=.8, big=1.0):
+    n = int(d * SR)
+    x = band(noise(n), 300 / big, 7000) * env(n, .01, .9) * (1 + .6 * np.abs(band(noise(n), hi=30)) * 8)
+    return mix((norm(x), 0, .8), (thump(.4 * big, 130 / big, 40 / big, 9 / big, .5), 0, .8), (bubbles(d * 1.2, 70, 140 / big, 900, .05, .6), .06, .7))
+
+
+def reef_call():
+    p = v(52)
+    return mix((under(cry(1.2, [(0, p), (.4, p * 1.5), (1, p * .8)], [([(0, 220), (.5, 460), (1, 230)], 110, 1), ([(0, 700), (.5, 1000), (1, 640)], 220, .5)], .6, .4, .7, .04, 3, .1, .5, -4)), 0, 1), (bubbles(1.3, 60, 110, 700, .05, .4), .1, .5), (crunch(.5, 40, 200, 1200, .1, .5), .5, .35))
+
+
+def reef_death():
+    return mix((reef_call(), 0, .8), (crunch(1.3, 150, 140, 1700, .02, .7), .2, .8), (bubbles(1.9, 220, 90, 800, .05, .7), .2, .9), (splash_(1.0, 1.5), .5, .7))
+
+
+def fry_call():
+    return mix((chitter(.5, [(0, 30), (.5, 90), (1, 40)], (1700, 2900), .003, .15, .05, .3), 0, .9), (cry(.35, [(0, v(480)), (.5, 900), (1, 700)], [(1500, 400, 1), (3000, 600, .5)], .2, .3, .1, .03, 1.6, .1, .4, -2), .15, .45), (bubbles(.4, 70, 400, 1500), .1, .4))
+
+
+def fry_death():
+    return mix((cry(.4, [(0, v(700)), (.3, 900), (1, 220)], [(1400, 400, 1), (2700, 500, .5)], .7, .4, .4, .06, 3, .02, .6, -3), 0, .7), (bubbles(.8, 180, 200, 1200, .02, .7), .05, .9), (crunch(.2, 60, 500, 2800), .05, .5))
+
+
+def glass(d, tones, a=.02, r=.7):
+    """A bell of water."""
+    q = t_(d)
+    x = sum(np.sin(2 * pi * f * q * (1 + .002 * np.sin(2 * pi * 3 * q)) + k) * np.exp(-q * (1.5 + k * .8) / d) * g for k, (f, g) in enumerate(tones))
+    return norm(x * env(len(q), a, r))
+
+
+def bell_call():
+    p = v(330)
+    return mix((glass(1.2, ((p, 1), (p * 1.5, .6), (p * 2.76, .4), (p * 4.1, .2))), 0, .8), (electric(.6, 38), .15, .35), (bubbles(.8, 40, 300, 1100, .1, .5), .1, .4))
+
+
+def bell_death():
+    p = v(300)
+    n = int(1.2 * SR)
+    x = np.sin(2 * pi * np.cumsum(curve(n, (0, p * 2), (1, p * .4))) / SR) * env(n, .01, .8)
+    return mix((x, 0, .6), (electric(.8, 50), 0, .7), (splash_(1.0, 1.2), .25, .8), (bubbles(1.4, 160, 140, 1000, .05, .7), .2, .7))
+
+
+def horn_(d, p, wet=.4):
+    """A shell somebody blows through."""
+    n = int(d * SR)
+    f = curve(n, (0, p * .82), (.12, p), (.8, p * 1.02), (1, p * .9))
+    ph = 2 * pi * np.cumsum(f * (1 + .004 * np.sin(2 * pi * 4.6 * np.arange(n) / SR))) / SR
+    x = sum(np.sin(ph * k) * g for k, g in ((1, 1), (2, .75), (3, .6), (4, .34), (5, .24), (6, .14), (7, .10)))
+    x = norm(np.tanh(x * 1.4)) + norm(band(noise(n), 300, 2400)) * .10
+    return norm(throat(x * env(n, .08, .3), [(p * 3.1, 300, 1), (1100, 500, .5)], -2))
+
+
+def maelstrom_call():
+    return mix((horn_(1.9, v(58)), 0, 1), (horn_(1.5, 87), .35, .35), (reef_call(), .1, .5), (bubbles(1.8, 40, 90, 500, .1, .5), .1, .4))
+
+
+def maelstrom_shot():
+    return mix((horn_(.9, v(74)) * env(int(.9 * SR), .01, .7), 0, .9), (thump(.9, 130, 28, 5, .8), 0, 1.2), (whoosh(1.0, [(0, 2200), (.2, 1200), (1, 300)], .7, .02, .8), 0, .8), (splash_(.8, 1.4), .05, .5))
+
+
+def maelstrom_hit():
+    return mix((splash_(1.5, 2.2), 0, 1.1), (thump(1.1, 90, 22, 4, .7), 0, 1.1), (whoosh(1.4, [(0, 300), (.4, 900), (1, 260)], .8, .1, .7), .1, .7))
+
+
+def whirl_():
+    d = 9.0
+    n = int(d * SR)
+    q = np.arange(n) / SR
+    turn = 1 + .45 * np.sin(2 * pi * 1.15 * q) + .2 * np.sin(2 * pi * 2.3 * q + 1)
+    x = norm(band(noise(n), 90, 1300)) * turn
+    y = norm(band(noise(n), 1400, 5200)) * (1 + .6 * np.sin(2 * pi * 1.15 * q + 2)) * .25
+    return mix(((x + y) * env(n, .06, .22), 0, 1), (bubbles(d, 26, 70, 420, .08, .2), 0, .6))
+
+
+def strangler_call():
+    p = v(66)
+    pops = [(thump(.09, R.uniform(300, 620), 140, 26, .8), R.uniform(.1, 1.2), .30) for _ in range(12)]
+    return mix((cry(1.4, [(0, p), (.3, p * 1.8), (.6, p * 1.2), (1, p * .7)], [([(0, 300), (.3, 760), (1, 260)], 140, 1), ([(0, 1000), (.3, 1700), (1, 800)], 280, .5)], .95, .5, .9, .06, 4, .05, .4, -5), 0, 1), (bubbles(1.3, 160, 130, 900, .05, .4), .1, .7), *pops)
+
+
+def leviathan_death():
+    return mix((slower(cry(2.2, [(0, 130), (.15, 210), (.6, 110), (1, 38)], [([(0, 420), (.2, 900), (1, 220)], 170, 1), ([(0, 1300), (.2, 2000), (1, 700)], 300, .5)], .9, .5, .9, .06, 4, .03, .6, -5), 1.2), 0, 1), (crunch(2.2, 200, 110, 1500, .02, .8), .5, .8), (splash_(2.0, 2.4), 1.0, .9), (bubbles(3.2, 160, 60, 600, .05, .8), .6, .8))
+
+
+def kraken_call():
+    p = v(31)
+    return mix((under(cry(2.8, [(0, p), (.3, p * 2.4), (.55, p * 1.9), (1, p * .8)], [([(0, 150), (.35, 420), (1, 160)], 110, 1), ([(0, 520), (.35, 980), (1, 480)], 220, .55), (1900, 500, .15)], .95, .4, .95, .06, 4.2, .10, .45, -5), 1900, .6), 0, 1.1), (horn_(2.2, p * 1.5), .3, .45), (bubbles(2.6, 70, 60, 420, .1, .5), .2, .6), (thump(1.2, 60, 24, 3.4, .2), .2, .7))
+
+
+def arm_slam():
+    return mix((splash_(1.1, 1.9), 0, 1.1), (thump(.7, v(120), 30, 6, .8), 0, 1.0), (crunch(.4, 90, 200, 2400, .002, .7), 0, .6))
+
+
+def eel_launch():
+    return mix((whoosh(.4, [(0, 300), (.4, v(1200)), (1, 500)], .6, .1, .6), 0, .8), (bubbles(.5, 160, 260, 1300, .02, .6), 0, .8), (thump(.18, v(210), 70, 16, .3), 0, .6))
+
+
+def eel_hit():
+    return mix((under(crunch(.35, 160, 260, 2600, .002, .8), 2600, .3), 0, .9), (thump(.45, v(120), 36, 8, .7), 0, 1), (bubbles(.8, 160, 120, 900, .02, .7), .03, .8))
+
+
+def roe_throw():
+    return mix((thump(.2, v(230), 80, 15, .4), 0, .9), (bubbles(.3, 160, 300, 1500, .01, .6), 0, .8), (whoosh(.3, [(0, 500), (1, 1500)], .5, .1, .6), .03, .5))
+
+
+def roe_burst():
+    return mix((under(thump(.8, v(95), 24, 5, .9), 900, .5), 0, 1.2), (splash_(.9, 1.4), .06, .8), (bubbles(1.1, 200, 90, 700, .02, .7), .04, .8))
+
+
+def choir_call():
+    out = []
+    for k, f in enumerate((110, 164.8, 220, 277.2, 329.6)):
+        n = int(1.9 * SR)
+        x = cords(curve(n, (0, f * v(.97, 1.0)), (.4, f), (1, f * .98)), .12, .25, .1, .012)
+        out.append((norm(throat(x, [(560, 150, 1), (1050, 200, .7), (2500, 400, .25)], -3)) * env(n, .25, .45), .10 * k, .5))
+    return mix(*out, (bubbles(1.6, 24, 200, 800, .1, .5), .2, .35))
+
+
+def choir_sing():
+    p = v(415)
+    return mix((glass(.9, ((p, 1), (p * 1.26, .8), (p * 1.5, .6), (p * 3, .2)), .01, .8), 0, .8), (bubbles(.5, 80, 400, 1700, .02, .6), 0, .5), (whoosh(.4, [(0, 700), (.5, 2200), (1, 800)], .4, .2, .5), 0, .4))
+
+
 UNITS, WEAPONS, DESTROY, SELECT = 12, 6, 7, 19
 #  cue: (maker, takes, category, level in dB, copies at once, room, loops, how loud on average)
 CUES = {
@@ -709,6 +1099,78 @@ CUES = {
     'Heavy_Loop': (heavy_loop, 1, UNITS, -11, 3, 0, 1, 2800),
     'Drone_Loop': (drone_loop, 1, UNITS, -17, 2, 0, 1, 2600),
     'Float_Loop': (float_loop, 1, UNITS, -14, 2, 0, 1, 2600),
+    'Bristle_Call': (bristle_call, 4, SELECT, -4, 2, .12, 0, 3600),
+    'Bristle_Burst': (bristle_burst, 3, UNITS, -3, 4, .14, 0, 4600),
+    'Brazier_Call': (brazier_call, 3, SELECT, -4, 2, .14, 0, 4000),
+    'Brazier_Shot': (brazier_shot, 4, WEAPONS, -5, 6, .14, 0, 4400),
+    'Stinger_Call': (stinger_call, 3, SELECT, -4, 2, .14, 0, 3600),
+    'Hornet_Launch': (hornet_launch, 4, WEAPONS, -5, 5, .14, 0, 4000),
+    'Hornet_Hit': (hornet_hit, 4, WEAPONS, -7, 6, .12, 0, 3600),
+    'Impaler_Call': (impaler_call, 3, SELECT, -4, 2, .18, 0, 4300),
+    'Impaler_Shot': (impaler_shot, 4, WEAPONS, -2, 5, .18, 0, 5200),
+    'Lancet_Call': (lancet_call, 3, SELECT, -5, 2, .16, 0, 3400),
+    'Lancet_Shot': (lancet_shot, 4, WEAPONS, -2, 5, .26, 0, 5200),
+    'Storm_Call': (storm_call, 3, SELECT, -4, 2, .16, 0, 3800),
+    'Storm_Bolt': (storm_bolt, 4, UNITS, -5, 5, .16, 0, 4400),
+    'Siege_Call': (siege_call, 2, SELECT, -2, 2, .28, 0, 5400),
+    'Siege_Plant': (siege_plant, 2, UNITS, 0, 3, .22, 0, 5600),
+    'Siege_Shot': (siege_shot, 3, WEAPONS, 2, 4, .28, 0, 6600),
+    'Siege_Hit': (siege_hit, 3, WEAPONS, 0, 6, .26, 0, 6200),
+    'Bladder_Shot': (bladder_shot, 3, WEAPONS, -2, 4, .18, 0, 5000),
+    'Bladder_Hit': (bladder_hit, 3, WEAPONS, -2, 5, .18, 0, 5000),
+    'Worm_Dive': (worm_dive, 3, UNITS, -1, 4, .20, 0, 5200),
+    'Worm_Dig': (worm_dig, 4, UNITS, -6, 4, .16, 0, 4200),
+    'Worm_Burst': (worm_burst, 2, WEAPONS, 1, 3, .24, 0, 6400),
+    'Sower_Shot': (sower_shot, 2, WEAPONS, 3, 3, .32, 0, 6800),
+    'Sower_Split': (sower_split, 3, WEAPONS, -2, 4, .24, 0, 5000),
+    'Gullet_Chew': (gullet_chew, 4, UNITS, -4, 4, .16, 0, 4600),
+    'Slinger_Throw': (slinger_throw, 3, WEAPONS, 0, 3, .20, 0, 5400),
+    'Biter_Bite': (biter_bite, 2, WEAPONS, 2, 3, .28, 0, 6400),
+    'Spore_Launch': (spore_launch, 1, WEAPONS, 4, 2, .34, 0, 6800),
+    'Spore_Hit': (spore_hit, 1, WEAPONS, 6, 2, .38, 0, 7400),
+    'Hurl_Shot': (hurl_shot, 2, UNITS, 3, 3, .32, 0, 6600),
+    'Hurl_Hit': (hurl_hit, 3, WEAPONS, 0, 5, .24, 0, 5800),
+    'Usurper_Call': (usurper_call, 3, SELECT, 0, 2, .34, 0, 5400),
+    'Usurper_Take': (usurper_take, 3, UNITS, -1, 3, .24, 0, 4800),
+    # v4
+    'Wing_Loop': (wing_loop, 1, UNITS, -17, 3, 0, 1, 2600),
+    'Nest_Loop': (nest_loop, 1, UNITS, -11, 2, 0, 1, 3400),
+    'Sea_Loop': (sea_loop, 1, UNITS, -17, 3, 0, 1, 2600),
+    'Flit_Call': (flit_call, 4, SELECT, -5, 2, .12, 0, 3200),
+    'Spitfly_Call': (spitfly_call, 4, SELECT, -4, 2, .12, 0, 3800),
+    'Spitfly_Spit': (spitfly_spit, 4, WEAPONS, -7, 6, .08, 0, 3400),
+    'Smear_Call': (smear_call, 3, SELECT, -4, 2, .16, 0, 3800),
+    'Bearer_Call': (bearer_call, 3, SELECT, -4, 2, .20, 0, 3800),
+    'Razor_Call': (razor_call, 4, SELECT, -4, 2, .16, 0, 3800),
+    'Drench_Call': (drench_call, 3, SELECT, -4, 2, .14, 0, 3800),
+    'Drench_Pour': (drench_pour, 4, WEAPONS, -5, 5, .10, 0, 3800),
+    'Gannet_Call': (gannet_call, 3, SELECT, -4, 2, .16, 0, 3600),
+    'Puffer_Call': (puffer_call, 3, SELECT, -4, 2, .12, 0, 3600),
+    'Urchin_Call': (urchin_call, 3, SELECT, -3, 2, .24, 0, 4000),
+    'Harrow_Call': (harrow_call, 3, SELECT, -3, 2, .28, 0, 4400),
+    'Snatcher_Call': (snatcher_call, 3, SELECT, -3, 2, .20, 0, 4400),
+    'Kamikaze_Dive': (kamikaze_dive, 4, WEAPONS, -2, 5, .16, 0, 4600),
+    'Vespiary_Call': (vespiary_call, 2, SELECT, 0, 2, .26, 0, 5200),
+    'Reef_Call': (reef_call, 4, SELECT, -4, 2, .22, 0, 4200),
+    'Reef_Death': (reef_death, 3, DESTROY, -1, 4, .26, 0, 5200),
+    'Fry_Call': (fry_call, 4, SELECT, -5, 2, .16, 0, 3600),
+    'Fry_Death': (fry_death, 4, DESTROY, -5, 5, .20, 0, 4000),
+    'Bell_Call': (bell_call, 3, SELECT, -4, 2, .28, 0, 3800),
+    'Bell_Death': (bell_death, 3, DESTROY, -2, 4, .26, 0, 4600),
+    'Maelstrom_Call': (maelstrom_call, 3, SELECT, -1, 2, .30, 0, 4800),
+    'Maelstrom_Shot': (maelstrom_shot, 3, WEAPONS, 1, 3, .28, 0, 6000),
+    'Maelstrom_Hit': (maelstrom_hit, 3, WEAPONS, 1, 3, .28, 0, 6200),
+    'Whirl': (whirl_, 1, WEAPONS, -1, 3, .10, 0, 4800),
+    'Strangler_Call': (strangler_call, 3, SELECT, -2, 2, .22, 0, 4600),
+    'Leviathan_Death': (leviathan_death, 2, DESTROY, 2, 3, .30, 0, 6400),
+    'Kraken_Call': (kraken_call, 2, SELECT, 2, 2, .30, 0, 6000),
+    'Arm_Slam': (arm_slam, 4, WEAPONS, 0, 5, .22, 0, 5600),
+    'Eel_Launch': (eel_launch, 4, WEAPONS, -5, 5, .16, 0, 4000),
+    'Eel_Hit': (eel_hit, 4, WEAPONS, -3, 6, .20, 0, 4800),
+    'Roe_Throw': (roe_throw, 4, WEAPONS, -5, 5, .12, 0, 4000),
+    'Roe_Burst': (roe_burst, 4, WEAPONS, -2, 6, .26, 0, 5200),
+    'Choir_Call': (choir_call, 2, SELECT, -3, 2, .36, 0, 3800),
+    'Choir_Sing': (choir_sing, 3, WEAPONS, -5, 3, .32, 0, 3600),
 }
 
 

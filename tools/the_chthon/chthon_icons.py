@@ -239,9 +239,126 @@ def blight(d):
     d.ellipse((70, 340, 442, 440), fill=255); d.ellipse((130, 362, 382, 418), fill=0)
 
 
-GROWN = {'hunter': (hunter, FLESH), 'mother': (mother, SLAG), 'plague': (plague, SPORE), 'elder': (elder, SPORE), 'blades': (blades, FLESH), 'bloodlust': (bloodlust, FLESH), 'plates': (plates, STONE), 'tendons': (tendons, SLAG), 'soil': (soil, SPORE),
+# -- v3 ---------------------------------------------------------------------------------
+
+def bristle(d):
+    for a in range(-80, 81, 20): horn(d, pt(a, 70, (256, 330)), pt(a, 268 - abs(a) * .5, (256, 330)), 15)
+    d.pieslice((120, 230, 392, 470), 180, 360, fill=255); d.rectangle((120, 346, 392, 372), fill=255)
+
+
+def dart(d):
+    ring(d, (256, 256), 170, 22)
+    for a in (0, 90, 180, 270): d.line((pt(a, 120), pt(a, 222)), fill=255, width=22)
+    horn(d, (128, 384), (330, 182), 26); disc(d, (256, 256), 26)
+
+
+def plant(d):
+    d.polygon([(214, 300), (232, 96), (280, 96), (298, 300)], fill=255); d.polygon([(206, 104), (196, 58), (316, 58), (306, 104)], fill=255)
+    d.pieslice((140, 230, 372, 400), 180, 360, fill=255)
+    for s in (-1, 1):
+        for x, t in ((60, 150), (100, 196)): horn(d, (256 + s * x, 300), (256 + s * t, 440), 24, s * -40)
+    d.rectangle((70, 436, 442, 456), fill=255)
+
+
+def root(d):
+    d.pieslice((176, 70, 336, 260), 180, 360, fill=255); d.polygon([(196, 160), (316, 160), (286, 290), (226, 290)], fill=255)
+    for a, l in ((-70, 200), (-42, 210), (-14, 190), (14, 190), (42, 210), (70, 200)):
+        e = (256 + math.sin(math.radians(a)) * l, 270 + math.cos(math.radians(a)) * l * .9); d.line(curve([(256 + a * .5, 270), ((256 + e[0]) / 2 + a * .4, (270 + e[1]) / 2 - 20), e]), fill=255, width=20); disc(d, e, 14)
+
+
+def gaze(d):
+    d.polygon(curve([(60, 256), (150, 150), (256, 116), (362, 150), (452, 256), (362, 362), (256, 396), (150, 362), (60, 256)]), fill=255)
+    disc(d, (256, 256), 104, 0); disc(d, (256, 256), 66); disc(d, (256, 256), 26, 0)
+    for a in (-50, -25, 0, 25, 50): horn(d, pt(a, 168), pt(a, 232), 12)
+
+
+def volley(d):
+    d.polygon([(90, 440), (150, 470), (300, 268), (236, 220)], fill=255); d.polygon([(210, 214), (258, 158), (356, 236), (304, 286)], fill=255)
+    for x, y, r in ((372, 150, 44), (440, 70, 30)): disc(d, (x, y), r); disc(d, (x, y), r * .42, 0)
+    d.line(curve([(330, 330), (392, 316), (440, 350), (460, 420)]), fill=255, width=18); d.polygon([(428, 404), (490, 404), (460, 456)], fill=255)
+
+
+def usurp(d):
+    d.pieslice((130, 180, 382, 440), 180, 360, fill=255); d.polygon([(130, 308), (382, 308), (350, 420), (162, 420)], fill=255)
+    for x in (200, 312): disc(d, (x, 312), 34, 0)
+    for k in range(3): d.rectangle((206 + 36 * k, 384, 222 + 36 * k, 424), fill=0)
+    for a in (-56, -20, 20, 56): e = pt(a, 178, (256, 236)); d.line(curve([(256 + a * .6, 200), ((256 + e[0]) / 2 + a * .3, (200 + e[1]) / 2), e]), fill=255, width=18); disc(d, e, 24)
+
+
+def wings(d):
+    for s in (-1, 1):
+        d.polygon(curve([(256 + s * 14, 250), (256 + s * 90, 150), (256 + s * 196, 88), (256 + s * 206, 170), (256 + s * 150, 250), (256 + s * 14, 292)]), fill=255)
+        d.polygon(curve([(256 + s * 14, 300), (256 + s * 110, 290), (256 + s * 168, 350), (256 + s * 120, 410), (256 + s * 60, 380), (256 + s * 14, 330)]), fill=255)
+        d.line(curve([(256 + s * 20, 268), (256 + s * 100, 190), (256 + s * 180, 120)]), fill=0, width=10)
+    horn(d, (256, 190), (256, 440), 24)
+
+
+def marrow(d):
+    for x0, y0, x1, y1 in ((150, 420, 330, 96), (262, 436, 420, 190)):
+        d.line([(x0, y0), ((x0 + 3 * x1) / 4, (y0 + 3 * y1) / 4)], fill=255, width=36); horn(d, ((x0 + 2 * x1) / 3, (y0 + 2 * y1) / 3), (x1, y1), 24)
+        for e in (-22, 22): disc(d, (x0 + e, y0 + e * .5), 28)
+    ring(d, (150, 170), 62, 18, -200, 20)
+
+
+def stomach(d):
+    d.polygon(curve([(200, 90), (230, 150), (190, 210), (120, 270), (130, 370), (230, 430), (350, 410), (412, 310), (380, 210), (300, 190), (276, 140), (270, 84)]), fill=255)
+    d.polygon(curve([(180, 330), (230, 306), (290, 330), (350, 306), (356, 340), (310, 376), (230, 384), (180, 330)]), fill=0)
+    for x, y, r in ((214, 270, 16), (276, 256, 22), (330, 272, 14)): disc(d, (x, y), r, 0)
+
+
+def dive(d):
+    horn(d, (330, 60), (214, 420), 62)
+    for s in (-1, 1): d.polygon(curve([(286, 170), (286 + s * 90, 110), (286 + s * 190, 90), (286 + s * 150, 180), (282, 250)]), fill=255)
+    for x, y, r in ((214, 440, 26), (140, 420, 14), (290, 446, 14)): disc(d, (x, y), r)
+    for a in (-60, -30, 30, 60): horn(d, (214 + a * .6, 430), (214 + a * 2.6, 486 - abs(a) * 1.4), 12)
+
+
+def snatch(d):
+    for a in (-1, 1):
+        for w, l in ((40, 250), (120, 210)): d.line(curve([(256 + a * 30, 90), (256 + a * (w + 90), 170), (256 + a * (w + 60), 300), (256 + a * w * .3, l + 110)]), fill=255, width=30)
+    d.pieslice((186, 30, 326, 150), 180, 360, fill=255); d.rectangle((206, 80, 306, 126), fill=255)
+    d.polygon([(206, 300), (306, 300), (322, 400), (190, 400)], fill=255); d.rectangle((170, 396, 342, 430), fill=255)
+
+
+def point(d):
+    for x, y, r in ((150, 150, 34), (250, 110, 28), (120, 250, 26), (236, 210, 36)):
+        disc(d, (x, y), r)
+        for s in (-1, 1): d.polygon(curve([(x, y), (x + s * 50, y - 46), (x + s * 74, y - 16), (x, y + 6)]), fill=255)
+    ring(d, (376, 384), 70, 18); disc(d, (376, 384), 22); d.line(curve([(268, 250), (320, 290), (346, 336)]), fill=255, width=18)
+
+
+def latch(d):
+    d.polygon(curve([(60, 130), (160, 96), (352, 96), (452, 130), (420, 200), (256, 226), (92, 200), (60, 130)]), fill=255)
+    ring(d, (256, 316), 84, 30)
+    for k in range(10): a = k * 36; horn(d, pt(a, 74, (256, 316)), pt(a, 26, (256, 316)), 14)
+    d.line(curve([(256, 400), (276, 440), (330, 456), (390, 430)]), fill=255, width=30)
+
+
+def grip(d):
+    for a in (-66, -24, 24, 66):
+        e = pt(a, 206, (256, 300)); m = pt(a * 1.7, 150, (256, 300)); d.line(curve([(256 + a, 330), m, e, (256 + a * .5, 150)]), fill=255, width=30)
+    d.polygon([(166, 190), (346, 190), (316, 246), (196, 246)], fill=255); d.rectangle((236, 116, 276, 190), fill=255)
+    d.pieslice((150, 300, 362, 480), 180, 360, fill=255)
+
+
+def spawn(d):
+    for x, y, r in ((256, 180, 62), (150, 260, 48), (362, 260, 48), (206, 350, 44), (310, 356, 46), (256, 270, 40)): disc(d, (x, y), r); disc(d, (x - r * .25, y - r * .25), r * .34, 0)
+    for x in (120, 256, 392): d.polygon([(x - 16, 410), (x + 16, 410), (x, 470)], fill=255)
+
+
+def maw(d):
+    for k, r in enumerate((206, 152, 98)): d.arc((256 - r, 256 - r * .72, 256 + r, 256 + r * .72), 30 + 70 * k, 330 + 70 * k, fill=255, width=26)
+    disc(d, (256, 256), 36)
+    for a in range(0, 360, 45): horn(d, pt(a, 60), pt(a, 30), 10)
+
+
+def beach(d):
+    root(d); d.line(curve([(40, 300), (110, 280), (180, 304)]), fill=255, width=20); d.line(curve([(332, 304), (400, 280), (472, 300)]), fill=255, width=20)
+
+
+GROWN = {'wings': (wings, SPORE), 'marrow': (marrow, STONE), 'stomach': (stomach, SPORE), 'roots': (root, SPORE), 'hunter': (hunter, FLESH), 'mother': (mother, SLAG), 'plague': (plague, SPORE), 'elder': (elder, SPORE), 'blades': (blades, FLESH), 'bloodlust': (bloodlust, FLESH), 'plates': (plates, STONE), 'tendons': (tendons, SLAG), 'soil': (soil, SPORE),
          'jelly': (jelly, SLAG), 'brood': (brood, SLAG), 'barrels': (barrels, SLAG), 'virulence': (virulence, SPORE), 'bark': (bark, STONE), 'miasma': (miasma, SPORE)}
-ICONS = {'Pounce': (pounce, FLESH), 'Litter': (litter, SLAG), 'GreatLitter': (litter, SLAG), 'Blight': (blight, SPORE), 'Devour': (devour, FLESH), 'Hunt': (hunt, FLESH), 'Charge': (charge, SLAG), 'Burst': (burst, SLAG), 'Bloom': (bloom, SPORE), 'Fog': (fog, SPORE), 'Ambush': (ambush, FLESH), 'Seed': (seed, SPORE), 'SporeRain': (sporerain, SPORE), 'Petrify': (petrify, STONE), 'Roar': (roar, SLAG)}
+ICONS = {'Dive': (dive, SLAG), 'Snatch': (snatch, FLESH), 'Point': (point, SLAG), 'Latch': (latch, FLESH), 'Grip': (grip, FLESH), 'Spawn': (spawn, SLAG), 'Maw': (maw, STONE), 'Beach': (beach, SPORE), 'Flight': (wings, SPORE), 'Leap': (pounce, FLESH), 'Bristle': (bristle, FLESH), 'Dart': (dart, SPORE), 'Plant': (plant, SLAG), 'Root': (root, SPORE), 'Gaze': (gaze, STONE), 'Volley': (volley, SLAG), 'Usurp': (usurp, SPORE), 'Pounce': (pounce, FLESH), 'Litter': (litter, SLAG), 'GreatLitter': (litter, SLAG), 'Blight': (blight, SPORE), 'Devour': (devour, FLESH), 'Hunt': (hunt, FLESH), 'Charge': (charge, SLAG), 'Burst': (burst, SLAG), 'Bloom': (bloom, SPORE), 'Fog': (fog, SPORE), 'Ambush': (ambush, FLESH), 'Seed': (seed, SPORE), 'SporeRain': (sporerain, SPORE), 'Petrify': (petrify, STONE), 'Roar': (roar, SLAG)}
 
 
 def draw(fn, hi, lo, border=(107, 82, 54), light=1.0):
@@ -267,3 +384,48 @@ for name, (fn, (hi, lo)) in GROWN.items():
     for state, border, light in (('up', (107, 82, 54), 1.0), ('over', (255, 190, 120), 1.7), ('down', (255, 150, 60), .7), ('sel', (150, 235, 120), 1.35)):
         dds(f'{UPS}/{name}_btn_{state}.dds', draw(fn, hi, lo, border, light))
 print(len(ICONS), 'icons and', len(GROWN), 'improvements')
+
+
+# the strategic icons of our own: the Slinger, like the ones of its kind but with a beast in it, and
+# the beast that it throws (custom-strategic-icons/, that the game mounts)
+JAWS = ('.#.....#.', '.##...##.', '..##.##..', '.#######.', '##.###.##', '#########', '.##.#.##.', '..#####..', '...###...')
+BEAST = ('..#.......#..', '..##.....##..', '...##...##...', '...#######...', '..#########..', '..##.###.##..', '..#########..', '...#######...', '....#####....', '.....###.....', '....##.##....', '...#.....#...')
+ICON_DIR = os.path.join(OUT, '..', '..', 'custom-strategic-icons')
+
+
+def raw_dds(path, a):
+    h, w = a.shape[:2]
+    head = struct.pack('<4s7I44x', b'DDS ', 124, 0x100F, h, w, w * 4, 0, 0) + struct.pack('<8I', 32, 0x41, 0, 32, 0xFF0000, 0xFF00, 0xFF, 0xFF000000) + struct.pack('<5I', 0x1000, 0, 0, 0, 0)
+    open(path, 'wb').write(head + a[..., [2, 1, 0, 3]].astype(np.uint8).tobytes())
+
+
+def strategic(name, glyph, pips=3):
+    """A building: a square of the colour of its owner, what it is for in black, and its tier underneath."""
+    os.makedirs(ICON_DIR, exist_ok=True)
+    n = len(glyph)
+    for state, edge, ink, wide in (('rest', (0, 0, 0), (0, 0, 0), 1), ('over', (150, 150, 150), (255, 255, 255), 1), ('selected', (255, 255, 255), (0, 0, 0), 2), ('selectedover', (255, 255, 255), (255, 255, 255), 2)):
+        s = n + 2 + 2 * wide
+        a = np.zeros((s + 5, s, 4))
+        a[:s, :] = (*edge, 255)
+        a[wide:s - wide, wide:s - wide] = (128, 128, 128, 255)
+        for y, r in enumerate(glyph):
+            for x, c in enumerate(r):
+                if c == '#': a[y + wide + 1, x + wide + 1] = (*ink, 255)
+        x0 = (s - (2 * pips + 1)) // 2
+        a[s - 1:s + 3, x0:x0 + 2 * pips + 1] = (0, 0, 0, 255)
+        for k in range(pips): a[s:s + 2, x0 + 1 + 2 * k] = (255, 255, 255, 255)
+        raw_dds(f'{ICON_DIR}/{name}_{state}.dds', a)
+
+
+strategic('icon_chthon_slinger', JAWS)
+a = np.zeros((len(BEAST) + 2, len(BEAST[0]) + 2, 4))
+for y, r in enumerate(BEAST):
+    for x, c in enumerate(r):
+        if c == '#':
+            for dy in (0, 1, 2):
+                for dx in (0, 1, 2):
+                    if a[y + dy, x + dx, 3] == 0: a[y + dy, x + dx] = (0, 0, 0, 255)
+for y, r in enumerate(BEAST):
+    for x, c in enumerate(r):
+        if c == '#': a[y + 1, x + 1] = (255, 255, 255, 255)
+raw_dds(f'{ICON_DIR}/icon_chthon_biter.dds', a)
